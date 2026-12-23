@@ -84,6 +84,8 @@ letter-spacing:-.03em;font-variant-numeric:tabular-nums;align-self:start}
 .plist ul{grid-column:1/-1;margin:14px 0 0;padding:14px 0 0;border-top:1px solid var(--line);list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;font-size:14px;color:var(--sub)}
 .plist ul li{position:relative;padding-left:14px;line-height:1.4}
 .plist ul li::before{content:"";position:absolute;left:0;top:.55em;width:5px;height:5px;border-radius:50%;background:var(--rosa)}
+.plist>li.wide{grid-column:1/-1}.plist>li.wide ul{grid-template-columns:repeat(4,minmax(0,1fr))}.plist .eur.txt{font-size:18px;letter-spacing:0;padding-top:4px;color:var(--sub)}
+@media(max-width:820px){.plist>li.wide ul{grid-template-columns:1fr 1fr}}
 .plist>li.top{background:linear-gradient(var(--night2),var(--night2)) padding-box,linear-gradient(135deg,var(--rosa),var(--viola)) border-box;border:1px solid transparent}
 .plist .tag{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:var(--rosa);color:#14101a;font:700 12px/1.5 var(--body);vertical-align:middle;letter-spacing:0}
 @media(max-width:820px){.plist{grid-template-columns:1fr}.plist>li{padding:18px}}
@@ -162,9 +164,9 @@ def build_landing(demos, themes, dist):
                      for d in shots[:3])
     facts = "".join(f"<div class='glass'><strong>{e(v)}</strong><span>{e(l)}</span></div>" for v, l in a["facts"])
     prices = "".join(
-        f"<li class='glass{' top' if p.get('top') else ''}'>"
+        f"<li class='glass{' top' if p.get('top') else ''}{' wide' if p.get('wide') else ''}'>"
         f"<h3>{e(p['name'])}{'<span class=tag>' + e(p['tag']) + '</span>' if p.get('tag') else ''}</h3>"
-        f"<span class='eur'>{e(p['price'])}</span><span class='for'>{e(p['for'])}</span>"
+        f"<span class='eur{'' if any(ch.isdigit() for ch in p['price']) else ' txt'}'>{e(p['price'])}</span><span class='for'>{e(p['for'])}</span>"
         f"<ul>{''.join('<li>' + e(i) + '</li>' for i in p['items'])}</ul></li>" for p in a["packages"])
     demo_cards = "".join(
         f"<a class='demo glass' href='{e(d['slug'])}/index.html'>"

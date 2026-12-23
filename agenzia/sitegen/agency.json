@@ -71,6 +71,19 @@
         "Foto, orari, categorie, servizi",
         "Link per chiedere recensioni ai clienti"
       ]
+    },
+    {
+      "name": "Assistente automatico (chatbot)",
+      "price": "Su richiesta",
+      "for": "Per chi riceve tante domande uguali ogni giorno",
+      "tag": "Novità",
+      "wide": true,
+      "items": [
+        "Risponde ai clienti a qualsiasi ora: orari, prezzi, servizi",
+        "Raccoglie le richieste di prenotazione e te le inoltra",
+        "Parla italiano, tedesco e inglese",
+        "Impara dalle informazioni della tua attività"
+      ]
     }
   ],
   "prices_note": "Hosting, piccole modifiche e aggiornamento menu: 19 € al mese, facoltativo. Pagamento: 50% alla conferma, 50% alla consegna.",
