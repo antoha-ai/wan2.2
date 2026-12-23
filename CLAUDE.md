@@ -10,6 +10,7 @@ The working project is in `agenzia/` (it has nothing to do with the original Wan
 - `agenzia/sitegen/agency.json`: the user's landing page (name, phone, prices).
 - `agenzia/vendita/script.md`: Italian sales scripts.
 - `agenzia/leads/`: lead page (private artifact "Клиенты Больцано"). `estrai_overture.py` regenerates `leads.json` from Overture Maps; `leads.json` holds phone numbers and stays out of git (the repo is public).
+- Free drafts for real businesses from the lead list: `python3 bozza.py "Exact name from leads.json"` → `python3 build.py bz-<slug>` → `node foto_bozze.cjs bz-<slug>` (photos in `dist/shots/`). `bz-*` files are git-ignored (phone numbers). Before building, check the business has no website (WebSearch): chain/hotel spas are not clients. Never create artifacts for drafts that carry a real business's name: send them to the user as files and photos only.
 - Multilingual sites: `"langs": ["it","de","en"]` + `"i18n": {"de": {...}}` in the client JSON (see `pizzeria-il-larice.json`).
 
 Requirements: Python 3 + `pip install qrcode`, Node + Playwright (pre-installed in the cloud environment). The fonts are local in `sitegen/fonts/` (OFL); never use Google Fonts from a CDN on client sites (GDPR).
