@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Клиенты Больцано</title>
+<meta name="claude:search" content="Рабочий список местных бизнесов в Больцано без сайта: парикмахерские, салоны красоты, бары, рестораны, мастера и жильё. На карточке кнопки позвонить, написать в WhatsApp, проверить в Google, а также статус контакта. Это CRM-таблица лидов для продаж сайтов, с фильтрами и поиском.">
+<style>
+@font-face{font-family:'Literata';font-weight:600;font-display:swap;src:url(fonts/literata-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:700;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format('woff2')}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#eef0f4);--sub:light-dark(#4a5160,#a9b0bd);
+--line:light-dark(#e3e6ec,#262b35);--card:light-dark(#f5f7fa,#171b23);--blue:#0b4f8a;--red:#c1121f;--ok:light-dark(#1d6b3a,#5cc581)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Inter',system-ui,sans-serif;overflow-x:clip}
+h1{font-family:'Literata',Georgia,serif;font-weight:600;font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0 0 6px}
+header{background:var(--blue);color:#fff;padding:24px 0 20px}
+header p{margin:0;color:#dbe7f4;max-width:70ch}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.goal{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:18px}
+.goal div{background:rgba(255,255,255,.12);border-radius:14px;padding:10px 14px}
+.goal b{display:block;font-family:'Literata',serif;font-size:28px;line-height:1.1}
+.goal span{font-size:13px;color:#dbe7f4}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.filters input[type=search],.filters select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.filters input[type=search]{flex:1 1 220px}
+.filters label{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px}
+.filters input[type=checkbox]{width:20px;height:20px;accent-color:var(--blue)}
+.note{color:var(--sub);font-size:14px;margin:12px 0}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;padding:8px 0 24px}
+.card{background:var(--card);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px;border-left:5px solid transparent}
+.card[data-s="pagato"],.card[data-s="acconto"]{border-left-color:var(--ok)}
+.card[data-s="interessato"],.card[data-s="demo"]{border-left-color:var(--blue)}
+.card[data-s="no"]{opacity:.55}
+.tags{display:flex;gap:6px;flex-wrap:wrap;font-size:13px}
+.tags span{background:var(--bg);border-radius:999px;padding:2px 10px}
+.tags .de{background:#fde8e8;color:#8a1020}
+.card h3{margin:0;font-size:19px;line-height:1.25}
+.addr{color:var(--sub);font-size:15px}
+.tel{font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts a,.acts button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:10px 14px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center}
+.acts .wa{background:#1f8f4e;border-color:#1f8f4e;color:#fff}
+.card select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.more{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:8px 0 48px}
+.more button{font:inherit;font-weight:700;min-height:48px;padding:12px 24px;border-radius:999px;border:2px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer}
+.more button.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;display:none}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Клиенты в Больцано без сайта</h1>
+<p>Бизнесы с телефоном, у которых в открытой базе мест нет сайта. Выше в списке: мобильный номер (вероятно, есть WhatsApp), активный Facebook, итальянское название, сам Больцано или Лайвес.</p>
+<div class="goal" id="goal"></div>
+</div></header>
+<main class="wrap">
+<div class="filters">
+<input type="search" id="q" placeholder="Поиск: название, улица, ниша" aria-label="Поиск">
+<select id="grp" aria-label="Группа"><option value="">Все группы</option><option>Bellezza</option><option>Ristorazione</option><option>Artigiani</option><option>Alloggi</option></select>
+<select id="st" aria-label="Статус"><option value="">Любой статус</option></select>
+<label><input type="checkbox" id="wa"> Только с WhatsApp</label>
+<label><input type="checkbox" id="it" checked> Только итальянские названия</label>
+</div>
+<p class="note">Источник: Overture Maps, декабрь 2026. Сайт у бизнеса всё равно может быть: перед тем как писать, нажми «Google». Статусы сохраняются только в этом браузере на этом устройстве. Чтобы прислать их мне, нажми «Скопировать статусы».</p>
+<div class="list" id="list"><p>Загружаю список…</p></div>
+<div class="more"><button id="more">Показать ещё 40</button><button class="alt" id="export">Скопировать статусы</button></div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const STATUS = [["", "не трогал"], ["demo", "демо готово"], ["inviato", "написал / зашёл"], ["interessato", "интересно"], ["acconto", "предоплата"], ["pagato", "оплачено"], ["no", "отказ"]];
+const KEY = "leads-bz-v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let data = [], shown = 40, st = {};
+try { st = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { st = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const idOf = d => d.telefono.replace(/\D/g, "") + "|" + d.nome;
+$("st").innerHTML += STATUS.map(([v, l]) => `<option value="${v || "none"}">${l}</option>`).join("");
+
+const msg = d => `Buongiorno, sono Anton e creo siti web per le attività di Bolzano. Ho visto che ${d.nome} non ha ancora un sito: se vuole, le preparo una bozza gratuita da vedere sul telefono, senza impegno. Le interessa?`;
+const toast = t => { const el = $("toast"); el.textContent = t; el.style.display = "block"; clearTimeout(toast.t); toast.t = setTimeout(() => el.style.display = "none", 2200); };
+
+function filtered() {
+  const q = $("q").value.trim().toLowerCase(), g = $("grp").value, s = $("st").value;
+  return data.filter(d => (!g || d.gruppo === g) && (!$("wa").checked || d.whatsapp) && (!$("it").checked || d.lingua === "IT")
+    && (!s || (st[idOf(d)] || "none") === s)
+    && (!q || (d.nome + " " + d.indirizzo + " " + d.nicchia + " " + d.localita).toLowerCase().includes(q)));
+}
+
+function card(d) {
+  const id = idOf(d), s = st[id] || "", place = encodeURIComponent(`${d.nome} ${d.indirizzo} ${d.localita}`);
+  const wa = d.whatsapp ? `<a class="wa" href="https://wa.me/${d.telefono.replace(/\D/g, "")}?text=${encodeURIComponent(msg(d))}">WhatsApp</a>` : "";
+  const fb = d.social ? `<a href="${esc(d.social)}">Facebook</a>` : "";
+  return `<article class="card" data-s="${esc(s)}">
+<div class="tags"><span>${esc(d.nicchia)}</span><span>${esc(d.pacchetto)}</span>${d.lingua === "DE" ? '<span class="de">немецкое название</span>' : ""}</div>
+<h3>${esc(d.nome)}</h3>
+<div class="addr">${esc(d.indirizzo)}${d.localita ? ", " + esc(d.localita) : ""}</div>
+<div class="tel">${esc(d.telefono)}</div>
+<div class="acts">${wa}<a href="tel:${esc(d.telefono)}">Позвонить</a><a href="https://www.google.com/search?q=${encodeURIComponent(d.nome + " " + d.localita)}">Google</a>
+<a href="https://www.google.com/maps/search/?api=1&query=${place}">Карта</a>${fb}<button type="button" data-copy="${esc(id)}">Для демо</button></div>
+<select data-id="${esc(id)}" aria-label="Статус">${STATUS.map(([v, l]) => `<option value="${v}"${v === s ? " selected" : ""}>${l}</option>`).join("")}</select>
+</article>`;
+}
+
+function goal() {
+  const c = {}; Object.values(st).forEach(v => c[v] = (c[v] || 0) + 1);
+  const items = [[data.length, "лидов всего"], [(c.inviato || 0) + (c.interessato || 0) + (c.demo || 0) + (c.acconto || 0) + (c.pagato || 0) + (c.no || 0), "контактов"],
+    [c.interessato || 0, "интересно"], [(c.acconto || 0) + (c.pagato || 0) + " / 9", "продаж (цель 9)"]];
+  $("goal").innerHTML = items.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("");
+}
+
+function render() {
+  const f = filtered();
+  $("list").innerHTML = f.slice(0, shown).map(card).join("") || "<p>Ничего не найдено: попробуй убрать фильтры.</p>";
+  $("more").style.display = f.length > shown ? "" : "none";
+  $("more").textContent = `Показать ещё 40 (осталось ${Math.max(0, f.length - shown)})`;
+  goal();
+}
+
+document.addEventListener("change", e => {
+  if (e.target.matches("select[data-id]")) {
+    const id = e.target.dataset.id; if (e.target.value) st[id] = e.target.value; else delete st[id];
+    save(); e.target.closest(".card").dataset.s = e.target.value; goal();
+  } else if (e.target.closest(".filters")) { shown = 40; render(); }
+});
+$("q").addEventListener("input", () => { shown = 40; render(); });
+$("more").addEventListener("click", () => { shown += 40; render(); });
+document.addEventListener("click", async e => {
+  const b = e.target.closest("button[data-copy]");
+  if (!b) return;
+  const d = data.find(x => idOf(x) === b.dataset.copy);
+  const text = `Сделай демо: ${d.nome} — ${d.nicchia} — ${d.indirizzo}, ${d.localita} — тел. ${d.telefono}${d.social ? " — " + d.social : ""}`;
+  try { await navigator.clipboard.writeText(text); toast("Скопировано: вставь мне в чат"); } catch (err) { toast("Не удалось скопировать"); }
+});
+$("export").addEventListener("click", async () => {
+  const rows = data.filter(d => st[idOf(d)]).map(d => [d.nome, d.nicchia, d.telefono, st[idOf(d)]].join(" ; "));
+  try { await navigator.clipboard.writeText(rows.length ? "Статусы лидов:\n" + rows.join("\n") : "Пока нет статусов"); toast(`Скопировано: ${rows.length}`); }
+  catch (err) { toast("Не удалось скопировать"); }
+});
+
+fetch("leads.json").then(r => r.json()).then(d => { data = d; render(); })
+  .catch(() => { $("list").innerHTML = "<p>Не удалось загрузить список.</p>"; });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('.filters input,.filters select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

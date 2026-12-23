@@ -81,6 +81,8 @@ def build_landing(demos, themes, dist):
     if "000" in digits(a["whatsapp"])[:6]:
         print("  ! agency.json: inserisci il tuo numero WhatsApp prima di condividere la landing")
 
+    order = a.get("demo_order", [])
+    demos = sorted(demos, key=lambda d: order.index(d["slug"]) if d["slug"] in order else 99)
     wa = wa_url(a["whatsapp"], a.get("wa_text", ""))
     shots = [d for d in demos if (dist / "shots" / f"{d['slug']}.jpg").exists()]
     phones = "".join(f"<div class='phone'><img src='shots/{e(d['slug'])}.jpg' alt='Esempio: {e(d['name'])}'></div>"

@@ -1,14 +1,16 @@
 # Note per Claude
 
 The user writes in Russian. They live in Italy and need to earn money (goal: 3000 € by 20 January 2027 for rent).
-Answer in Russian; client-facing texts go in Italian.
+Answer in Russian; client-facing texts go in Italian. User: Anton Omelchenko, in Bolzano (bilingual IT/DE city), Italian B1–B2.
 
 The working project is in `agenzia/` (it has nothing to do with the original Wan2.2 code):
 - `agenzia/PIANO.md`: the earning plan and calendar. Update the status when the user reports results.
 - `agenzia/sitegen/`: static site generator for local businesses. `python3 build.py [slug]` → `agenzia/dist/<slug>/`, then `node shots.cjs [slug]` for phone screenshots, then `python3 build.py` again so the landing page picks them up.
 - Each client is a JSON file in `agenzia/sitegen/clients/`. Copy the demo with the closest theme. Real clients: `"demo": false`, real reviews only.
 - `agenzia/sitegen/agency.json`: the user's landing page (name, phone, prices).
-- `agenzia/vendita/script.md`: Italian sales scripts. `agenzia/leads.csv`: lead tracker.
+- `agenzia/vendita/script.md`: Italian sales scripts.
+- `agenzia/leads/`: lead page (private artifact "Клиенты Больцано"). `estrai_overture.py` regenerates `leads.json` from Overture Maps; `leads.json` holds phone numbers and stays out of git (the repo is public).
+- Multilingual sites: `"langs": ["it","de","en"]` + `"i18n": {"de": {...}}` in the client JSON (see `pizzeria-il-larice.json`).
 
 Requirements: Python 3 + `pip install qrcode`, Node + Playwright (pre-installed in the cloud environment). The fonts are local in `sitegen/fonts/` (OFL); never use Google Fonts from a CDN on client sites (GDPR).
 This environment has no GPU: Wan2.2 cannot run here.

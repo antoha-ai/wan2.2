@@ -1,0 +1,128 @@
+{
+  "demo": true,
+  "theme": "ristorante",
+  "langs": ["it", "de", "en"],
+  "name": "Pizzeria Il Larice",
+  "city": "Bolzano",
+  "kicker": "Pizzeria · Bolzano",
+  "tagline": "Impasto a lunga lievitazione, forno a legna e ingredienti dell'Alto Adige: speck, formaggi di malga e mele della Val Venosta.",
+  "address": "Via Esempio 00, 39100 Bolzano",
+  "phone": "+39 000 000 0000",
+  "whatsapp": "+39 000 000 0000",
+  "wa_text": "Buongiorno, vorrei prenotare un tavolo per ",
+  "site_url": "https://example.com/pizzeria-il-larice",
+  "price_range": "€€",
+  "about": [
+    "Una pizzeria di quartiere con 50 coperti e un forno a legna acceso tutte le sere.",
+    "L'impasto riposa 48 ore. Pizze anche da asporto: ordina su WhatsApp e passa a ritirarla."
+  ],
+  "facts": [["48 ore", "di lievitazione dell'impasto"], ["Forno a legna", "acceso tutte le sere"], ["Asporto", "ordina su WhatsApp"]],
+  "menu": [
+    {"category": "Antipasti", "items": [
+      {"name": "Tagliere altoatesino", "desc": "Speck Alto Adige IGP, formaggi di malga, pane di segale", "price": "€14"},
+      {"name": "Bruschette miste", "price": "€6"}
+    ]},
+    {"category": "Pizze classiche", "items": [
+      {"name": "Margherita", "desc": "Pomodoro, mozzarella, basilico", "price": "€8"},
+      {"name": "Marinara", "desc": "Pomodoro, aglio, origano", "price": "€7"},
+      {"name": "Diavola", "desc": "Pomodoro, mozzarella, salame piccante", "price": "€9,5"},
+      {"name": "Quattro formaggi", "price": "€10"}
+    ]},
+    {"category": "Pizze del territorio", "items": [
+      {"name": "Larice", "desc": "Mozzarella, speck, funghi porcini, rucola", "price": "€12,5"},
+      {"name": "Malga", "desc": "Mozzarella, formaggio di malga, cipolla rossa, speck croccante", "price": "€12"},
+      {"name": "Venosta", "desc": "Mozzarella, mela, noci, gorgonzola", "price": "€11,5"}
+    ]},
+    {"category": "Dolci", "items": [
+      {"name": "Strudel di mele", "desc": "Con panna", "price": "€5,5"},
+      {"name": "Tiramisù", "price": "€6"}
+    ]},
+    {"category": "Bevande", "items": [
+      {"name": "Birra alla spina 0,4 l", "price": "€5"},
+      {"name": "Lagrein, calice", "price": "€5"},
+      {"name": "Acqua 0,75 l", "price": "€3"}
+    ]}
+  ],
+  "menu_note": "Coperto €2.",
+  "hours": [["Lunedì", "Chiuso"], ["Martedì", "18:00–23:00"], ["Mercoledì", "18:00–23:00"], ["Giovedì", "18:00–23:00"], ["Venerdì", "18:00–23:30"], ["Sabato", "12:00–14:00 · 18:00–23:30"], ["Domenica", "12:00–14:00 · 18:00–23:00"]],
+  "directions": "A 10 minuti a piedi da Piazza Walther. Fermata autobus a 100 metri.",
+  "i18n": {
+    "de": {
+      "kicker": "Pizzeria · Bozen",
+      "city": "Bozen",
+      "tagline": "Lang gereifter Teig, Holzofen und Zutaten aus Südtirol: Speck, Almkäse und Äpfel aus dem Vinschgau.",
+      "address": "Beispielstraße 00, 39100 Bozen",
+      "wa_text": "Guten Tag, ich möchte einen Tisch reservieren für ",
+      "about": [
+        "Eine Pizzeria im Viertel mit 50 Plätzen und einem Holzofen, der jeden Abend brennt.",
+        "Der Teig ruht 48 Stunden. Pizza auch zum Mitnehmen: per WhatsApp bestellen und abholen."
+      ],
+      "facts": [["48 Stunden", "Teigreife"], ["Holzofen", "jeden Abend in Betrieb"], ["Zum Mitnehmen", "per WhatsApp bestellen"]],
+      "menu": [
+        {"category": "Vorspeisen", "items": [
+          {"name": "Südtiroler Brettl", "desc": "Südtiroler Speck g.g.A., Almkäse, Roggenbrot", "price": "€14"},
+          {"name": "Gemischte Bruschette", "price": "€6"}
+        ]},
+        {"category": "Klassische Pizzen", "items": [
+          {"name": "Margherita", "desc": "Tomate, Mozzarella, Basilikum", "price": "€8"},
+          {"name": "Marinara", "desc": "Tomate, Knoblauch, Oregano", "price": "€7"},
+          {"name": "Diavola", "desc": "Tomate, Mozzarella, scharfe Salami", "price": "€9,5"},
+          {"name": "Vier Käse", "price": "€10"}
+        ]},
+        {"category": "Pizzen aus der Region", "items": [
+          {"name": "Larice", "desc": "Mozzarella, Speck, Steinpilze, Rucola", "price": "€12,5"},
+          {"name": "Malga", "desc": "Mozzarella, Almkäse, rote Zwiebeln, knuspriger Speck", "price": "€12"},
+          {"name": "Venosta", "desc": "Mozzarella, Apfel, Walnüsse, Gorgonzola", "price": "€11,5"}
+        ]},
+        {"category": "Desserts", "items": [
+          {"name": "Apfelstrudel", "desc": "Mit Sahne", "price": "€5,5"},
+          {"name": "Tiramisù", "price": "€6"}
+        ]},
+        {"category": "Getränke", "items": [
+          {"name": "Bier vom Fass 0,4 l", "price": "€5"},
+          {"name": "Lagrein, Glas", "price": "€5"},
+          {"name": "Wasser 0,75 l", "price": "€3"}
+        ]}
+      ],
+      "menu_note": "Gedeck €2.",
+      "directions": "10 Gehminuten vom Waltherplatz. Bushaltestelle in 100 Metern."
+    },
+    "en": {
+      "tagline": "Slow-rising dough, a wood-fired oven and South Tyrolean ingredients: speck, alpine cheese and Vinschgau apples.",
+      "wa_text": "Hello, I'd like to book a table for ",
+      "about": [
+        "A neighbourhood pizzeria with 50 seats and a wood-fired oven lit every evening.",
+        "Our dough rests for 48 hours. Takeaway too: order on WhatsApp and pick it up."
+      ],
+      "facts": [["48 hours", "of dough rising"], ["Wood-fired oven", "lit every evening"], ["Takeaway", "order on WhatsApp"]],
+      "menu": [
+        {"category": "Starters", "items": [
+          {"name": "South Tyrolean board", "desc": "Alto Adige PGI speck, alpine cheese, rye bread", "price": "€14"},
+          {"name": "Mixed bruschetta", "price": "€6"}
+        ]},
+        {"category": "Classic pizzas", "items": [
+          {"name": "Margherita", "desc": "Tomato, mozzarella, basil", "price": "€8"},
+          {"name": "Marinara", "desc": "Tomato, garlic, oregano", "price": "€7"},
+          {"name": "Diavola", "desc": "Tomato, mozzarella, spicy salami", "price": "€9.5"},
+          {"name": "Four cheeses", "price": "€10"}
+        ]},
+        {"category": "Local pizzas", "items": [
+          {"name": "Larice", "desc": "Mozzarella, speck, porcini mushrooms, rocket", "price": "€12.5"},
+          {"name": "Malga", "desc": "Mozzarella, alpine cheese, red onion, crispy speck", "price": "€12"},
+          {"name": "Venosta", "desc": "Mozzarella, apple, walnuts, gorgonzola", "price": "€11.5"}
+        ]},
+        {"category": "Desserts", "items": [
+          {"name": "Apple strudel", "desc": "With cream", "price": "€5.5"},
+          {"name": "Tiramisù", "price": "€6"}
+        ]},
+        {"category": "Drinks", "items": [
+          {"name": "Draught beer 0.4 l", "price": "€5"},
+          {"name": "Lagrein, glass", "price": "€5"},
+          {"name": "Water 0.75 l", "price": "€3"}
+        ]}
+      ],
+      "menu_note": "Cover charge €2.",
+      "directions": "10 minutes' walk from Piazza Walther. Bus stop 100 metres away."
+    }
+  }
+}

@@ -33,32 +33,32 @@ THEMES = {
         schema="Restaurant", bg="#ffffff", ink="#241612", main="#b71c1c", on_main="#ffffff",
         soft="#fbefe9", accent="#2e6b3a", head="DM Serif Display", head_w=400,
         body="DM Sans", fonts=[("dm-serif-display", 400), ("dm-sans", 400), ("dm-sans", 700)],
-        list_title="Il menu", cta="Prenota un tavolo", art="pizza"),
+        art="pizza"),
     "barbiere": dict(
         schema="HairSalon", bg="#ffffff", ink="#141416", main="#1c1c1f", on_main="#ffffff",
         soft="#f1f1f3", accent="#d62828", head="Oswald", head_w=600,
         body="Inter", fonts=[("oswald", 600), ("inter", 400), ("inter", 700)],
-        list_title="Servizi e prezzi", cta="Prenota su WhatsApp", art="pole"),
+        art="pole"),
     "bnb": dict(
         schema="BedAndBreakfast", bg="#ffffff", ink="#132235", main="#1d4e89", on_main="#ffffff",
         soft="#eaf1f9", accent="#e0a106", head="Cormorant Garamond", head_w=600,
         body="Nunito Sans", fonts=[("cormorant-garamond", 600), ("nunito-sans", 400), ("nunito-sans", 700)],
-        list_title="Le camere", cta="Chiedi disponibilità", art="facade"),
+        art="facade"),
     "artigiano": dict(
         schema="HomeAndConstructionBusiness", bg="#ffffff", ink="#111111", main="#ffcc00", on_main="#111111",
         soft="#fff7d1", accent="#0057b8", head="Archivo Black", head_w=400,
         body="Archivo", fonts=[("archivo-black", 400), ("archivo", 400), ("archivo", 700)],
-        list_title="Cosa facciamo", cta="Richiedi un preventivo", art="wrench"),
+        art="wrench"),
     "estetica": dict(
         schema="BeautySalon", bg="#ffffff", ink="#2b1626", main="#5b2a4a", on_main="#ffffff",
         soft="#f8e8ee", accent="#c2577a", head="Marcellus", head_w=400,
         body="Jost", fonts=[("marcellus", 400), ("jost", 400), ("jost", 600)],
-        list_title="Trattamenti", cta="Prenota un trattamento", art="lotus"),
+        art="lotus"),
     "generico": dict(
         schema="LocalBusiness", bg="#ffffff", ink="#14161a", main="#0b5d63", on_main="#ffffff",
         soft="#e8f2f2", accent="#c1121f", head="Literata", head_w=600,
         body="Inter", fonts=[("literata", 600), ("inter", 400), ("inter", 700)],
-        list_title="Servizi", cta="Contattaci", art="shop"),
+        art="shop"),
 }
 
 
@@ -171,6 +171,58 @@ footer p{{margin:4px 0;opacity:.85}}
 """
 
 
+# Testi dell'interfaccia per lingua. Aggiungere una lingua = aggiungere un blocco qui.
+LABELS = {
+    "it": dict(name="IT", days=DAYS, closed="Chiuso", about="Chi siamo", hours="Orari", where="Dove siamo",
+               contacts="Contatti", contact_title="Contattaci", call="Chiama", directions="Indicazioni",
+               maps="Indicazioni su Google Maps", gallery="Galleria", reviews="Dicono di noi",
+               open_menu="Apri il menu digitale", allergens="Allergeni: chiedi al personale.", back="Torna al sito",
+               demo="Sito dimostrativo · attività e dati di esempio", demo_menu="Menu dimostrativo · dati di esempio",
+               nocookie="Questo sito non usa cookie di profilazione né servizi di tracciamento.", menu="Menu",
+               scan_menu="Scansiona per il menu", scan_site="Scansiona per visitare il sito", services="Servizi",
+               wa_text="Buongiorno, vi scrivo dal vostro sito. "),
+    "de": dict(name="DE", days=["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"],
+               closed="Ruhetag", about="Über uns", hours="Öffnungszeiten", where="So finden Sie uns",
+               contacts="Kontakt", contact_title="Kontakt", call="Anrufen", directions="Route",
+               maps="Route in Google Maps", gallery="Galerie", reviews="Das sagen unsere Gäste",
+               open_menu="Digitale Speisekarte öffnen", allergens="Allergene: Bitte fragen Sie unser Personal.",
+               back="Zur Website", demo="Demo-Website · Betrieb und Daten sind Beispiele",
+               demo_menu="Demo-Speisekarte · Beispieldaten",
+               nocookie="Diese Website verwendet keine Profiling-Cookies und keine Tracking-Dienste.", menu="Speisekarte",
+               scan_menu="Scannen für die Speisekarte", scan_site="Scannen für unsere Website", services="Leistungen",
+               wa_text="Guten Tag, ich schreibe Ihnen über Ihre Website. "),
+    "en": dict(name="EN", days=["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+               closed="Closed", about="About us", hours="Opening hours", where="Find us", contacts="Contact",
+               contact_title="Get in touch", call="Call", directions="Directions", maps="Directions on Google Maps",
+               gallery="Gallery", reviews="What guests say", open_menu="Open the digital menu",
+               allergens="Allergens: please ask our staff.", back="Back to the website",
+               demo="Demo website · business and details are examples", demo_menu="Demo menu · sample data",
+               nocookie="This website uses no profiling cookies or tracking services.", menu="Menu",
+               scan_menu="Scan for the menu", scan_site="Scan to visit our website", services="Services",
+               wa_text="Hello, I'm writing from your website. "),
+}
+THEME_TEXT = {  # (titolo lista, pulsante principale) per tema e lingua
+    "ristorante": {"it": ("Il menu", "Prenota un tavolo"), "de": ("Speisekarte", "Tisch reservieren"), "en": ("Menu", "Book a table")},
+    "barbiere": {"it": ("Servizi e prezzi", "Prenota su WhatsApp"), "de": ("Leistungen und Preise", "Termin per WhatsApp"), "en": ("Services and prices", "Book on WhatsApp")},
+    "bnb": {"it": ("Le camere", "Chiedi disponibilità"), "de": ("Zimmer", "Verfügbarkeit anfragen"), "en": ("Rooms", "Check availability")},
+    "artigiano": {"it": ("Cosa facciamo", "Richiedi un preventivo"), "de": ("Unsere Leistungen", "Angebot anfordern"), "en": ("What we do", "Request a quote")},
+    "estetica": {"it": ("Trattamenti", "Prenota un trattamento"), "de": ("Behandlungen", "Behandlung buchen"), "en": ("Treatments", "Book a treatment")},
+    "generico": {"it": ("Servizi", "Contattaci"), "de": ("Leistungen", "Kontakt aufnehmen"), "en": ("Services", "Contact us")},
+}
+
+
+def page_name(base, lang, langs):
+    """index.html / index-de.html, menu.html / menu-de.html"""
+    return f"{base}.html" if lang == langs[0] else f"{base}-{lang}.html"
+
+
+def localized(c, lang):
+    """Unisce i testi tradotti (c['i18n'][lang]) sopra quelli di base."""
+    if lang == c["langs"][0]:
+        return c
+    return {**c, **c.get("i18n", {}).get(lang, {})}
+
+
 def jsonld(c, t):
     data = {
         "@context": "https://schema.org", "@type": t["schema"], "name": c["name"],
@@ -184,16 +236,20 @@ def jsonld(c, t):
     return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 
 
-def head(c, t, title, desc, extra_css=""):
-    url = c.get("site_url", "")
-    initial = e(c["name"][:1].upper())
+def head(c, t, title, desc, lang="it", base="index", extra_css=""):
+    url = c.get("site_url", "").rstrip("/")
+    langs = c.get("langs", ["it"])
     fav = (f"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
            f"%3Crect width='64' height='64' rx='14' fill='{urllib.parse.quote(t['main'])}'/%3E"
            f"%3Ctext x='32' y='44' font-size='34' text-anchor='middle' font-family='Georgia' "
            f"fill='{urllib.parse.quote(t['on_main'])}'%3E{urllib.parse.quote(c['name'][:1].upper())}%3C/text%3E%3C/svg%3E")
-    canon = f'<link rel="canonical" href="{e(url)}">' if url else ""
+    links = ""
+    if url:
+        links = f'<link rel="canonical" href="{e(url)}/{page_name(base, lang, langs)}">'
+        links += "".join(f'<link rel="alternate" hreflang="{l}" href="{e(url)}/{page_name(base, l, langs)}">'
+                         for l in langs if len(langs) > 1)
     return f"""<!DOCTYPE html>
-<html lang="it">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -203,22 +259,35 @@ def head(c, t, title, desc, extra_css=""):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="website">
-{canon}
+{links}
 <link rel="icon" href="{fav}">
 <script type="application/ld+json">{jsonld(c, t)}</script>
-<style>{font_css(t['fonts'])}{base_css(t)}{extra_css}</style>
+<style>{font_css(t['fonts'])}{base_css(t)}.lang{{display:flex;gap:4px}}.lang a{{font-size:14px;font-weight:700;padding:6px 8px;border-radius:8px;text-decoration:none}}.lang a[aria-current]{{background:rgba(255,255,255,.2)}}{extra_css}</style>
 </head>
 <body>
 """
 
 
-def hours_table(c):
-    rows = "".join(f"<tr data-day='{e(d)}'><td>{e(d)}</td><td>{e(h)}</td></tr>" for d, h in c.get("hours", []))
-    return f"<table class='hours'>{rows}</table>" if rows else ""
+def lang_switch(c, lang, base):
+    langs = c.get("langs", ["it"])
+    if len(langs) < 2:
+        return ""
+    return "<span class='lang'>" + "".join(
+        f"<a href='{page_name(base, l, langs)}' hreflang='{l}'{' aria-current=true' if l == lang else ''}>{LABELS[l]['name']}</a>"
+        for l in langs) + "</span>"
 
 
-TODAY_JS = """<script>{const d=['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'][new Date().getDay()];
-document.querySelectorAll('tr[data-day]').forEach(r=>{if(r.dataset.day===d)r.classList.add('today')})}</script>"""
+def hours_table(c, L):
+    rows = []
+    for i, (d, h) in enumerate(c.get("hours", [])):
+        day = L["days"][i] if d in DAYS else d          # i giorni si traducono da soli
+        text = L["closed"] if h == "Chiuso" else h
+        rows.append(f"<tr data-i='{i}'><td>{e(day)}</td><td>{e(text)}</td></tr>")
+    return f"<table class='hours'>{''.join(rows)}</table>" if rows else ""
+
+
+TODAY_JS = """<script>{const i=(new Date().getDay()+6)%7;
+document.querySelectorAll('tr[data-i]').forEach(r=>{if(+r.dataset.i===i)r.classList.add('today')})}</script>"""
 
 
 def menu_html(menu):
@@ -237,63 +306,65 @@ def slugify(s):
     return "-".join(p for p in out.split("-") if p)
 
 
-def build_site(c, t, out):
+def build_site(c, t, out, lang):
+    L, langs = LABELS[lang], c["langs"]
+    tt_list, tt_cta = THEME_TEXT[c.get("theme", "generico")][lang]
     name, city = c["name"], c.get("city", "")
     title = f"{name} – {city}" if city else name
     desc = c.get("description") or f"{name}: {c.get('tagline', '')} {city}".strip()
     phone, wa = c.get("phone", ""), c.get("whatsapp", "")
-    cta_label = c.get("cta", t["cta"])
-    cta_href = wa_url(wa, c.get("wa_text", f"Buongiorno, vi scrivo dal vostro sito. ")) if wa else f"tel:{digits(phone)}"
+    cta_label = c.get("cta", tt_cta)
+    cta_href = wa_url(wa, c.get("wa_text", L["wa_text"])) if wa else f"tel:{digits(phone)}"
     art = f"<img src='{e(c['hero_image'])}' alt='{e(name)}'>" if c.get("hero_image") else ART[t["art"]](t)
+    list_title = c.get("list_title", tt_list)
+    menu_page = page_name("menu", lang, langs)
 
     has_menu = bool(c.get("menu"))
     list_id = "menu" if has_menu else "servizi"
-    nav = [("Chi siamo", "chi-siamo"), (c.get("list_title", t["list_title"]), list_id),
-           ("Orari", "orari"), ("Contatti", "contatti")]
+    nav = [(L["about"], "chi-siamo"), (list_title, list_id), (L["hours"], "orari"), (L["contacts"], "contatti")]
     nav_html = "".join(f"<a href='#{i}'>{e(l)}</a>" for l, i in nav)
 
-    parts = [head(c, t, title, desc)]
+    parts = [head(c, t, title, desc, lang, "index")]
     if c.get("demo"):
-        parts.append("<div class='demo'>Sito dimostrativo · attività e dati di esempio</div>")
-    parts.append(f"""<header class="top"><div class="wrap"><b>{e(name)}</b><nav>{nav_html}</nav></div></header>
+        parts.append(f"<div class='demo'>{L['demo']}</div>")
+    parts.append(f"""<header class="top"><div class="wrap"><b>{e(name)}</b><nav>{nav_html}</nav>{lang_switch(c, lang, 'index')}</div></header>
 <section class="hero"><div class="wrap">
 <div><p class="city">{e(c.get('kicker', city))}</p><h1>{e(name)}</h1><p class="tag">{e(c.get('tagline'))}</p>
 <div class="acts"><a class="btn fill" href="{e(cta_href)}">{e(cta_label)}</a>
-{'<a class="btn" href="tel:' + digits(phone) + '">Chiama ' + e(phone) + '</a>' if phone else ''}</div></div>
+{'<a class="btn" href="tel:' + digits(phone) + '">' + L['call'] + ' ' + e(phone) + '</a>' if phone else ''}</div></div>
 <div class="art">{art}</div></div></section>""")
 
     facts = "".join(f"<div><strong>{e(f[0])}</strong>{e(f[1])}</div>" for f in c.get("facts", []))
     about = "".join(f"<p>{e(p)}</p>" for p in c.get("about", []))
-    parts.append(f"""<section id="chi-siamo"><div class="wrap about"><div><h2>{e(c.get('about_title', 'Chi siamo'))}</h2>{about}</div>
+    parts.append(f"""<section id="chi-siamo"><div class="wrap about"><div><h2>{e(c.get('about_title', L['about']))}</h2>{about}</div>
 <div class="facts">{facts}</div></div></section>""")
 
     if has_menu:
-        menu_link = "<p><a class='btn' href='menu.html'>Apri il menu digitale</a></p>"
-        parts.append(f"""<section id="menu" class="alt"><div class="wrap"><h2>{e(c.get('list_title', t['list_title']))}</h2>
-<div class="cols">{menu_html(c['menu'])}</div>{menu_link}
-<p style="font-size:14px;opacity:.75">Allergeni: chiedi al personale. {e(c.get('menu_note', ''))}</p></div></section>""")
+        parts.append(f"""<section id="menu" class="alt"><div class="wrap"><h2>{e(list_title)}</h2>
+<div class="cols">{menu_html(c['menu'])}</div><p><a class='btn' href='{menu_page}'>{L['open_menu']}</a></p>
+<p style="font-size:14px;opacity:.75">{L['allergens']} {e(c.get('menu_note', ''))}</p></div></section>""")
     if c.get("services"):
         cards = "".join(
             f"<div class='card'><h3>{e(s['name'])}</h3><p>{e(s.get('desc'))}</p>"
             f"{'<div class=price>' + e(s['price']) + '</div>' if s.get('price') else ''}</div>" for s in c["services"])
         sid = "servizi" if not has_menu else "servizi-extra"
-        title2 = c.get("list_title", t["list_title"]) if not has_menu else c.get("services_title", "Servizi")
+        title2 = list_title if not has_menu else c.get("services_title", L["services"])
         parts.append(f"""<section id="{sid}" class="alt"><div class="wrap"><h2>{e(title2)}</h2><div class="grid">{cards}</div></div></section>""")
 
     if c.get("gallery"):
         imgs = "".join(f"<img src='{e(g)}' alt='{e(name)}' loading='lazy'>" for g in c["gallery"])
-        parts.append(f"<section><div class='wrap'><h2>Galleria</h2><div class='gallery'>{imgs}</div></div></section>")
+        parts.append(f"<section><div class='wrap'><h2>{L['gallery']}</h2><div class='gallery'>{imgs}</div></div></section>")
 
     if c.get("reviews"):  # solo recensioni reali, copiate con il permesso del cliente
         rv = "".join(f"<blockquote><div class='s'>{'★' * int(r.get('stars', 5))}</div><p>{e(r['text'])}</p>"
                      f"<footer>— {e(r['author'])}</footer></blockquote>" for r in c["reviews"])
-        parts.append(f"<section class='alt'><div class='wrap'><h2>Dicono di noi</h2><div class='reviews'>{rv}</div></div></section>")
+        parts.append(f"<section class='alt'><div class='wrap'><h2>{L['reviews']}</h2><div class='reviews'>{rv}</div></div></section>")
 
     parts.append(f"""<section id="orari"><div class="wrap info">
-<div><h2>Orari</h2>{hours_table(c)}</div>
-<div><h2>Dove siamo</h2><p style="font-size:20px">{e(c.get('address'))}</p>
+<div><h2>{L['hours']}</h2>{hours_table(c, L)}</div>
+<div><h2>{L['where']}</h2><p style="font-size:20px">{e(c.get('address'))}</p>
 <p>{e(c.get('directions', ''))}</p>
-<a class="btn" href="{e(maps_url(c.get('address')))}">Indicazioni su Google Maps</a></div></div></section>""")
+<a class="btn" href="{e(maps_url(c.get('address')))}">{L['maps']}</a></div></div></section>""")
 
     socials = []
     if c.get("instagram"):
@@ -301,36 +372,38 @@ def build_site(c, t, out):
     if c.get("facebook"):
         socials.append(f"<a class='btn' href='{e(c['facebook'])}'>Facebook</a>")
     email = f"<p>Email: <a href='mailto:{e(c['email'])}'>{e(c['email'])}</a></p>" if c.get("email") else ""
-    parts.append(f"""<section id="contatti" class="contact"><div class="wrap"><h2>{e(c.get('contact_title', 'Contattaci'))}</h2>
+    parts.append(f"""<section id="contatti" class="contact"><div class="wrap"><h2>{e(c.get('contact_title', L['contact_title']))}</h2>
 {'<a class="big" href="tel:' + digits(phone) + '">' + e(phone) + '</a>' if phone else ''}{email}
 <div class="acts">{'<a class="btn fill" href="' + e(cta_href) + '">' + e(cta_label) + '</a>' if wa else ''}{''.join(socials)}</div></div></section>""")
 
     piva = f"P.IVA {e(c['piva'])}" if c.get("piva") else ""
     parts.append(f"""<footer><div class="wrap"><p><b>{e(name)}</b> · {e(c.get('address'))}</p>
-<p>{piva}</p><p>Questo sito non usa cookie di profilazione né servizi di tracciamento.</p></div></footer>
-<nav class="bar">{'<a href="tel:' + digits(phone) + '">Chiama</a>' if phone else ''}
-{'<a href="' + e(wa_url(wa)) + '">WhatsApp</a>' if wa else ''}<a href="{e(maps_url(c.get('address')))}">Indicazioni</a></nav>
+<p>{piva}</p><p>{L['nocookie']}</p></div></footer>
+<nav class="bar">{'<a href="tel:' + digits(phone) + '">' + L['call'] + '</a>' if phone else ''}
+{'<a href="' + e(wa_url(wa)) + '">WhatsApp</a>' if wa else ''}<a href="{e(maps_url(c.get('address')))}">{L['directions']}</a></nav>
 {TODAY_JS}
 </body></html>""")
-    (out / "index.html").write_text("\n".join(parts), encoding="utf-8")
+    (out / page_name("index", lang, langs)).write_text("\n".join(parts), encoding="utf-8")
 
 
-def build_menu_page(c, t, out):
+def build_menu_page(c, t, out, lang):
+    L, langs = LABELS[lang], c["langs"]
     chips = "".join(f"<a href='#{e(slugify(cat['category']))}'>{e(cat['category'])}</a>" for cat in c["menu"])
     css = """.mh{background:var(--main);color:var(--on);padding:28px 0 18px}.mh h1{font-size:40px;margin:0}
+.mh .wrap{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
 .chips{position:sticky;top:0;z-index:3;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:12px 20px;
 border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
 .chips a{flex:none;text-decoration:none;font-weight:700;font-size:15px;padding:10px 16px;border-radius:999px;background:var(--soft)}
 main{padding:24px 0 80px}"""
-    page = head(c, t, f"Menu – {c['name']}", f"Menu digitale di {c['name']}", css)
-    page += f"""{"<div class='demo'>Menu dimostrativo · dati di esempio</div>" if c.get('demo') else ''}
-<header class="mh"><div class="wrap"><p style="margin:0;opacity:.85">{e(c.get('city'))}</p><h1>{e(c['name'])}</h1></div></header>
+    page = head(c, t, f"{L['menu']} – {c['name']}", f"{L['menu']} {c['name']}", lang, "menu", css)
+    page += f"""{"<div class='demo'>" + L['demo_menu'] + "</div>" if c.get('demo') else ''}
+<header class="mh"><div class="wrap"><div><p style="margin:0;opacity:.85">{e(c.get('city'))}</p><h1>{e(c['name'])}</h1></div>{lang_switch(c, lang, 'menu')}</div></header>
 <nav class="chips">{chips}</nav>
 <main><div class="wrap">{menu_html(c['menu'])}
-<p style="font-size:14px;opacity:.75">Allergeni: chiedi al personale. {e(c.get('menu_note', ''))}</p>
-<p><a class="btn" href="index.html">Torna al sito</a></p></div></main>
+<p style="font-size:14px;opacity:.75">{L['allergens']} {e(c.get('menu_note', ''))}</p>
+<p><a class="btn" href="{page_name('index', lang, langs)}">{L['back']}</a></p></div></main>
 <footer><div class="wrap"><p>{e(c['name'])} · {e(c.get('address'))}</p></div></footer></body></html>"""
-    (out / "menu.html").write_text(page, encoding="utf-8")
+    (out / page_name("menu", lang, langs)).write_text(page, encoding="utf-8")
 
 
 def build_qr(c, t, out):
@@ -348,22 +421,24 @@ def build_qr(c, t, out):
     img = qrcode.make(target, image_factory=qrcode.image.svg.SvgPathImage, box_size=10, border=2)
     svg = img.to_string(encoding="unicode")
     (out / "qr.svg").write_text(svg, encoding="utf-8")
-    label = "Scansiona per il menu" if c.get("menu") else "Scansiona per visitare il sito"
-    card = f"""<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    key = "scan_menu" if c.get("menu") else "scan_site"
+    label = " · ".join(LABELS[l][key] for l in c["langs"])
+    card = f"""<!DOCTYPE html><html lang="{c['langs'][0]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>QR – {e(c['name'])}</title><style>{font_css(t['fonts'])}
 @page{{size:A6;margin:0}}body{{margin:0;font-family:'{t['body']}',sans-serif;display:grid;place-items:center;min-height:100vh;background:#eee}}
 .card{{width:105mm;height:148mm;background:{t['main']};color:{t['on_main']};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6mm;text-align:center;padding:8mm;box-sizing:border-box}}
 h1{{font-family:'{t['head']}',serif;font-weight:{t['head_w']};font-size:26pt;margin:0;line-height:1.05}}
 .q{{background:#fff;padding:4mm;border-radius:4mm;width:62mm}}.q svg{{width:100%;height:auto;display:block}}
-p{{margin:0;font-size:13pt;font-weight:700}}small{{font-size:9pt;opacity:.8}}
+p{{margin:0;font-size:12pt;font-weight:700}}small{{font-size:9pt;opacity:.8}}
 @media print{{body{{background:none}}}}</style></head><body><div class="card"><h1>{e(c['name'])}</h1>
-<div class="q">{svg}</div><p>{label}</p><small>{e(target)}</small></div></body></html>"""
+<div class="q">{svg}</div><p>{e(label)}</p><small>{e(target)}</small></div></body></html>"""
     (out / "tavolo.html").write_text(card, encoding="utf-8")
 
 
 def build_client(path):
     c = json.loads(path.read_text(encoding="utf-8"))
     c.setdefault("slug", path.stem)
+    c.setdefault("langs", ["it"])
     t = THEMES[c.get("theme", "generico")]
     out = DIST / c["slug"]
     out.mkdir(parents=True, exist_ok=True)
@@ -371,11 +446,13 @@ def build_client(path):
     assets = CLIENTS / c["slug"]  # foto del cliente: clients/<slug>/img/...
     if assets.is_dir():
         shutil.copytree(assets, out, dirs_exist_ok=True)
-    build_site(c, t, out)
-    if c.get("menu"):
-        build_menu_page(c, t, out)
+    for lang in c["langs"]:
+        cl = localized(c, lang)
+        build_site(cl, t, out, lang)
+        if cl.get("menu"):
+            build_menu_page(cl, t, out, lang)
     build_qr(c, t, out)
-    print(f"  ok {c['slug']}  ->  {out.relative_to(ROOT.parent)}/index.html")
+    print(f"  ok {c['slug']} [{'/'.join(c['langs'])}]  ->  {out.relative_to(ROOT.parent)}/index.html")
     return c
 
 
