@@ -180,7 +180,8 @@ LABELS = {
                demo="Sito dimostrativo · attività e dati di esempio", demo_menu="Menu dimostrativo · dati di esempio",
                nocookie="Questo sito non usa cookie di profilazione né servizi di tracciamento.", menu="Menu",
                scan_menu="Scansiona per il menu", scan_site="Scansiona per visitare il sito", services="Servizi",
-               wa_text="Buongiorno, vi scrivo dal vostro sito. "),
+               wa_text="Buongiorno, vi scrivo dal vostro sito. ",
+               bozza="Bozza gratuita preparata da {by} per {name} · non è il sito ufficiale"),
     "de": dict(name="DE", days=["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"],
                closed="Ruhetag", about="Über uns", hours="Öffnungszeiten", where="So finden Sie uns",
                contacts="Kontakt", contact_title="Kontakt", call="Anrufen", directions="Route",
@@ -190,7 +191,8 @@ LABELS = {
                demo_menu="Demo-Speisekarte · Beispieldaten",
                nocookie="Diese Website verwendet keine Profiling-Cookies und keine Tracking-Dienste.", menu="Speisekarte",
                scan_menu="Scannen für die Speisekarte", scan_site="Scannen für unsere Website", services="Leistungen",
-               wa_text="Guten Tag, ich schreibe Ihnen über Ihre Website. "),
+               wa_text="Guten Tag, ich schreibe Ihnen über Ihre Website. ",
+               bozza="Kostenloser Entwurf von {by} für {name} · nicht die offizielle Website"),
     "en": dict(name="EN", days=["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
                closed="Closed", about="About us", hours="Opening hours", where="Find us", contacts="Contact",
                contact_title="Get in touch", call="Call", directions="Directions", maps="Directions on Google Maps",
@@ -199,7 +201,8 @@ LABELS = {
                demo="Demo website · business and details are examples", demo_menu="Demo menu · sample data",
                nocookie="This website uses no profiling cookies or tracking services.", menu="Menu",
                scan_menu="Scan for the menu", scan_site="Scan to visit our website", services="Services",
-               wa_text="Hello, I'm writing from your website. "),
+               wa_text="Hello, I'm writing from your website. ",
+               bozza="Free draft by {by} for {name} · not the official website"),
 }
 THEME_TEXT = {  # (titolo lista, pulsante principale) per tema e lingua
     "ristorante": {"it": ("Il menu", "Prenota un tavolo"), "de": ("Speisekarte", "Tisch reservieren"), "en": ("Menu", "Book a table")},
@@ -256,6 +259,7 @@ def head(c, t, title, desc, lang="it", base="index", extra_css=""):
 <title>{e(title)}</title>
 <meta name="claude:search" content="{e(c['name'])}: sito web di un'attività locale con orari, servizi, contatti e pulsanti per chiamare o scrivere su WhatsApp. Pagina vetrina per piccola impresa, mobile-first.">
 <meta name="description" content="{e(desc)}">
+{'<meta name="robots" content="noindex">' if c.get("bozza_di") else ''}
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="website">
@@ -321,11 +325,13 @@ def build_site(c, t, out, lang):
 
     has_menu = bool(c.get("menu"))
     list_id = "menu" if has_menu else "servizi"
-    nav = [(L["about"], "chi-siamo"), (list_title, list_id), (L["hours"], "orari"), (L["contacts"], "contatti")]
+    nav = [(L["about"], "chi-siamo"), (list_title, list_id), (L["hours"] if c.get("hours") else L["where"], "orari"), (L["contacts"], "contatti")]
     nav_html = "".join(f"<a href='#{i}'>{e(l)}</a>" for l, i in nav)
 
     parts = [head(c, t, title, desc, lang, "index")]
-    if c.get("demo"):
+    if c.get("bozza_di"):
+        parts.append(f"<div class='demo'>{L['bozza'].format(by=e(c['bozza_di']), name=e(name))}</div>")
+    elif c.get("demo"):
         parts.append(f"<div class='demo'>{L['demo']}</div>")
     parts.append(f"""<header class="top"><div class="wrap"><b>{e(name)}</b><nav>{nav_html}</nav>{lang_switch(c, lang, 'index')}</div></header>
 <section class="hero"><div class="wrap">
@@ -360,8 +366,9 @@ def build_site(c, t, out, lang):
                      f"<footer>— {e(r['author'])}</footer></blockquote>" for r in c["reviews"])
         parts.append(f"<section class='alt'><div class='wrap'><h2>{L['reviews']}</h2><div class='reviews'>{rv}</div></div></section>")
 
+    hours_col = f"<div><h2>{L['hours']}</h2>{hours_table(c, L)}</div>" if c.get("hours") else ""
     parts.append(f"""<section id="orari"><div class="wrap info">
-<div><h2>{L['hours']}</h2>{hours_table(c, L)}</div>
+{hours_col}
 <div><h2>{L['where']}</h2><p style="font-size:20px">{e(c.get('address'))}</p>
 <p>{e(c.get('directions', ''))}</p>
 <a class="btn" href="{e(maps_url(c.get('address')))}">{L['maps']}</a></div></div></section>""")
@@ -439,7 +446,9 @@ def build_client(path):
     c = json.loads(path.read_text(encoding="utf-8"))
     c.setdefault("slug", path.stem)
     c.setdefault("langs", ["it"])
-    t = THEMES[c.get("theme", "generico")]
+    t = {**THEMES[c.get("theme", "generico")], **c.get("colors", {})}
+    if c.get("art"):
+        t["art"] = c["art"]
     out = DIST / c["slug"]
     out.mkdir(parents=True, exist_ok=True)
     copy_fonts(t["fonts"], out)

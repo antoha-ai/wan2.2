@@ -109,4 +109,31 @@ def shop(t):
 <rect x="0" y="370" width="400" height="30" fill="#8f8f8f"/></svg>"""
 
 
-ART = {"pizza": pizza, "pole": pole, "facade": facade, "wrench": wrench, "lotus": lotus, "shop": shop}
+def hair(t):
+    teeth = "".join(f"<rect x='{x}' y='352' width='5' height='26' rx='2' fill='{t['main']}'/>" for x in range(82, 320, 11))
+    return f"""<svg viewBox="0 0 400 400" role="img" aria-label="Forbici da parrucchiere e pettine">
+<rect width="400" height="400" rx="28" fill="{t['soft']}"/>
+<circle cx="200" cy="175" r="130" fill="#fff" opacity=".65"/>
+<polygon points="192,206 296,52 310,60 214,214" fill="#c9ccd3" stroke="#8b8f99" stroke-width="3"/>
+<polygon points="208,206 104,52 90,60 186,214" fill="#dfe2e8" stroke="#8b8f99" stroke-width="3"/>
+<line x1="200" y1="208" x2="160" y2="262" stroke="{t['accent']}" stroke-width="16" stroke-linecap="round"/>
+<line x1="200" y1="208" x2="240" y2="262" stroke="{t['accent']}" stroke-width="16" stroke-linecap="round"/>
+<circle cx="146" cy="290" r="36" fill="none" stroke="{t['accent']}" stroke-width="16"/>
+<circle cx="254" cy="290" r="36" fill="none" stroke="{t['accent']}" stroke-width="16"/>
+<circle cx="200" cy="208" r="9" fill="#8b8f99"/>
+<rect x="76" y="334" width="248" height="22" rx="6" fill="{t['main']}"/>{teeth}</svg>"""
+
+
+def nails(t):
+    return f"""<svg viewBox="0 0 400 400" role="img" aria-label="Smalto per unghie">
+<rect width="400" height="400" rx="28" fill="{t['soft']}"/>
+<circle cx="200" cy="200" r="140" fill="#fff" opacity=".65"/>
+<rect x="172" y="70" width="56" height="110" rx="10" fill="#2b2b2b"/>
+<rect x="160" y="172" width="80" height="20" rx="6" fill="#3a3a3a"/>
+<rect x="130" y="188" width="140" height="150" rx="36" fill="{t['accent']}"/>
+<rect x="150" y="206" width="22" height="104" rx="11" fill="#fff" opacity=".35"/>
+<path d="M300 120 l8 18 18 8 -18 8 -8 18 -8 -18 -18 -8 18 -8z" fill="{t['main']}"/>
+<path d="M96 250 l6 12 12 6 -12 6 -6 12 -6 -12 -12 -6 12 -6z" fill="{t['main']}" opacity=".7"/></svg>"""
+
+
+ART = {"hair": hair, "nails": nails, "pizza": pizza, "pole": pole, "facade": facade, "wrench": wrench, "lotus": lotus, "shop": shop}
