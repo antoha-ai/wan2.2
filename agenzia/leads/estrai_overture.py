@@ -29,7 +29,7 @@ NICHE = {
 }
 PACK = {"Bellezza": "Sito vetrina 390 €", "Ristorazione": "Menu QR 3 lingue 179 € + sito", "Artigiani": "Sito vetrina 390 €", "Alloggi": "Sito completo IT/DE 690 €"}
 DE = re.compile(r"[äöüß]|\b(friseur|gasthof|gasthaus|stube|keller|hof|haus|elektro|malerei|tischlerei|konditorei|schneiderei|wirtshaus|hütte|bau|gmbh|kg|des|der|die|und|zum|zur)\b", re.I)
-COLS = ["id", "names", "basic_category", "taxonomy", "confidence", "websites", "socials", "phones", "addresses", "bbox", "operating_status", "brand"]
+COLS = ["id", "names", "basic_category", "taxonomy", "confidence", "websites", "socials", "emails", "phones", "addresses", "bbox", "operating_status", "brand"]
 S = requests.Session()
 
 
@@ -95,7 +95,7 @@ def leads(rows):
         nic, group = NICHE[cat]
         score = (3 if group in ("Bellezza", "Ristorazione") else 2) + mobile + bool(socials) + (loc.lower() in GOOD_LOC) - 2 * de
         out.append(dict(score=score, gruppo=group, nicchia=nic, nome=name, indirizzo=a.get("freeform") or "", localita=loc,
-                        telefono=phone, whatsapp=mobile, social=socials[0] if socials else "", lingua="DE" if de else "IT",
+                        telefono=phone, whatsapp=mobile, social=socials[0] if socials else "", email=(r.get("emails") or [""])[0], lingua="DE" if de else "IT",
                         pacchetto=PACK[group]))
     out.sort(key=lambda o: (-o["score"], o["gruppo"], o["nome"]))
     return out
