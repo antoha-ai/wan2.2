@@ -58,3 +58,23 @@ Based on Anthropic's `frontend-design` skill (github.com/anthropics/skills, Apac
   - **B&B:** shutters (persiane) rhythm;
   - **artisans:** a blueprint/measurement grid.
 - Real photos from the client beat any pattern. Once a client sends photos, use `hero_image` and `gallery`.
+
+## Other installed design skills (in `.claude/skills/`, all MIT or Apache-2.0)
+
+Use them with these steps:
+1. **Plan.** Run `ui-ux-pro-max` → `python3 .claude/skills/ui-ux-pro-max/scripts/search.py "<niche> <city>" --design-system -p "<Name>"`. It suggests a style, palette, font pairing and section order. Treat the output as input to your own choices, not a template.
+2. **Art direction.** Use `design-taste-frontend` (Taste) and `frontend-design` (Anthropic) to pick one bold idea per client and to avoid the generic AI look.
+3. **Copy.** Use `taste-copywriting` for plain, precise wording. Italian and German stay natural; no marketing filler.
+4. **Critique and polish.** Use `impeccable` ("audit", "critique", "polish") on the built page in `agenzia/dist/<slug>/`.
+5. **Final check.** Run `web-design-guidelines` (Vercel rules) before showing a client.
+6. **References.** `design-md` fetches DESIGN.md files of known sites as structure references, never to copy a brand.
+7. **Diagrams for the user** (plans, flows, not client sites): `archify`, `diagram-design`.
+
+Our constraints override any of these skills:
+- Fonts are local OFL woff2 from `@fontsource/*`. Never load them from a Google Fonts CDN.
+- Pages are single-file HTML with no external JS. No GSAP or library CDNs: use CSS animations.
+- No carousels or auto-rotating testimonials.
+- Use real reviews only.
+- Pages must stay fast on phones.
+
+Understand-Anything (Lum1104) was not installed. It is a full plugin with a build step and auto-update hooks that call the network on every Bash command. Install it only if the user explicitly wants codebase maps.
