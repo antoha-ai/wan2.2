@@ -69,6 +69,9 @@ def ripples(t, rnd):
                        f'stroke-opacity="{max(.08, .5 - k * .025):.2f}" stroke-width="{1.6 if k % 3 else 2.4}" '
                        f'style="animation-delay:{k * 70}ms;transform-origin:{cx:.0f}px {cy:.0f}px"/>')
     sx, sy = centers[0][0], centers[0][1]
+    for k in range(3):  # onde che continuano ad allargarsi, come un piccolo video in loop
+        out.append(f'<circle class="wave" cx="{sx:.0f}" cy="{sy:.0f}" r="260" fill="none" stroke="{on}" stroke-width="2" '
+                   f'style="animation-delay:{k * 1.5:.1f}s;transform-origin:{sx:.0f}px {sy:.0f}px"/>')
     out.append(f'<ellipse cx="{sx:.0f}" cy="{sy:.0f}" rx="26" ry="19" fill="{acc}"/>')
     out.append(f'<ellipse cx="{sx + 34:.0f}" cy="{sy + 22:.0f}" rx="15" ry="11" fill="{soft}"/>')
     return _svg("".join(out), "ripples")
@@ -111,20 +114,25 @@ def shutters(t, rnd):
     out, cols, rows, gap = [], 3, 4, 22
     pw, ph = (W - gap * (cols + 1)) / cols, (H - gap * (rows + 1)) / rows
     lit = {rnd.randrange(cols * rows) for _ in range(2)}
+    tilt = rnd.choice([i for i in range(cols * rows) if i not in lit])
     for r in range(rows):
         for c in range(cols):
             x0, y0, i = gap + c * (pw + gap), gap + r * (ph + gap), r * cols + c
             if i in lit:
-                out.append(f'<rect x="{x0:.0f}" y="{y0:.0f}" width="{pw:.0f}" height="{ph:.0f}" fill="{acc}" fill-opacity=".9"/>')
+                out.append(f'<rect class="lit" x="{x0:.0f}" y="{y0:.0f}" width="{pw:.0f}" height="{ph:.0f}" fill="{acc}" fill-opacity=".9"/>')
             out.append(f'<rect x="{x0:.0f}" y="{y0:.0f}" width="{pw:.0f}" height="{ph:.0f}" fill="none" stroke="{on}" '
                        f'stroke-opacity=".35" stroke-width="2"/>')
             out.append(f'<line x1="{x0 + pw / 2:.0f}" y1="{y0:.0f}" x2="{x0 + pw / 2:.0f}" y2="{y0 + ph:.0f}" stroke="{on}" stroke-opacity=".3" stroke-width="2"/>')
             n = 11
+            if i == tilt:
+                out.append('<g class="tilt">')
             for s in range(n):
                 sy = y0 + 8 + s * (ph - 16) / n
                 out.append(f'<rect class="sl" x="{x0 + 6:.0f}" y="{sy:.0f}" width="{pw - 12:.0f}" height="{(ph - 16) / n * .55:.1f}" '
                            f'fill="{on}" fill-opacity="{.5 if i in lit else rnd.uniform(.14, .26):.2f}" '
                            f'style="animation-delay:{i * 60 + s * 18}ms"/>')
+            if i == tilt:
+                out.append('</g>')
     return _svg("".join(out), "shutters")
 
 
@@ -150,6 +158,9 @@ def blueprint(t, rnd):
         col, sw = (acc, 9) if k == 0 else (on, rnd.choice([5, 7]))
         out.append(f'<path class="pp" d="{d}" pathLength="1" fill="none" stroke="{col}" stroke-width="{sw}" '
                    f'stroke-linejoin="round" stroke-linecap="round" stroke-opacity="{.95 if k == 0 else .8}" style="animation-delay:{k * 220}ms"/>')
+        if k == 0:
+            out.append(f'<path class="flow" d="{d}" fill="none" stroke="#ffffff" stroke-opacity=".9" stroke-width="3" '
+                       f'stroke-dasharray="10 22" stroke-linecap="round"/>')
     y = rnd.choice(range(150, H - 150, 30))  # quota
     out.append(f'<g stroke="{on}" stroke-opacity=".7" stroke-width="1.5"><line x1="60" y1="{y}" x2="300" y2="{y}"/>'
                f'<line x1="60" y1="{y - 10}" x2="60" y2="{y + 10}"/><line x1="300" y1="{y - 10}" x2="300" y2="{y + 10}"/></g>'
@@ -165,6 +176,7 @@ CSS = """
 .pat-swatches .stick{transform:rotate(var(--r))}
 .pat-blueprint .pp{stroke-dasharray:1;stroke-dashoffset:0}
 .pat-weave rect,.pat-shutters .sl,.pat-stripes .s{transform-box:fill-box}
+.pat-shutters .lit{transform-box:fill-box}
 @media(prefers-reduced-motion:no-preference){
 .pat-strands path{stroke-dashoffset:1;animation:pdraw 2.4s cubic-bezier(.3,.6,.2,1) forwards}
 .pat-swatches .stick{animation:pfan 1.1s cubic-bezier(.2,.8,.2,1) both}
@@ -174,6 +186,26 @@ CSS = """
 .pat-stripes .s{animation:pslide 1s cubic-bezier(.2,.8,.2,1) both}
 .pat-shutters .sl{transform-origin:center;animation:psy 0.9s cubic-bezier(.3,.7,.2,1) both}
 .pat-blueprint .pp{stroke-dashoffset:1;animation:pdraw 2s cubic-bezier(.4,.2,.2,1) forwards}}
+@media(prefers-reduced-motion:no-preference){
+.pat-strands{transform-origin:50% 0;animation:psway 9s ease-in-out 2.4s infinite alternate both}
+.pat-swatches .stick{animation:pfan 1.1s cubic-bezier(.2,.8,.2,1) both,pbreathe 5s ease-in-out 1.2s infinite alternate}
+.pat-ripples .wave{animation:pwave 4.5s cubic-bezier(.2,.6,.3,1) infinite}
+.pat-weave{animation:pdrift 16s ease-in-out 1.4s infinite alternate both}
+.pat-stripes{animation:proll 9s ease-in-out 1s infinite alternate both}
+.pat-shutters .lit{animation:pglow 3.2s ease-in-out infinite alternate}
+.pat-shutters .tilt .sl{animation:psy .9s cubic-bezier(.3,.7,.2,1) both,ptilt 3.6s ease-in-out 1.6s infinite alternate}
+.pat-blueprint .flow{animation:pflow 1.3s linear infinite,pshow .4s ease 2.2s forwards}}
+.pat-ripples .wave{opacity:0}
+.pat-blueprint .flow{opacity:0}
+@keyframes psway{to{transform:skewX(-3deg) translateX(14px)}}
+@keyframes pbreathe{to{transform:rotate(calc(var(--r) * 1.15))}}
+@keyframes pwave{from{transform:scale(.12);opacity:.7}to{transform:scale(1.5);opacity:0}}
+@keyframes pdrift{from{transform:scale(1.12) translate(0,0)}to{transform:scale(1.12) translate(-3%,2%)}}
+@keyframes proll{from{transform:scale(1.18) translateY(0)}to{transform:scale(1.18) translateY(-7%)}}
+@keyframes pglow{to{opacity:.5}}
+@keyframes ptilt{to{transform:scaleY(.3)}}
+@keyframes pflow{to{stroke-dashoffset:-32}}
+@keyframes pshow{to{opacity:1}}
 @keyframes psy{from{transform:scaleY(.08)}}
 @keyframes psx{from{transform:scaleX(0)}}
 @keyframes pslide{from{transform:translateX(-60px);opacity:0}}

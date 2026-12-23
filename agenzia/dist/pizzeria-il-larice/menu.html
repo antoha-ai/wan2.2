@@ -15,7 +15,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b71c1c'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' font-family='Georgia' fill='%23ffffff'%3EP%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "Pizzeria Il Larice", "address": "Via Esempio 00, 39100 Bolzano", "telephone": "+39 000 000 0000", "url": "https://example.com/pizzeria-il-larice", "description": "Impasto a lunga lievitazione, forno a legna e ingredienti dell'Alto Adige: speck, formaggi di malga e mele della Val Venosta.", "openingHours": ["Lunedì: Chiuso", "Martedì: 18:00–23:00", "Mercoledì: 18:00–23:00", "Giovedì: 18:00–23:00", "Venerdì: 18:00–23:30", "Sabato: 12:00–14:00 · 18:00–23:30", "Domenica: 12:00–14:00 · 18:00–23:00"], "priceRange": "€€"}</script>
 <style>@font-face{font-family:'Gloock';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/gloock-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Manrope';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/manrope-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Manrope';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/manrope-latin-700-normal.woff2) format('woff2')}
-:root{color-scheme:light;--bg:#ffffff;--ink:#241612;--main:#b71c1c;--on:#ffffff;
+:root{color-scheme:light;--bg:#fdf6f3;--ink:#241612;--main:#b71c1c;--on:#ffffff;
 --soft:#fbefe9;--acc:#2e6b3a;--head:'Gloock',Georgia,serif;--body:'Manrope',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -95,7 +95,7 @@ footer p{margin:4px 0;opacity:.85}
 .hv2 .pat svg{width:100%;height:100%;display:block}
 .hv2 .wrap{display:block;position:relative;width:100%}
 .hv2 .hx{max-width:680px;padding:96px 0 80px}
-.hv2 h1{font-size:clamp(54px,9.4vw,128px);line-height:.94;letter-spacing:-.02em;margin-bottom:.28em;text-wrap:balance}
+.hv2 h1{font-size:clamp(46px,7.6vw,104px);line-height:.96;letter-spacing:-.02em;margin-bottom:.28em;text-wrap:balance}
 .hv2 .tag{font-size:clamp(18px,2vw,21px);max-width:36ch}
 .hv2 .city{font-weight:600;opacity:.8;margin-bottom:18px}
 @media(max-width:760px){.hv2{min-height:0}.hv2 .pat{inset:0 0 auto 0;height:300px;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
@@ -110,11 +110,40 @@ footer p{margin:4px 0;opacity:.85}
 .steps ol{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:32px;counter-reset:st}
 .steps li{counter-increment:st;max-width:34ch}
 .steps li::before{content:counter(st);display:block;font-family:var(--head);font-weight:400;font-size:72px;line-height:1;color:var(--acc);margin-bottom:10px}
+@media(min-width:761px){.svc{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+section{padding:52px 0}
+.svc{grid-template-columns:1fr 1fr;column-gap:18px}
+.svc li{grid-template-columns:1fr;padding:16px 0;align-content:start}
+.svc h3{font-size:21px}
+.svc p{font-size:14px;line-height:1.45}
+.svc .price{grid-column:1;grid-row:auto}
+.facts{grid-template-columns:1fr 1fr;gap:0 18px}
+.facts div{padding:12px 0}
+.facts strong{font-size:20px;line-height:1.2}
+.about{gap:16px}
+.steps ol{gap:14px;margin-top:18px}
+.steps li{display:grid;grid-template-columns:48px 1fr;align-items:start;max-width:none}
+.steps li::before{font-size:44px;margin:0}
+}
+.btn{transition:transform .2s ease,box-shadow .2s ease}
+@media(hover:hover){.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px color-mix(in srgb,var(--ink) 25%,transparent)}
+.svc li{transition:padding-left .25s ease}.svc li:hover{padding-left:8px}}
+@media(prefers-reduced-motion:no-preference){
+.hv2 .hx>*{animation:hin .9s cubic-bezier(.2,.8,.2,1) both}
+.hv2 .hx>*:nth-child(2){animation-delay:.08s}.hv2 .hx>*:nth-child(3){animation-delay:.16s}.hv2 .hx>*:nth-child(4){animation-delay:.24s}
+.bar{animation:barin .6s cubic-bezier(.2,.8,.2,1) .9s both}
+@supports(animation-timeline:view()){
+.svc li,.facts div,.steps li,.info>*,table.hours tr{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 22%}}}
+@keyframes hin{from{opacity:0;transform:translateY(26px)}}
+@keyframes barin{from{transform:translateY(140%)}}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
 
 .pat-strands path{stroke-dasharray:1;stroke-dashoffset:0}
 .pat-swatches .stick{transform:rotate(var(--r))}
 .pat-blueprint .pp{stroke-dasharray:1;stroke-dashoffset:0}
 .pat-weave rect,.pat-shutters .sl,.pat-stripes .s{transform-box:fill-box}
+.pat-shutters .lit{transform-box:fill-box}
 @media(prefers-reduced-motion:no-preference){
 .pat-strands path{stroke-dashoffset:1;animation:pdraw 2.4s cubic-bezier(.3,.6,.2,1) forwards}
 .pat-swatches .stick{animation:pfan 1.1s cubic-bezier(.2,.8,.2,1) both}
@@ -124,6 +153,26 @@ footer p{margin:4px 0;opacity:.85}
 .pat-stripes .s{animation:pslide 1s cubic-bezier(.2,.8,.2,1) both}
 .pat-shutters .sl{transform-origin:center;animation:psy 0.9s cubic-bezier(.3,.7,.2,1) both}
 .pat-blueprint .pp{stroke-dashoffset:1;animation:pdraw 2s cubic-bezier(.4,.2,.2,1) forwards}}
+@media(prefers-reduced-motion:no-preference){
+.pat-strands{transform-origin:50% 0;animation:psway 9s ease-in-out 2.4s infinite alternate both}
+.pat-swatches .stick{animation:pfan 1.1s cubic-bezier(.2,.8,.2,1) both,pbreathe 5s ease-in-out 1.2s infinite alternate}
+.pat-ripples .wave{animation:pwave 4.5s cubic-bezier(.2,.6,.3,1) infinite}
+.pat-weave{animation:pdrift 16s ease-in-out 1.4s infinite alternate both}
+.pat-stripes{animation:proll 9s ease-in-out 1s infinite alternate both}
+.pat-shutters .lit{animation:pglow 3.2s ease-in-out infinite alternate}
+.pat-shutters .tilt .sl{animation:psy .9s cubic-bezier(.3,.7,.2,1) both,ptilt 3.6s ease-in-out 1.6s infinite alternate}
+.pat-blueprint .flow{animation:pflow 1.3s linear infinite,pshow .4s ease 2.2s forwards}}
+.pat-ripples .wave{opacity:0}
+.pat-blueprint .flow{opacity:0}
+@keyframes psway{to{transform:skewX(-3deg) translateX(14px)}}
+@keyframes pbreathe{to{transform:rotate(calc(var(--r) * 1.15))}}
+@keyframes pwave{from{transform:scale(.12);opacity:.7}to{transform:scale(1.5);opacity:0}}
+@keyframes pdrift{from{transform:scale(1.12) translate(0,0)}to{transform:scale(1.12) translate(-3%,2%)}}
+@keyframes proll{from{transform:scale(1.18) translateY(0)}to{transform:scale(1.18) translateY(-7%)}}
+@keyframes pglow{to{opacity:.5}}
+@keyframes ptilt{to{transform:scaleY(.3)}}
+@keyframes pflow{to{stroke-dashoffset:-32}}
+@keyframes pshow{to{opacity:1}}
 @keyframes psy{from{transform:scaleY(.08)}}
 @keyframes psx{from{transform:scaleX(0)}}
 @keyframes pslide{from{transform:translateX(-60px);opacity:0}}

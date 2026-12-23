@@ -19,7 +19,7 @@ import urllib.parse
 from pathlib import Path
 
 from art import ART
-from patterns import CSS as PATTERN_CSS, pattern
+from patterns import CSS as PATTERN_CSS, mix, pattern
 
 ROOT = Path(__file__).resolve().parent
 CLIENTS = ROOT / "clients"
@@ -197,7 +197,7 @@ footer p{{margin:4px 0;opacity:.85}}
 .hv2 .pat svg{{width:100%;height:100%;display:block}}
 .hv2 .wrap{{display:block;position:relative;width:100%}}
 .hv2 .hx{{max-width:680px;padding:96px 0 80px}}
-.hv2 h1{{font-size:clamp(54px,9.4vw,128px);line-height:.94;letter-spacing:{t.get('h1_track', '-.01em')};margin-bottom:.28em;text-wrap:balance}}
+.hv2 h1{{font-size:clamp(46px,7.6vw,104px);line-height:.96;letter-spacing:{t.get('h1_track', '-.01em')};margin-bottom:.28em;text-wrap:balance}}
 .hv2 .tag{{font-size:clamp(18px,2vw,21px);max-width:36ch}}
 .hv2 .city{{font-weight:600;opacity:.8;margin-bottom:18px}}
 @media(max-width:760px){{.hv2{{min-height:0}}.hv2 .pat{{inset:0 0 auto 0;height:300px;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}}
@@ -212,6 +212,34 @@ footer p{{margin:4px 0;opacity:.85}}
 .steps ol{{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:32px;counter-reset:st}}
 .steps li{{counter-increment:st;max-width:34ch}}
 .steps li::before{{content:counter(st);display:block;font-family:var(--head);font-weight:{t['head_w']};font-size:72px;line-height:1;color:var(--acc);margin-bottom:10px}}
+@media(min-width:761px){{.svc{{grid-template-columns:1fr 1fr}}}}
+@media(max-width:760px){{
+section{{padding:52px 0}}
+.svc{{grid-template-columns:1fr 1fr;column-gap:18px}}
+.svc li{{grid-template-columns:1fr;padding:16px 0;align-content:start}}
+.svc h3{{font-size:21px}}
+.svc p{{font-size:14px;line-height:1.45}}
+.svc .price{{grid-column:1;grid-row:auto}}
+.facts{{grid-template-columns:1fr 1fr;gap:0 18px}}
+.facts div{{padding:12px 0}}
+.facts strong{{font-size:20px;line-height:1.2}}
+.about{{gap:16px}}
+.steps ol{{gap:14px;margin-top:18px}}
+.steps li{{display:grid;grid-template-columns:48px 1fr;align-items:start;max-width:none}}
+.steps li::before{{font-size:44px;margin:0}}
+}}
+.btn{{transition:transform .2s ease,box-shadow .2s ease}}
+@media(hover:hover){{.btn:hover{{transform:translateY(-2px);box-shadow:0 10px 24px color-mix(in srgb,var(--ink) 25%,transparent)}}
+.svc li{{transition:padding-left .25s ease}}.svc li:hover{{padding-left:8px}}}}
+@media(prefers-reduced-motion:no-preference){{
+.hv2 .hx>*{{animation:hin .9s cubic-bezier(.2,.8,.2,1) both}}
+.hv2 .hx>*:nth-child(2){{animation-delay:.08s}}.hv2 .hx>*:nth-child(3){{animation-delay:.16s}}.hv2 .hx>*:nth-child(4){{animation-delay:.24s}}
+.bar{{animation:barin .6s cubic-bezier(.2,.8,.2,1) .9s both}}
+@supports(animation-timeline:view()){{
+.svc li,.facts div,.steps li,.info>*,table.hours tr{{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 22%}}}}}}
+@keyframes hin{{from{{opacity:0;transform:translateY(26px)}}}}
+@keyframes barin{{from{{transform:translateY(140%)}}}}
+@keyframes rise{{from{{opacity:0;transform:translateY(28px)}}}}
 """
 
 
@@ -506,6 +534,8 @@ def build_client(path):
     if c.get("art"):
         t["art"] = c["art"]
     t.update(STYLES.get(t.get("art"), {}))
+    if t["bg"].lower() == "#ffffff":  # niente bianco pieno: un velo del colore dell'attività, più caldo e meno "vuoto"
+        t["bg"] = mix(t["soft"], "#ffffff", .45)
     out = DIST / c["slug"]
     out.mkdir(parents=True, exist_ok=True)
     copy_fonts(t["fonts"], out)
