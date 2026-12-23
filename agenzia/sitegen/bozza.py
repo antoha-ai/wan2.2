@@ -13,6 +13,7 @@ import hashlib
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -22,8 +23,8 @@ BY = "Anton Omelchenko"
 KINDS = {
     "hair": dict(
         art="hair", kicker=("Parrucchiere", "Friseur"),
-        tag=("Taglio, colore e piega in {via} a Bolzano. Prenota il tuo appuntamento con un messaggio su WhatsApp.",
-             "Schnitt, Farbe und Styling in Bozen. Termin einfach per WhatsApp vereinbaren."),
+        tag=("Taglio, colore e piega in {via} a {city}. Prenota il tuo appuntamento con un messaggio su WhatsApp.",
+             "Schnitt, Farbe und Styling in {stadt}. Termin einfach per WhatsApp vereinbaren."),
         what=("taglio, colore e piega per donna e uomo", "Schnitt, Farbe und Styling für Damen und Herren"),
         it=[("Taglio donna", "Su misura per il tuo viso e il tuo stile"), ("Taglio uomo", "Classico o moderno"),
             ("Piega", "Liscia, mossa o raccolta"), ("Colore", "Copertura dei capelli bianchi e colori moda"),
@@ -33,8 +34,8 @@ KINDS = {
             ("Strähnen und Balayage", "Natürliche Lichtreflexe"), ("Pflegebehandlungen", "Aufbauend und feuchtigkeitsspendend")]),
     "nails": dict(
         art="nails", kicker=("Nail studio", "Nagelstudio"),
-        tag=("Manicure, semipermanente, ricostruzione e nail art in {via} a Bolzano. Prenota su WhatsApp.",
-             "Maniküre, Shellac, Gel-Modellage und Nail Art in Bozen. Termin per WhatsApp buchen."),
+        tag=("Manicure, semipermanente, ricostruzione e nail art in {via} a {city}. Prenota su WhatsApp.",
+             "Maniküre, Shellac, Gel-Modellage und Nail Art in {stadt}. Termin per WhatsApp buchen."),
         what=("manicure, semipermanente, ricostruzione in gel, nail art e pedicure",
               "Maniküre, Shellac, Gel-Modellage, Nail Art und Pediküre"),
         it=[("Manicure classica", "Mani curate e unghie in ordine"), ("Semipermanente", "Colore che dura più a lungo dello smalto"),
@@ -45,8 +46,8 @@ KINDS = {
             ("Nail Art", "Verzierungen und Motive auf Wunsch"), ("Pediküre", "Gepflegte, entspannte Füße")]),
     "beauty": dict(
         art="lotus", kicker=("Centro estetico", "Kosmetikstudio"),
-        tag=("Trattamenti viso e corpo, ceretta e massaggi in {via} a Bolzano. Prenota il tuo momento su WhatsApp.",
-             "Gesichts- und Körperbehandlungen, Waxing und Massagen in Bozen. Termin per WhatsApp buchen."),
+        tag=("Trattamenti viso e corpo, ceretta e massaggi in {via} a {city}. Prenota il tuo momento su WhatsApp.",
+             "Gesichts- und Körperbehandlungen, Waxing und Massagen in {stadt}. Termin per WhatsApp buchen."),
         what=("trattamenti viso e corpo, ceretta, manicure e massaggi",
               "Gesichts- und Körperbehandlungen, Waxing, Maniküre und Massagen"),
         it=[("Pulizia viso", "Pelle pulita e luminosa"), ("Trattamenti viso", "Idratanti, anti-age e purificanti"),
@@ -55,8 +56,24 @@ KINDS = {
         de=[("Gesichtsreinigung", "Reine, strahlende Haut"), ("Gesichtsbehandlungen", "Feuchtigkeit, Anti-Aging, Klärung"),
             ("Waxing", "Gesicht und Körper"), ("Maniküre und Pediküre", "Gepflegte Hände und Füße"),
             ("Massagen", "Entspannend und lösend"), ("Wimpern und Augenbrauen", "Form, Lifting und Farbe")]),
+    "barber": dict(
+        art="pole", kicker=("Barbiere", "Barbier"),
+        tag=("Taglio, barba e rasatura in {via} a {city}. Prenota con un messaggio su WhatsApp.",
+             "Haarschnitt, Bart und Rasur in {stadt}. Termin einfach per WhatsApp."),
+        what=("taglio uomo, barba e rasatura tradizionale", "Herrenhaarschnitt, Bartpflege und Rasur"),
+        it=[("Taglio uomo", "Classico, moderno o sfumato"), ("Barba", "Regolata e definita"),
+            ("Rasatura tradizionale", "Con panno caldo e rasoio"), ("Taglio e barba", "Il servizio completo"),
+            ("Sfumatura", "Fade pulito e preciso"), ("Taglio bambino", "Per i più piccoli")],
+        de=[("Herrenhaarschnitt", "Klassisch, modern oder mit Fade"), ("Bart", "Getrimmt und in Form gebracht"),
+            ("Nassrasur", "Mit heißem Tuch und Rasiermesser"), ("Schnitt und Bart", "Das komplette Paket"),
+            ("Fade", "Sauber und präzise"), ("Kinderhaarschnitt", "Für die Kleinen")]),
 }
-KIND_OF = {"Parrucchiere": "hair", "Barbiere": "hair", "Unghie": "nails", "Estetista": "beauty",
+# località: (nome italiano, nome tedesco, CAP)
+LOC = {"Bolzano": ("Bolzano", "Bozen", "39100"), "Bozen": ("Bolzano", "Bozen", "39100"),
+       "Laives": ("Laives", "Leifers", "39055"), "Bronzolo": ("Bronzolo", "Branzoll", "39051"),
+       "Renon": ("Renon", "Ritten", "39054"), "Jenesien": ("San Genesio", "Jenesien", "39050"),
+       "San Genesio Atesino": ("San Genesio", "Jenesien", "39050")}
+KIND_OF = {"Parrucchiere": "hair", "Barbiere": "barber", "Unghie": "nails", "Estetista": "beauty",
            "Benessere/spa": "beauty", "Massaggi": "beauty"}
 # (principale, accento, sfondo chiaro, scuro): uno per bozza, scelto in modo stabile dal nome
 PALETTES = [("#1f4e5f", "#e07a5f", "#e8f1f3", "#12303a"), ("#3d2c5e", "#e8913c", "#f3eef8", "#241a38"),
@@ -66,6 +83,7 @@ PALETTES = [("#1f4e5f", "#e07a5f", "#e8f1f3", "#12303a"), ("#3d2c5e", "#e8913c",
 
 
 def slugify(s):
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()  # "Ästhetik" -> "asthetik": nomi file solo ASCII
     return "-".join(p for p in "".join(c.lower() if c.isalnum() else "-" for c in s).split("-") if p)
 
 
@@ -85,38 +103,41 @@ def make(lead, name=None):
     k = KIND_OF.get(lead["nicchia"], "beauty")
     if re.search(r"nail|unghi", lead["nome"], re.I):        # il nome conta più della categoria della mappa
         k = "nails"
-    elif re.search(r"hair|capell|parrucch|barber", lead["nome"], re.I):
+    elif re.search(r"barber|barbier", lead["nome"], re.I):
+        k = "barber"
+    elif re.search(r"hair|capell|parrucch", lead["nome"], re.I):
         k = "hair"
+    city, stadt, cap = LOC.get(lead.get("localita", ""), ("Bolzano", "Bozen", "39100"))
     kind = KINDS[k]
-    name = name or re.sub(r"\s+(Bolzano|Bozen)$", "", lead["nome"]).replace("&", " & ").replace("  ", " ").strip()
+    name = name or re.sub(r"\s+(Bolzano|Bozen|Bz)$", "", lead["nome"]).replace("&", " & ").replace("  ", " ").strip()
     slug = "bz-" + slugify(name)
     street = clean_street(lead["indirizzo"])
     via = re.sub(r"\s+\d.*$", "", street)
     pal = PALETTES[int(hashlib.md5(slug.encode()).hexdigest(), 16) % len(PALETTES)]
     phone = nice_phone(lead["telefono"])
-    facts_it = [["WhatsApp", "prenoti con un messaggio"], [street, "Bolzano"]]
-    facts_de = [["WhatsApp", "Termin per Nachricht"], [street, "Bozen"]]
+    facts_it = [["WhatsApp", "prenoti con un messaggio"], [street, city]]
+    facts_de = [["WhatsApp", "Termin per Nachricht"], [street, stadt]]
     if lead.get("social"):
         facts_it.append(["Facebook", "foto dei lavori e novità"])
         facts_de.append(["Facebook", "Fotos und Neuigkeiten"])
     c = {
-        "bozza_di": BY, "theme": "estetica", "art": kind["art"],
+        "bozza_di": BY, "theme": "barbiere" if k == "barber" else "estetica", "art": kind["art"],
         "colors": dict(zip(("main", "accent", "soft", "ink"), pal)),
-        "langs": ["it", "de"], "name": name, "city": "Bolzano",
-        "kicker": f"{kind['kicker'][0]} a Bolzano", "tagline": kind["tag"][0].format(via=via),
-        "address": f"{street}, 39100 Bolzano", "phone": phone,
+        "langs": ["it", "de"], "name": name, "city": city,
+        "kicker": f"{kind['kicker'][0]} a {city}", "tagline": kind["tag"][0].format(via=via, city=city),
+        "address": f"{street}, {cap} {city}", "phone": phone,
         **({"whatsapp": phone} if lead.get("whatsapp") else {}),
         **({"facebook": lead["social"]} if "facebook.com" in lead.get("social", "") else {}),
         "wa_text": "Buongiorno, vorrei prenotare un appuntamento per ",
         "cta": "Prenota su WhatsApp" if lead.get("whatsapp") else "Chiama ora", "list_title": "Servizi",
-        "about": [f"{name} è un salone a Bolzano dove trovi {kind['what'][0]}."],
+        "about": [f"{name} è un {'barbiere' if k == 'barber' else 'salone'} a {city} dove trovi {kind['what'][0]}."],
         "facts": facts_it,
         "services": [{"name": n, "desc": d} for n, d in kind["it"]],
         "i18n": {"de": {
-            "city": "Bozen", "kicker": f"{kind['kicker'][1]} in Bozen", "tagline": kind["tag"][1],
+            "city": stadt, "kicker": f"{kind['kicker'][1]} in {stadt}", "tagline": kind["tag"][1].format(stadt=stadt),
             "wa_text": "Guten Tag, ich möchte einen Termin vereinbaren für ",
             "cta": "Termin per WhatsApp" if lead.get("whatsapp") else "Jetzt anrufen", "list_title": "Leistungen",
-            "about": [f"{name} ist ein Salon in Bozen für {kind['what'][1]}."],
+            "about": [f"{name} ist ein {'Barbershop' if k == 'barber' else 'Salon'} in {stadt} für {kind['what'][1]}."],
             "facts": facts_de,
             "services": [{"name": n, "desc": d} for n, d in kind["de"]],
         }},

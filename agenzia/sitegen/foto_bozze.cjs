@@ -8,7 +8,8 @@ const dist = path.join(__dirname, '..', 'dist');
   const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, reducedMotion: 'reduce' });
   const problems = []; p.on('pageerror', e => problems.push(e.message));
   for (const s of process.argv.slice(2)) {
-    for (const f of ['index.html', 'index-de.html']) {
+    const fs = require('node:fs');
+    for (const f of ['index.html', 'index-de.html', 'index-it.html'].filter(f => fs.existsSync(path.join(dist, s, f)))) {
       await p.goto('file://' + path.join(dist, s, f)); await p.waitForTimeout(300);
       const w = await p.evaluate(() => document.documentElement.scrollWidth);
       if (w > 390) problems.push(`${s}/${f}: pagina più larga dello schermo (${w}px)`);

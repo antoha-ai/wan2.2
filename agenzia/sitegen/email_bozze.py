@@ -20,19 +20,43 @@ AG = json.loads((ROOT / "agency.json").read_text(encoding="utf-8"))
 PRICE = 390
 RU = re.compile(r"\b(oxana|oksana|olga|irina|natalia|svetlana|tatiana|yulia|ekaterina|marina|galina|ludmila|anastasia|elena\s+\w+ova)\b", re.I)
 
-ATT = {True: "Le allego due foto: la prima pagina vista dal telefono e il sito completo.",
+ATT = {True: "Le allego una foto di come si vede la prima pagina sul telefono.",
        False: "Se vuole vederla, mi risponda a questa email e gliela mando subito in foto."}
 
 
-def body(name, attach):
+# Germanofoni: località dove si scrive in tedesco
+DE_PLACES = re.compile(r"jenesien|san genesio|renon|ritten|sarentino|sarntal", re.I)
+
+ATT_DE = {True: "Im Anhang sehen Sie, wie die Startseite auf dem Handy aussieht.",
+          False: "Wenn Sie ihn sehen möchten, antworten Sie einfach auf diese E-Mail und ich schicke Ihnen ein Foto."}
+
+
+def body_de(name, street, attach):
+    return f"""Guten Tag,
+
+mein Name ist {AG['owner']}, ich wohne in Bozen und erstelle Websites für Betriebe in der Umgebung.
+
+Ich habe {name} in der {street} gesucht und keine eigene Website gefunden. Deshalb habe ich einen Entwurf auf Deutsch und Italienisch vorbereitet, mit Ihren Daten, Ihren Leistungen und einem Knopf für Terminanfragen über WhatsApp. {ATT_DE[attach]}
+
+Wenn er Ihnen gefällt, ergänze ich Preise, Öffnungszeiten und Fotos und stelle ihn in 3 Tagen unter einer eigenen Adresse online. Der Preis beträgt einmalig {PRICE} €, beide Sprachen inklusive.
+
+Falls kein Interesse besteht, ist das völlig in Ordnung: Ich schreibe Ihnen nicht mehr.
+
+Freundliche Grüße
+{AG['owner']}
+Tel. und WhatsApp: {AG['phone']}"""
+
+
+def body(name, attach, street=""):
     ps = "\n\nP.S. Parlo anche russo." if RU.search(name) else ""
+    where = f" in {street}" if street else ""
     return f"""Buongiorno,
 
-mi chiamo {AG['owner']}, vivo a Bolzano e creo siti web per le attività della città.
+mi chiamo {AG['owner']}, vivo a Bolzano e creo siti web per le attività della zona.
 
-Cercando {name} su Google non ho trovato un vostro sito, così ho preparato una bozza gratuita in italiano e in tedesco, con i vostri dati, i servizi e un pulsante per prenotare su WhatsApp. {ATT[attach]}
+Ho cercato {name}{where} su Google e non ho trovato un vostro sito, così ho preparato una bozza in italiano e in tedesco, con i vostri dati, i servizi e un pulsante per prenotare su WhatsApp. {ATT[attach]}
 
-Se le piace, la completo con i vostri prezzi, orari e foto e la metto online con un indirizzo internet a vostro nome in 3 giorni. A gennaio il prezzo di lancio è {PRICE} €, una volta sola, versione in tedesco inclusa.
+Se le piace, la completo con i vostri prezzi, orari e foto e la metto online con un indirizzo a vostro nome in 3 giorni. Il prezzo è {PRICE} € una volta sola, versione in tedesco inclusa.
 
 Se non le interessa, nessun problema: non le scriverò più.
 
@@ -95,11 +119,23 @@ if __name__ == "__main__":
         if not to or to.endswith("qq.com"):
             print(f"  - {slug}: nessuna email utilizzabile ({to or 'manca'}), solo WhatsApp")
             continue
+        same = [k for k, m in old.items() if m["to"].lower() == to.lower() and k != slug]
+        if same:
+            print(f"  - {slug}: stesso indirizzo di {same[0]}, una sola email per indirizzo")
+            continue
         prev = old.get(slug, {})
-        old[slug] = {"slug": slug, "tipo": "bozza", "to": to, "name": c["name"], "subject": f"Bozza gratuita del sito per {c['name']}",
-                     "body": body(c["name"], True), "body_no_attach": body(c["name"], False),
-                     "photos": [f"dist/shots/{slug}-telefono.jpg", f"dist/shots/{slug}-completo.jpg"],
-                     "stato": prev.get("stato", "da inviare")}
+        if prev.get("stato") and prev["stato"] != "da inviare":
+            print(f"  = {slug}: già {prev['stato']}, non la riscrivo")
+            continue
+        street = c["address"].split(",")[0]
+        de = bool(DE_PLACES.search(c["address"]))
+        # oggetto personale, senza parole da volantino ("gratis", "offerta", "€"): passa meglio i filtri antispam
+        subj = f"{c['name']}: Entwurf für Ihre Website" if de else f"{c['name']}: ho preparato una bozza del vostro sito"
+        old[slug] = {"slug": slug, "tipo": "bozza", "lang": "de" if de else "it", "to": to, "name": c["name"], "subject": subj,
+                     "body": body_de(c["name"], street, True) if de else body(c["name"], True, street),
+                     "body_no_attach": body_de(c["name"], street, False) if de else body(c["name"], False, street),
+                     "photos": [f"dist/shots/{slug}-telefono.jpg"],
+                     "stato": "da inviare"}
         print(f"  ok {slug} -> {to}")
     OUT.write_text(json.dumps(list(old.values()), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{sum(m['stato'] == 'da inviare' for m in old.values())} email da inviare in {OUT.name}")
