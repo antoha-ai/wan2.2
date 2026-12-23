@@ -12,7 +12,7 @@ fs.mkdirSync(path.join(dist, 'shots'), { recursive: true });
 
 (async () => {
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 390, height: 800 }, deviceScaleFactor: 1 });
+  const page = await browser.newPage({ viewport: { width: 390, height: 800 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
   for (const s of slugs) {
     await page.goto('file://' + path.join(dist, s, 'index.html'));
     await page.waitForTimeout(300);

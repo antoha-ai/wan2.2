@@ -6,6 +6,7 @@
 <title>Trattoria Il Glicine – Bologna</title>
 <meta name="claude:search" content="Trattoria Il Glicine: sito web di un'attività locale con orari, servizi, contatti e pulsanti per chiamare o scrivere su WhatsApp. Pagina vetrina per piccola impresa, mobile-first.">
 <meta name="description" content="Trattoria Il Glicine: Tagliatelle tirate a mano ogni mattina, ragù che cuoce sei ore e un pergolato di glicine per le sere d&#x27;estate. Bologna">
+
 <meta property="og:title" content="Trattoria Il Glicine – Bologna">
 <meta property="og:description" content="Trattoria Il Glicine: Tagliatelle tirate a mano ogni mattina, ragù che cuoce sei ore e un pergolato di glicine per le sere d&#x27;estate. Bologna">
 <meta property="og:type" content="website">
@@ -83,6 +84,28 @@ footer p{margin:4px 0;opacity:.85}
 .bar a{flex:1;color:#fff;text-align:center;padding:14px 4px;font-weight:700;text-decoration:none;font-size:15px}
 .bar a+a{border-left:1px solid rgba(255,255,255,.2)}
 @media(max-width:760px){.bar{display:flex}}
+.bar{left:12px;right:12px;bottom:12px;border-radius:999px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.bar a.wa{background:var(--acc)}
+.hv2{position:relative;overflow:hidden;padding:0;min-height:min(84svh,740px);display:grid;align-items:end}
+.hv2 .pat{position:absolute;inset:0 0 0 44%}
+.hv2 .pat svg{width:100%;height:100%;display:block}
+.hv2 .wrap{display:block;position:relative;width:100%}
+.hv2 .hx{max-width:680px;padding:96px 0 80px}
+.hv2 h1{font-size:clamp(54px,9.4vw,128px);line-height:.94;letter-spacing:-.01em;margin-bottom:.28em;text-wrap:balance}
+.hv2 .tag{font-size:clamp(18px,2vw,21px);max-width:36ch}
+.hv2 .city{font-weight:600;opacity:.8;margin-bottom:18px}
+@media(max-width:760px){.hv2{min-height:0}.hv2 .pat{inset:0 0 auto 0;height:300px;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.hv2 .hx{padding:236px 0 48px}}
+.svc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));column-gap:64px}
+.svc li{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:22px 0;border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+.svc h3{font-family:var(--head);font-weight:400;font-size:clamp(24px,2.6vw,30px);line-height:1.15;margin:0}
+.svc p{margin:0;opacity:.72;grid-column:1}
+.svc .price{grid-column:2;grid-row:1;font-weight:700;color:var(--main);white-space:nowrap;align-self:baseline}
+.facts div{background:none;border-radius:0;padding:16px 0;border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+.facts strong{font-size:26px}
+.steps ol{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:32px;counter-reset:st}
+.steps li{counter-increment:st;max-width:34ch}
+.steps li::before{content:counter(st);display:block;font-family:var(--head);font-weight:400;font-size:72px;line-height:1;color:var(--acc);margin-bottom:10px}
 .lang{display:flex;gap:4px}.lang a{font-size:14px;font-weight:700;padding:6px 8px;border-radius:8px;text-decoration:none}.lang a[aria-current]{background:rgba(255,255,255,.2)}</style>
 </head>
 <body>
@@ -116,7 +139,7 @@ footer p{margin:4px 0;opacity:.85}
 <footer><div class="wrap"><p><b>Trattoria Il Glicine</b> · Via del Pratello 00, 40122 Bologna</p>
 <p></p><p>Questo sito non usa cookie di profilazione né servizi di tracciamento.</p></div></footer>
 <nav class="bar"><a href="tel:390000000000">Chiama</a>
-<a href="https://wa.me/390000000000">WhatsApp</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Via%20del%20Pratello%2000%2C%2040122%20Bologna">Indicazioni</a></nav>
+<a class="wa" href="https://wa.me/390000000000">WhatsApp</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Via%20del%20Pratello%2000%2C%2040122%20Bologna">Indicazioni</a></nav>
 <script>{const i=(new Date().getDay()+6)%7;
 document.querySelectorAll('tr[data-i]').forEach(r=>{if(+r.dataset.i===i)r.classList.add('today')})}</script>
 </body></html>

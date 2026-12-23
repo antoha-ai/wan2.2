@@ -103,26 +103,31 @@ def make(lead, name=None):
         "bozza_di": BY, "theme": "estetica", "art": kind["art"],
         "colors": dict(zip(("main", "accent", "soft", "ink"), pal)),
         "langs": ["it", "de"], "name": name, "city": "Bolzano",
-        "kicker": f"{kind['kicker'][0]} · Bolzano", "tagline": kind["tag"][0].format(via=via),
+        "kicker": f"{kind['kicker'][0]} a Bolzano", "tagline": kind["tag"][0].format(via=via),
         "address": f"{street}, 39100 Bolzano", "phone": phone,
         **({"whatsapp": phone} if lead.get("whatsapp") else {}),
         **({"facebook": lead["social"]} if "facebook.com" in lead.get("social", "") else {}),
         "wa_text": "Buongiorno, vorrei prenotare un appuntamento per ",
         "cta": "Prenota su WhatsApp" if lead.get("whatsapp") else "Chiama ora", "list_title": "Servizi",
-        "about": [f"{name} è un salone a Bolzano dove trovi {kind['what'][0]}.",
-                  "Prenotare è semplice: scrivi su WhatsApp il giorno che preferisci e ricevi l'orario disponibile."],
+        "about": [f"{name} è un salone a Bolzano dove trovi {kind['what'][0]}."],
         "facts": facts_it,
         "services": [{"name": n, "desc": d} for n, d in kind["it"]],
         "i18n": {"de": {
-            "city": "Bozen", "kicker": f"{kind['kicker'][1]} · Bozen", "tagline": kind["tag"][1],
+            "city": "Bozen", "kicker": f"{kind['kicker'][1]} in Bozen", "tagline": kind["tag"][1],
             "wa_text": "Guten Tag, ich möchte einen Termin vereinbaren für ",
             "cta": "Termin per WhatsApp" if lead.get("whatsapp") else "Jetzt anrufen", "list_title": "Leistungen",
-            "about": [f"{name} ist ein Salon in Bozen für {kind['what'][1]}.",
-                      "Termine sind ganz einfach: Schreiben Sie per WhatsApp Ihren Wunschtag und Sie erhalten einen freien Termin."],
+            "about": [f"{name} ist ein Salon in Bozen für {kind['what'][1]}."],
             "facts": facts_de,
             "services": [{"name": n, "desc": d} for n, d in kind["de"]],
         }},
     }
+    wa = bool(lead.get("whatsapp"))
+    c["steps"] = {"title": "Come prenotare", "items": [
+        ("Scrivi su WhatsApp o chiama" if wa else "Chiama") + ": dicci il servizio e il giorno che preferisci.",
+        "Ti rispondiamo con gli orari liberi.", f"Ti aspettiamo in {street}."]}
+    c["i18n"]["de"]["steps"] = {"title": "So buchen Sie", "items": [
+        ("Schreiben Sie per WhatsApp oder rufen Sie an" if wa else "Rufen Sie an") + ": Leistung und Wunschtag genügen.",
+        "Wir antworten mit freien Terminen.", f"Wir erwarten Sie in der {street}."]}
     (ROOT / "clients" / f"{slug}.json").write_text(json.dumps(c, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return slug
 

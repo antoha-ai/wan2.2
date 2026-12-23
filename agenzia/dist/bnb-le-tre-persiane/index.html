@@ -6,6 +6,7 @@
 <title>B&amp;B Le Tre Persiane – Lecce</title>
 <meta name="claude:search" content="B&amp;B Le Tre Persiane: sito web di un'attività locale con orari, servizi, contatti e pulsanti per chiamare o scrivere su WhatsApp. Pagina vetrina per piccola impresa, mobile-first.">
 <meta name="description" content="B&amp;B Le Tre Persiane: Tre camere in una casa del Settecento, a trecento metri da Piazza Sant&#x27;Oronzo. Colazione con pasticciotto caldo. Lecce">
+
 <meta property="og:title" content="B&amp;B Le Tre Persiane – Lecce">
 <meta property="og:description" content="B&amp;B Le Tre Persiane: Tre camere in una casa del Settecento, a trecento metri da Piazza Sant&#x27;Oronzo. Colazione con pasticciotto caldo. Lecce">
 <meta property="og:type" content="website">
@@ -83,6 +84,28 @@ footer p{margin:4px 0;opacity:.85}
 .bar a{flex:1;color:#fff;text-align:center;padding:14px 4px;font-weight:700;text-decoration:none;font-size:15px}
 .bar a+a{border-left:1px solid rgba(255,255,255,.2)}
 @media(max-width:760px){.bar{display:flex}}
+.bar{left:12px;right:12px;bottom:12px;border-radius:999px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.bar a.wa{background:var(--acc)}
+.hv2{position:relative;overflow:hidden;padding:0;min-height:min(84svh,740px);display:grid;align-items:end}
+.hv2 .pat{position:absolute;inset:0 0 0 44%}
+.hv2 .pat svg{width:100%;height:100%;display:block}
+.hv2 .wrap{display:block;position:relative;width:100%}
+.hv2 .hx{max-width:680px;padding:96px 0 80px}
+.hv2 h1{font-size:clamp(54px,9.4vw,128px);line-height:.94;letter-spacing:-.01em;margin-bottom:.28em;text-wrap:balance}
+.hv2 .tag{font-size:clamp(18px,2vw,21px);max-width:36ch}
+.hv2 .city{font-weight:600;opacity:.8;margin-bottom:18px}
+@media(max-width:760px){.hv2{min-height:0}.hv2 .pat{inset:0 0 auto 0;height:300px;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.hv2 .hx{padding:236px 0 48px}}
+.svc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));column-gap:64px}
+.svc li{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:22px 0;border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+.svc h3{font-family:var(--head);font-weight:600;font-size:clamp(24px,2.6vw,30px);line-height:1.15;margin:0}
+.svc p{margin:0;opacity:.72;grid-column:1}
+.svc .price{grid-column:2;grid-row:1;font-weight:700;color:var(--main);white-space:nowrap;align-self:baseline}
+.facts div{background:none;border-radius:0;padding:16px 0;border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+.facts strong{font-size:26px}
+.steps ol{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:32px;counter-reset:st}
+.steps li{counter-increment:st;max-width:34ch}
+.steps li::before{content:counter(st);display:block;font-family:var(--head);font-weight:600;font-size:72px;line-height:1;color:var(--acc);margin-bottom:10px}
 .lang{display:flex;gap:4px}.lang a{font-size:14px;font-weight:700;padding:6px 8px;border-radius:8px;text-decoration:none}.lang a[aria-current]{background:rgba(255,255,255,.2)}</style>
 </head>
 <body>
@@ -106,7 +129,7 @@ footer p{margin:4px 0;opacity:.85}
 <rect x="0" y="370" width="400" height="30" fill="#8f8f8f"/></svg></div></div></section>
 <section id="chi-siamo"><div class="wrap about"><div><h2>La casa</h2><p>Volte a stella in pietra leccese, pavimenti originali e una terrazza sui tetti del centro storico.</p><p>Prenotando direttamente con noi paghi meno che sui portali e ricevi consigli su spiagge, masserie e ristoranti.</p></div>
 <div class="facts"><div><strong>300 m</strong>da Piazza Sant&#x27;Oronzo</div><div><strong>Colazione</strong>inclusa, con prodotti locali</div><div><strong>Check-in</strong>dalle 14:00, anche autonomo</div></div></div></section>
-<section id="servizi" class="alt"><div class="wrap"><h2>Le camere</h2><div class="grid"><div class='card'><h3>Camera Glicine</h3><p>Matrimoniale, bagno privato, aria condizionata</p><div class=price>da €75 a notte</div></div><div class='card'><h3>Camera Ulivo</h3><p>Tripla con letto singolo aggiuntivo</p><div class=price>da €95 a notte</div></div><div class='card'><h3>Suite Barocco</h3><p>Con terrazza privata sui tetti</p><div class=price>da €120 a notte</div></div></div></div></section>
+<section id="servizi" class="alt"><div class="wrap"><h2>Le camere</h2><ul class="svc"><li><h3>Camera Glicine</h3><span class=price>da €75 a notte</span><p>Matrimoniale, bagno privato, aria condizionata</p></li><li><h3>Camera Ulivo</h3><span class=price>da €95 a notte</span><p>Tripla con letto singolo aggiuntivo</p></li><li><h3>Suite Barocco</h3><span class=price>da €120 a notte</span><p>Con terrazza privata sui tetti</p></li></ul></div></section>
 <section id="orari"><div class="wrap info">
 <div><h2>Orari</h2><table class='hours'><tr data-i='0'><td>Lunedì</td><td>Reception 8:00–20:00</td></tr><tr data-i='1'><td>Martedì</td><td>Reception 8:00–20:00</td></tr><tr data-i='2'><td>Mercoledì</td><td>Reception 8:00–20:00</td></tr><tr data-i='3'><td>Giovedì</td><td>Reception 8:00–20:00</td></tr><tr data-i='4'><td>Venerdì</td><td>Reception 8:00–20:00</td></tr><tr data-i='5'><td>Sabato</td><td>Reception 8:00–20:00</td></tr><tr data-i='6'><td>Domenica</td><td>Reception 8:00–20:00</td></tr></table></div>
 <div><h2>Dove siamo</h2><p style="font-size:20px">Via Giuseppe Libertini 00, 73100 Lecce</p>
@@ -118,7 +141,7 @@ footer p{margin:4px 0;opacity:.85}
 <footer><div class="wrap"><p><b>B&amp;B Le Tre Persiane</b> · Via Giuseppe Libertini 00, 73100 Lecce</p>
 <p></p><p>Questo sito non usa cookie di profilazione né servizi di tracciamento.</p></div></footer>
 <nav class="bar"><a href="tel:390000000000">Chiama</a>
-<a href="https://wa.me/390000000000">WhatsApp</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Via%20Giuseppe%20Libertini%2000%2C%2073100%20Lecce">Indicazioni</a></nav>
+<a class="wa" href="https://wa.me/390000000000">WhatsApp</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Via%20Giuseppe%20Libertini%2000%2C%2073100%20Lecce">Indicazioni</a></nav>
 <script>{const i=(new Date().getDay()+6)%7;
 document.querySelectorAll('tr[data-i]').forEach(r=>{if(+r.dataset.i===i)r.classList.add('today')})}</script>
 </body></html>

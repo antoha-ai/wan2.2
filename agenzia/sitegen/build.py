@@ -19,11 +19,22 @@ import urllib.parse
 from pathlib import Path
 
 from art import ART
+from patterns import CSS as PATTERN_CSS, pattern
 
 ROOT = Path(__file__).resolve().parent
 CLIENTS = ROOT / "clients"
 FONTS = ROOT / "fonts"
 DIST = ROOT.parent / "dist"
+
+# Carattere per mestiere (chiave = "art"): font scelti per il soggetto, motivo grafico nell'apertura.
+STYLES = {
+    "hair": dict(head="Instrument Serif", head_w=400, body="Manrope", h1_track="-.01em",
+                 fonts=[("instrument-serif", 400), ("manrope", 400), ("manrope", 700)]),
+    "nails": dict(head="Bricolage Grotesque", head_w=700, body="Manrope", h1_track="-.035em",
+                  fonts=[("bricolage-grotesque", 700), ("manrope", 400), ("manrope", 700)]),
+    "lotus": dict(head="Fraunces", head_w=300, body="Manrope", h1_track="-.02em",
+                  fonts=[("fraunces", 300), ("manrope", 400), ("manrope", 700)]),
+}
 
 DAYS = ["Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato", "Domenica"]
 
@@ -168,6 +179,28 @@ footer p{{margin:4px 0;opacity:.85}}
 .bar a{{flex:1;color:#fff;text-align:center;padding:14px 4px;font-weight:700;text-decoration:none;font-size:15px}}
 .bar a+a{{border-left:1px solid rgba(255,255,255,.2)}}
 @media(max-width:760px){{.bar{{display:flex}}}}
+.bar{{left:12px;right:12px;bottom:12px;border-radius:999px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.28)}}
+.bar a.wa{{background:var(--acc)}}
+.hv2{{position:relative;overflow:hidden;padding:0;min-height:min(84svh,740px);display:grid;align-items:end}}
+.hv2 .pat{{position:absolute;inset:0 0 0 44%}}
+.hv2 .pat svg{{width:100%;height:100%;display:block}}
+.hv2 .wrap{{display:block;position:relative;width:100%}}
+.hv2 .hx{{max-width:680px;padding:96px 0 80px}}
+.hv2 h1{{font-size:clamp(54px,9.4vw,128px);line-height:.94;letter-spacing:{t.get('h1_track', '-.01em')};margin-bottom:.28em;text-wrap:balance}}
+.hv2 .tag{{font-size:clamp(18px,2vw,21px);max-width:36ch}}
+.hv2 .city{{font-weight:600;opacity:.8;margin-bottom:18px}}
+@media(max-width:760px){{.hv2{{min-height:0}}.hv2 .pat{{inset:0 0 auto 0;height:300px;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}}
+.hv2 .hx{{padding:236px 0 48px}}}}
+.svc{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));column-gap:64px}}
+.svc li{{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:22px 0;border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}}
+.svc h3{{font-family:var(--head);font-weight:{t['head_w']};font-size:clamp(24px,2.6vw,30px);line-height:1.15;margin:0}}
+.svc p{{margin:0;opacity:.72;grid-column:1}}
+.svc .price{{grid-column:2;grid-row:1;font-weight:700;color:var(--main);white-space:nowrap;align-self:baseline}}
+.facts div{{background:none;border-radius:0;padding:16px 0;border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}}
+.facts strong{{font-size:26px}}
+.steps ol{{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:32px;counter-reset:st}}
+.steps li{{counter-increment:st;max-width:34ch}}
+.steps li::before{{content:counter(st);display:block;font-family:var(--head);font-weight:{t['head_w']};font-size:72px;line-height:1;color:var(--acc);margin-bottom:10px}}
 """
 
 
@@ -266,7 +299,7 @@ def head(c, t, title, desc, lang="it", base="index", extra_css=""):
 {links}
 <link rel="icon" href="{fav}">
 <script type="application/ld+json">{jsonld(c, t)}</script>
-<style>{font_css(t['fonts'])}{base_css(t)}.lang{{display:flex;gap:4px}}.lang a{{font-size:14px;font-weight:700;padding:6px 8px;border-radius:8px;text-decoration:none}}.lang a[aria-current]{{background:rgba(255,255,255,.2)}}{extra_css}</style>
+<style>{font_css(t['fonts'])}{base_css(t)}{PATTERN_CSS if t.get('art') in STYLES else ''}.lang{{display:flex;gap:4px}}.lang a{{font-size:14px;font-weight:700;padding:6px 8px;border-radius:8px;text-decoration:none}}.lang a[aria-current]{{background:rgba(255,255,255,.2)}}{extra_css}</style>
 </head>
 <body>
 """
@@ -333,7 +366,15 @@ def build_site(c, t, out, lang):
         parts.append(f"<div class='demo'>{L['bozza'].format(by=e(c['bozza_di']), name=e(name))}</div>")
     elif c.get("demo"):
         parts.append(f"<div class='demo'>{L['demo']}</div>")
-    parts.append(f"""<header class="top"><div class="wrap"><b>{e(name)}</b><nav>{nav_html}</nav>{lang_switch(c, lang, 'index')}</div></header>
+    pat = pattern(t, c.get("slug", name))
+    acts = (f'<div class="acts"><a class="btn fill" href="{e(cta_href)}">{e(cta_label)}</a>'
+            + (f'<a class="btn" href="tel:{digits(phone)}">{L["call"]} {e(phone)}</a>' if phone else '') + '</div>')
+    if pat:
+        parts.append(f"""<header class="top"><div class="wrap"><b>{e(name)}</b><nav>{nav_html}</nav>{lang_switch(c, lang, 'index')}</div></header>
+<section class="hero hv2"><div class="pat">{pat}</div><div class="wrap"><div class="hx">
+<p class="city">{e(c.get('kicker', city))}</p><h1>{e(name)}</h1><p class="tag">{e(c.get('tagline'))}</p>{acts}</div></div></section>""")
+    else:
+        parts.append(f"""<header class="top"><div class="wrap"><b>{e(name)}</b><nav>{nav_html}</nav>{lang_switch(c, lang, 'index')}</div></header>
 <section class="hero"><div class="wrap">
 <div><p class="city">{e(c.get('kicker', city))}</p><h1>{e(name)}</h1><p class="tag">{e(c.get('tagline'))}</p>
 <div class="acts"><a class="btn fill" href="{e(cta_href)}">{e(cta_label)}</a>
@@ -351,11 +392,14 @@ def build_site(c, t, out, lang):
 <p style="font-size:14px;opacity:.75">{L['allergens']} {e(c.get('menu_note', ''))}</p></div></section>""")
     if c.get("services"):
         cards = "".join(
-            f"<div class='card'><h3>{e(s['name'])}</h3><p>{e(s.get('desc'))}</p>"
-            f"{'<div class=price>' + e(s['price']) + '</div>' if s.get('price') else ''}</div>" for s in c["services"])
+            f"<li><h3>{e(s['name'])}</h3>{'<span class=price>' + e(s['price']) + '</span>' if s.get('price') else ''}"
+            f"<p>{e(s.get('desc'))}</p></li>" for s in c["services"])
         sid = "servizi" if not has_menu else "servizi-extra"
         title2 = list_title if not has_menu else c.get("services_title", L["services"])
-        parts.append(f"""<section id="{sid}" class="alt"><div class="wrap"><h2>{e(title2)}</h2><div class="grid">{cards}</div></div></section>""")
+        parts.append(f"""<section id="{sid}" class="alt"><div class="wrap"><h2>{e(title2)}</h2><ul class="svc">{cards}</ul></div></section>""")
+    if c.get("steps"):
+        st = "".join(f"<li>{e(x)}</li>" for x in c["steps"]["items"])
+        parts.append(f"<section class='steps'><div class='wrap'><h2>{e(c['steps']['title'])}</h2><ol>{st}</ol></div></section>")
 
     if c.get("gallery"):
         imgs = "".join(f"<img src='{e(g)}' alt='{e(name)}' loading='lazy'>" for g in c["gallery"])
@@ -387,7 +431,7 @@ def build_site(c, t, out, lang):
     parts.append(f"""<footer><div class="wrap"><p><b>{e(name)}</b> · {e(c.get('address'))}</p>
 <p>{piva}</p><p>{L['nocookie']}</p></div></footer>
 <nav class="bar">{'<a href="tel:' + digits(phone) + '">' + L['call'] + '</a>' if phone else ''}
-{'<a href="' + e(wa_url(wa)) + '">WhatsApp</a>' if wa else ''}<a href="{e(maps_url(c.get('address')))}">{L['directions']}</a></nav>
+{'<a class="wa" href="' + e(wa_url(wa)) + '">WhatsApp</a>' if wa else ''}<a href="{e(maps_url(c.get('address')))}">{L['directions']}</a></nav>
 {TODAY_JS}
 </body></html>""")
     (out / page_name("index", lang, langs)).write_text("\n".join(parts), encoding="utf-8")
@@ -449,6 +493,7 @@ def build_client(path):
     t = {**THEMES[c.get("theme", "generico")], **c.get("colors", {})}
     if c.get("art"):
         t["art"] = c["art"]
+    t.update(STYLES.get(t.get("art"), {}))
     out = DIST / c["slug"]
     out.mkdir(parents=True, exist_ok=True)
     copy_fonts(t["fonts"], out)

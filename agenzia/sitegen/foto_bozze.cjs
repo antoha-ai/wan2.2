@@ -5,7 +5,7 @@ const path = require('node:path');
 const dist = path.join(__dirname, '..', 'dist');
 (async () => {
   const b = await chromium.launch();
-  const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+  const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, reducedMotion: 'reduce' });
   const problems = []; p.on('pageerror', e => problems.push(e.message));
   for (const s of process.argv.slice(2)) {
     for (const f of ['index.html', 'index-de.html']) {
