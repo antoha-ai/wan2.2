@@ -14,9 +14,9 @@
 <link rel="canonical" href="https://example.com/pizzeria-il-larice/menu-en.html"><link rel="alternate" hreflang="it" href="https://example.com/pizzeria-il-larice/menu.html"><link rel="alternate" hreflang="de" href="https://example.com/pizzeria-il-larice/menu-de.html"><link rel="alternate" hreflang="en" href="https://example.com/pizzeria-il-larice/menu-en.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b71c1c'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' font-family='Georgia' fill='%23ffffff'%3EP%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "Pizzeria Il Larice", "address": "Via Esempio 00, 39100 Bolzano", "telephone": "+39 000 000 0000", "url": "https://example.com/pizzeria-il-larice", "description": "Slow-rising dough, a wood-fired oven and South Tyrolean ingredients: speck, alpine cheese and Vinschgau apples.", "openingHours": ["Lunedì: Chiuso", "Martedì: 18:00–23:00", "Mercoledì: 18:00–23:00", "Giovedì: 18:00–23:00", "Venerdì: 18:00–23:30", "Sabato: 12:00–14:00 · 18:00–23:30", "Domenica: 12:00–14:00 · 18:00–23:00"], "priceRange": "€€"}</script>
-<style>@font-face{font-family:'DM Serif Display';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/dm-serif-display-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'DM Sans';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/dm-sans-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'DM Sans';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/dm-sans-latin-700-normal.woff2) format('woff2')}
+<style>@font-face{font-family:'Gloock';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/gloock-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Manrope';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/manrope-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Manrope';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/manrope-latin-700-normal.woff2) format('woff2')}
 :root{color-scheme:light;--bg:#ffffff;--ink:#241612;--main:#b71c1c;--on:#ffffff;
---soft:#fbefe9;--acc:#2e6b3a;--head:'DM Serif Display',Georgia,serif;--body:'DM Sans',system-ui,sans-serif}
+--soft:#fbefe9;--acc:#2e6b3a;--head:'Gloock',Georgia,serif;--body:'Manrope',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -95,7 +95,7 @@ footer p{margin:4px 0;opacity:.85}
 .hv2 .pat svg{width:100%;height:100%;display:block}
 .hv2 .wrap{display:block;position:relative;width:100%}
 .hv2 .hx{max-width:680px;padding:96px 0 80px}
-.hv2 h1{font-size:clamp(54px,9.4vw,128px);line-height:.94;letter-spacing:-.01em;margin-bottom:.28em;text-wrap:balance}
+.hv2 h1{font-size:clamp(54px,9.4vw,128px);line-height:.94;letter-spacing:-.02em;margin-bottom:.28em;text-wrap:balance}
 .hv2 .tag{font-size:clamp(18px,2vw,21px);max-width:36ch}
 .hv2 .city{font-weight:600;opacity:.8;margin-bottom:18px}
 @media(max-width:760px){.hv2{min-height:0}.hv2 .pat{inset:0 0 auto 0;height:300px;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
@@ -110,6 +110,26 @@ footer p{margin:4px 0;opacity:.85}
 .steps ol{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:32px;counter-reset:st}
 .steps li{counter-increment:st;max-width:34ch}
 .steps li::before{content:counter(st);display:block;font-family:var(--head);font-weight:400;font-size:72px;line-height:1;color:var(--acc);margin-bottom:10px}
+
+.pat-strands path{stroke-dasharray:1;stroke-dashoffset:0}
+.pat-swatches .stick{transform:rotate(var(--r))}
+.pat-blueprint .pp{stroke-dasharray:1;stroke-dashoffset:0}
+.pat-weave rect,.pat-shutters .sl,.pat-stripes .s{transform-box:fill-box}
+@media(prefers-reduced-motion:no-preference){
+.pat-strands path{stroke-dashoffset:1;animation:pdraw 2.4s cubic-bezier(.3,.6,.2,1) forwards}
+.pat-swatches .stick{animation:pfan 1.1s cubic-bezier(.2,.8,.2,1) both}
+.pat-ripples .rp{animation:pgrow 1.6s cubic-bezier(.2,.7,.2,1) both}
+.pat-weave .v{transform-origin:top;animation:psy 1.2s cubic-bezier(.3,.7,.2,1) both}
+.pat-weave .h{transform-origin:left;animation:psx 1.2s cubic-bezier(.3,.7,.2,1) both}
+.pat-stripes .s{animation:pslide 1s cubic-bezier(.2,.8,.2,1) both}
+.pat-shutters .sl{transform-origin:center;animation:psy 0.9s cubic-bezier(.3,.7,.2,1) both}
+.pat-blueprint .pp{stroke-dashoffset:1;animation:pdraw 2s cubic-bezier(.4,.2,.2,1) forwards}}
+@keyframes psy{from{transform:scaleY(.08)}}
+@keyframes psx{from{transform:scaleX(0)}}
+@keyframes pslide{from{transform:translateX(-60px);opacity:0}}
+@keyframes pdraw{to{stroke-dashoffset:0}}
+@keyframes pfan{from{transform:rotate(0)}to{transform:rotate(var(--r))}}
+@keyframes pgrow{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
 .lang{display:flex;gap:4px}.lang a{font-size:14px;font-weight:700;padding:6px 8px;border-radius:8px;text-decoration:none}.lang a[aria-current]{background:rgba(255,255,255,.2)}.mh{background:var(--main);color:var(--on);padding:28px 0 18px}.mh h1{font-size:40px;margin:0}
 .mh .wrap{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
 .chips{position:sticky;top:0;z-index:3;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:12px 20px;
@@ -118,7 +138,7 @@ border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
 main{padding:24px 0 80px}</style>
 </head>
 <body>
-<div class='demo'>Demo menu · sample data</div>
+<div class='demo'>Demo menu: sample data</div>
 <header class="mh"><div class="wrap"><div><p style="margin:0;opacity:.85">Bolzano</p><h1>Pizzeria Il Larice</h1></div><span class='lang'><a href='menu.html' hreflang='it'>IT</a><a href='menu-de.html' hreflang='de'>DE</a><a href='menu-en.html' hreflang='en' aria-current=true>EN</a></span></div></header>
 <nav class="chips"><a href='#starters'>Starters</a><a href='#classic-pizzas'>Classic pizzas</a><a href='#local-pizzas'>Local pizzas</a><a href='#desserts'>Desserts</a><a href='#drinks'>Drinks</a></nav>
 <main><div class="wrap"><div class='menu-cat' id='starters'><h3>Starters</h3><div class='item'><span><span class='n'>South Tyrolean board</span><span class=d>Alto Adige PGI speck, alpine cheese, rye bread</span></span><span class='p'>€14</span></div><div class='item'><span><span class='n'>Mixed bruschetta</span></span><span class='p'>€6</span></div></div><div class='menu-cat' id='classic-pizzas'><h3>Classic pizzas</h3><div class='item'><span><span class='n'>Margherita</span><span class=d>Tomato, mozzarella, basil</span></span><span class='p'>€8</span></div><div class='item'><span><span class='n'>Marinara</span><span class=d>Tomato, garlic, oregano</span></span><span class='p'>€7</span></div><div class='item'><span><span class='n'>Diavola</span><span class=d>Tomato, mozzarella, spicy salami</span></span><span class='p'>€9.5</span></div><div class='item'><span><span class='n'>Four cheeses</span></span><span class='p'>€10</span></div></div><div class='menu-cat' id='local-pizzas'><h3>Local pizzas</h3><div class='item'><span><span class='n'>Larice</span><span class=d>Mozzarella, speck, porcini mushrooms, rocket</span></span><span class='p'>€12.5</span></div><div class='item'><span><span class='n'>Malga</span><span class=d>Mozzarella, alpine cheese, red onion, crispy speck</span></span><span class='p'>€12</span></div><div class='item'><span><span class='n'>Venosta</span><span class=d>Mozzarella, apple, walnuts, gorgonzola</span></span><span class='p'>€11.5</span></div></div><div class='menu-cat' id='desserts'><h3>Desserts</h3><div class='item'><span><span class='n'>Apple strudel</span><span class=d>With cream</span></span><span class='p'>€5.5</span></div><div class='item'><span><span class='n'>Tiramisù</span></span><span class='p'>€6</span></div></div><div class='menu-cat' id='drinks'><h3>Drinks</h3><div class='item'><span><span class='n'>Draught beer 0.4 l</span></span><span class='p'>€5</span></div><div class='item'><span><span class='n'>Lagrein, glass</span></span><span class='p'>€5</span></div><div class='item'><span><span class='n'>Water 0.75 l</span></span><span class='p'>€3</span></div></div>

@@ -33,9 +33,13 @@ Based on Anthropic's `frontend-design` skill (github.com/anthropics/skills, Apac
   | hair | Instrument Serif | 400 | Manrope |
   | nails | Bricolage Grotesque | 700 | Manrope |
   | lotus (beauty) | Fraunces | 300 | Manrope |
+  | pizza (restaurants) | Gloock | 400 | Manrope |
+  | pole (barber) | Big Shoulders Display | 800 | Manrope |
+  | facade (B&B) | Young Serif | 400 | Manrope |
+  | wrench (artisans) | Space Grotesk | 700 | Manrope |
 
   When `art` is in `STYLES`, the page uses the `hv2` hero.
-- `patterns.py` → `PATTERNS`: `strands`, `swatches`, `ripples`. Each pattern is seeded by the slug, so every business gets its own variant. The colors come from the client's `colors`.
+- `patterns.py` → `PATTERNS`: `strands` (hair), `swatches` (nails), `ripples` (beauty), `weave` (restaurants: striped linen tablecloth), `stripes` (barber: abstract pole stripes), `shutters` (B&B: wall of persiane, two lit), `blueprint` (artisans: technical grid, pipes drawing themselves). Each pattern is seeded by the slug, so every business gets its own variant. The colors come from the client's `colors`.
 - **Services** render as a price list (`ul.svc`: name in the display font, price on the right, description below).
 - **Steps** come from `"steps": {"title", "items"}` in the client JSON (and in `i18n.de`). `bozza.py` fills them in.
 
@@ -51,13 +55,22 @@ Based on Anthropic's `frontend-design` skill (github.com/anthropics/skills, Apac
    - sticky bottom bar has WhatsApp highlighted;
    - German page checked too.
 
-## Ideas not done yet (next steps)
+## Agency landing (`landing.py`)
 
-- Restaurants, B&B and artisans still use the old clip-art hero. Candidates:
-  - **restaurants:** a tablecloth weave, or the menu itself as typography;
-  - **B&B:** shutters (persiane) rhythm;
-  - **artisans:** a blueprint/measurement grid.
+The landing uses its own identity: an evening over the Dolomites (enrosadira).
+- **Palette:** night sky `#101826` with a coral accent `#ff6a4d`. Buttons are coral with dark text, because white on coral fails contrast.
+- **Fonts:** Bricolage Grotesque 700 for headings, Manrope for body text.
+- **One bold element:** the seeded mountain ridge (`ridge_svg`). Its edge draws once on load. It stays low under the text (left 46%), and its peaks rise behind the phones on the right.
+- **Prices:** a price list (`ul.plist`) instead of identical cards.
+- **Examples:** 3 columns.
+- **Steps:** numbered, because they are a real sequence.
+
+All demos are set in Bolzano, Merano or Bressanone, because the user sells in Alto Adige.
+
+## Next ideas
+
 - Real photos from the client beat any pattern. Once a client sends photos, use `hero_image` and `gallery`.
+- German versions of more demos (only the pizzeria has it/de/en).
 
 ## Other installed design skills (in `.claude/skills/`, all MIT or Apache-2.0)
 

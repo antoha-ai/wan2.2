@@ -4,7 +4,7 @@
   "langs": ["it", "de", "en"],
   "name": "Pizzeria Il Larice",
   "city": "Bolzano",
-  "kicker": "Pizzeria · Bolzano",
+  "kicker": "Pizzeria a Bolzano",
   "tagline": "Impasto a lunga lievitazione, forno a legna e ingredienti dell'Alto Adige: speck, formaggi di malga e mele della Val Venosta.",
   "address": "Via Esempio 00, 39100 Bolzano",
   "phone": "+39 000 000 0000",
@@ -48,7 +48,7 @@
   "directions": "A 10 minuti a piedi da Piazza Walther. Fermata autobus a 100 metri.",
   "i18n": {
     "de": {
-      "kicker": "Pizzeria · Bozen",
+      "kicker": "Pizzeria in Bozen",
       "city": "Bozen",
       "tagline": "Lang gereifter Teig, Holzofen und Zutaten aus Südtirol: Speck, Almkäse und Äpfel aus dem Vinschgau.",
       "address": "Beispielstraße 00, 39100 Bozen",

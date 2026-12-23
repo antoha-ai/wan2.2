@@ -74,15 +74,109 @@ def ripples(t, rnd):
     return _svg("".join(out), "ripples")
 
 
-PATTERNS = {"hair": strands, "nails": swatches, "lotus": ripples}
+def weave(t, rnd):
+    """Ristorante: la tovaglia di lino a righe, bande che si incrociano come una trama."""
+    on, acc = t["on_main"], t["accent"]
+    out, x = [], rnd.uniform(-20, 10)
+    while x < W:  # bande verticali
+        w = rnd.choice([6, 6, 10, 18, 34]); hot = rnd.random() < .14
+        out.append(f'<rect class="v" x="{x:.0f}" y="0" width="{w}" height="{H}" fill="{acc if hot else on}" '
+                   f'fill-opacity="{.9 if hot else rnd.uniform(.08, .26):.2f}" style="animation-delay:{x * 1.4:.0f}ms"/>')
+        x += w + rnd.choice([10, 16, 26, 44])
+    y = rnd.uniform(-20, 10)
+    while y < H:  # bande orizzontali
+        h = rnd.choice([6, 6, 10, 18, 34]); hot = rnd.random() < .1
+        out.append(f'<rect class="h" x="0" y="{y:.0f}" width="{W}" height="{h}" fill="{acc if hot else on}" '
+                   f'fill-opacity="{.75 if hot else rnd.uniform(.06, .2):.2f}" style="animation-delay:{300 + y * 1.1:.0f}ms"/>')
+        y += h + rnd.choice([12, 18, 30, 52])
+    return _svg("".join(out), "weave")
+
+
+def stripes(t, rnd):
+    """Barbiere: le righe oblique dell'insegna, astratte, con una sola riga accesa."""
+    on, acc = t["on_main"], t["accent"]
+    out, x, k, slope = [], -H * .7, 0, H * .62
+    while x < W + 40:
+        w = rnd.choice([14, 22, 40, 64]); hot = rnd.random() < .16
+        col, op = (acc, .95) if hot else (on, rnd.uniform(.05, .2))
+        pts = f"{x:.0f},{H} {x + w:.0f},{H} {x + w + slope:.0f},0 {x + slope:.0f},0"
+        out.append(f'<polygon class="s" points="{pts}" fill="{col}" fill-opacity="{op:.2f}" style="animation-delay:{k * 40}ms"/>')
+        x += w + rnd.choice([10, 18, 30]); k += 1
+    return _svg("".join(out), "stripes")
+
+
+def shutters(t, rnd):
+    """B&B: una parete di persiane, alcune socchiuse con la luce accesa dietro."""
+    on, acc = t["on_main"], t["accent"]
+    out, cols, rows, gap = [], 3, 4, 22
+    pw, ph = (W - gap * (cols + 1)) / cols, (H - gap * (rows + 1)) / rows
+    lit = {rnd.randrange(cols * rows) for _ in range(2)}
+    for r in range(rows):
+        for c in range(cols):
+            x0, y0, i = gap + c * (pw + gap), gap + r * (ph + gap), r * cols + c
+            if i in lit:
+                out.append(f'<rect x="{x0:.0f}" y="{y0:.0f}" width="{pw:.0f}" height="{ph:.0f}" fill="{acc}" fill-opacity=".9"/>')
+            out.append(f'<rect x="{x0:.0f}" y="{y0:.0f}" width="{pw:.0f}" height="{ph:.0f}" fill="none" stroke="{on}" '
+                       f'stroke-opacity=".35" stroke-width="2"/>')
+            out.append(f'<line x1="{x0 + pw / 2:.0f}" y1="{y0:.0f}" x2="{x0 + pw / 2:.0f}" y2="{y0 + ph:.0f}" stroke="{on}" stroke-opacity=".3" stroke-width="2"/>')
+            n = 11
+            for s in range(n):
+                sy = y0 + 8 + s * (ph - 16) / n
+                out.append(f'<rect class="sl" x="{x0 + 6:.0f}" y="{sy:.0f}" width="{pw - 12:.0f}" height="{(ph - 16) / n * .55:.1f}" '
+                           f'fill="{on}" fill-opacity="{.5 if i in lit else rnd.uniform(.14, .26):.2f}" '
+                           f'style="animation-delay:{i * 60 + s * 18}ms"/>')
+    return _svg("".join(out), "shutters")
+
+
+def blueprint(t, rnd):
+    """Artigiano: il disegno tecnico, griglia millimetrata e tubi che si tracciano da soli."""
+    on, acc = t["on_main"], t["accent"]
+    out = []
+    for g in range(0, max(W, H) + 1, 30):
+        op = .2 if g % 150 == 0 else .08
+        if g <= W:
+            out.append(f'<line x1="{g}" y1="0" x2="{g}" y2="{H}" stroke="{on}" stroke-opacity="{op}" stroke-width="1"/>')
+        if g <= H:
+            out.append(f'<line x1="0" y1="{g}" x2="{W}" y2="{g}" stroke="{on}" stroke-opacity="{op}" stroke-width="1"/>')
+    for k in range(4):
+        x, y = rnd.choice(range(60, W - 60, 30)), -20
+        d, horiz = f"M{x},{y}", False
+        while y < H + 20:
+            if horiz:
+                x = min(W - 30, max(30, x + rnd.choice([-150, -90, 90, 150])))
+            else:
+                y += rnd.choice([120, 150, 210])
+            d += f" L{x},{y}"; horiz = not horiz
+        col, sw = (acc, 9) if k == 0 else (on, rnd.choice([5, 7]))
+        out.append(f'<path class="pp" d="{d}" pathLength="1" fill="none" stroke="{col}" stroke-width="{sw}" '
+                   f'stroke-linejoin="round" stroke-linecap="round" stroke-opacity="{.95 if k == 0 else .8}" style="animation-delay:{k * 220}ms"/>')
+    y = rnd.choice(range(150, H - 150, 30))  # quota
+    out.append(f'<g stroke="{on}" stroke-opacity=".7" stroke-width="1.5"><line x1="60" y1="{y}" x2="300" y2="{y}"/>'
+               f'<line x1="60" y1="{y - 10}" x2="60" y2="{y + 10}"/><line x1="300" y1="{y - 10}" x2="300" y2="{y + 10}"/></g>'
+               f'<text x="180" y="{y - 10}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="15" fill="{on}" fill-opacity=".75">240</text>')
+    return _svg("".join(out), "blueprint")
+
+
+PATTERNS = {"hair": strands, "nails": swatches, "lotus": ripples,
+            "pizza": weave, "pole": stripes, "facade": shutters, "wrench": blueprint}
 
 CSS = """
 .pat-strands path{stroke-dasharray:1;stroke-dashoffset:0}
 .pat-swatches .stick{transform:rotate(var(--r))}
+.pat-blueprint .pp{stroke-dasharray:1;stroke-dashoffset:0}
+.pat-weave rect,.pat-shutters .sl,.pat-stripes .s{transform-box:fill-box}
 @media(prefers-reduced-motion:no-preference){
 .pat-strands path{stroke-dashoffset:1;animation:pdraw 2.4s cubic-bezier(.3,.6,.2,1) forwards}
 .pat-swatches .stick{animation:pfan 1.1s cubic-bezier(.2,.8,.2,1) both}
-.pat-ripples .rp{animation:pgrow 1.6s cubic-bezier(.2,.7,.2,1) both}}
+.pat-ripples .rp{animation:pgrow 1.6s cubic-bezier(.2,.7,.2,1) both}
+.pat-weave .v{transform-origin:top;animation:psy 1.2s cubic-bezier(.3,.7,.2,1) both}
+.pat-weave .h{transform-origin:left;animation:psx 1.2s cubic-bezier(.3,.7,.2,1) both}
+.pat-stripes .s{animation:pslide 1s cubic-bezier(.2,.8,.2,1) both}
+.pat-shutters .sl{transform-origin:center;animation:psy 0.9s cubic-bezier(.3,.7,.2,1) both}
+.pat-blueprint .pp{stroke-dashoffset:1;animation:pdraw 2s cubic-bezier(.4,.2,.2,1) forwards}}
+@keyframes psy{from{transform:scaleY(.08)}}
+@keyframes psx{from{transform:scaleX(0)}}
+@keyframes pslide{from{transform:translateX(-60px);opacity:0}}
 @keyframes pdraw{to{stroke-dashoffset:0}}
 @keyframes pfan{from{transform:rotate(0)}to{transform:rotate(var(--r))}}
 @keyframes pgrow{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
