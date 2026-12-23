@@ -1,0 +1,35 @@
+{
+  "brand": "Vetrina Veloce",
+  "owner": "Il tuo nome e cognome",
+  "area": "La tua città e provincia",
+  "phone": "+39 000 000 0000",
+  "whatsapp": "+39 000 000 0000",
+  "wa_text": "Ciao, ho visto la tua pagina. Vorrei informazioni per un sito per la mia attività: ",
+  "email": "",
+  "description": "Siti web e menu digitali con QR code per attività locali: pronti in 72 ore, bozza gratuita, pagamento unico.",
+  "headline": "Il sito della tua attività, pronto in 72 ore.",
+  "sub": "Per ristoranti, bar, barbieri, B&B, artigiani e centri estetici. Prima vedi la bozza gratis, poi decidi se tenerla.",
+  "facts": [["72 ore", "dalla conferma al sito online"], ["0 €", "per vedere la bozza del tuo sito"], ["Dal telefono", "i clienti ti chiamano o scrivono su WhatsApp con un tocco"]],
+  "prices_intro": "Nessun abbonamento obbligatorio. Il dominio .it per il primo anno è incluso nei pacchetti sito.",
+  "packages": [
+    {"name": "Menu digitale con QR", "price": "149 €", "for": "Ristoranti, pizzerie, bar", "items": ["Menu sul telefono, senza app", "QR code e cartoncini da tavolo da stampare", "Prezzi e piatti modificabili", "Pronto in 24 ore"]},
+    {"name": "Sito vetrina", "price": "390 €", "for": "Qualsiasi attività locale", "tag": "Il più scelto", "top": true, "items": ["Una pagina completa: servizi, orari, mappa", "Pulsanti Chiama e WhatsApp", "Dominio .it incluso il primo anno", "Visibile su Google con dati strutturati", "Senza cookie di tracciamento"]},
+    {"name": "Sito completo", "price": "690 €", "for": "Chi vuole di più", "items": ["Tutto del sito vetrina", "Galleria foto e recensioni", "Menu digitale o listino prezzi", "Scheda Google Maps ottimizzata", "Due giri di modifiche"]},
+    {"name": "Scheda Google Maps", "price": "99 €", "for": "Farti trovare in zona", "items": ["Creazione o sistemazione della scheda", "Foto, orari, categorie, servizi", "Link per chiedere recensioni ai clienti"]}
+  ],
+  "prices_note": "Hosting, piccole modifiche e aggiornamento menu: 19 € al mese, facoltativo. Pagamento: 50% alla conferma, 50% alla consegna.",
+  "steps": [
+    ["Ci sentiamo 10 minuti", "Mi racconti l'attività. Bastano qualche foto, orari e servizi: il resto lo scrivo io."],
+    ["Vedi la bozza in 48 ore", "Ti mando il link: lo apri sul telefono e mi dici cosa cambiare. Se non ti piace, non paghi nulla."],
+    ["Online con il tuo dominio", "Confermi, paghi l'acconto e il sito va online all'indirizzo che hai scelto."]
+  ],
+  "faq": [
+    ["Devo saper usare il computer?", "No. Mi mandi foto e informazioni su WhatsApp, faccio tutto io. Per cambiare un prezzo o un orario basta un messaggio."],
+    ["Di chi è il sito?", "Tuo. Il dominio è intestato a te e, se un giorno vuoi cambiare fornitore, ti consegno tutti i file."],
+    ["Quanto costa mantenerlo?", "Il primo anno è incluso. Dal secondo anno il dominio costa circa 15 € l'anno. L'assistenza mensile è facoltativa."],
+    ["Come si paga?", "Bonifico, Satispay o PayPal: metà alla conferma della bozza, metà alla consegna. Rilascio regolare ricevuta."],
+    ["E se ho già una pagina Facebook o Instagram?", "Benissimo: il sito la collega e la rende trovabile su Google, dove i clienti cercano prima di tutto."]
+  ],
+  "contact_line": "Scrivimi il nome della tua attività: entro 48 ore ti mando la bozza da vedere sul telefono, gratis e senza impegno.",
+  "legal": ""
+}

@@ -1,0 +1,31 @@
+{
+  "demo": true,
+  "theme": "barbiere",
+  "name": "Barberia Ottone",
+  "city": "Milano",
+  "kicker": "Barbiere · Milano, zona Isola",
+  "tagline": "Taglio, barba e rasatura con panno caldo. Prenoti su WhatsApp in un minuto, senza attese.",
+  "address": "Via Pastrengo 00, 20159 Milano",
+  "phone": "+39 000 000 0000",
+  "whatsapp": "+39 000 000 0000",
+  "wa_text": "Ciao, vorrei prenotare un taglio per ",
+  "instagram": "example",
+  "site_url": "https://example.com/barberia-ottone",
+  "price_range": "€€",
+  "about": [
+    "Tre poltrone, un caffè mentre aspetti e niente fretta. Ottone taglia capelli dal 2009 e ha aperto qui la sua bottega nel 2019.",
+    "Usiamo rasoio a mano libera, panni caldi e prodotti senza parabeni."
+  ],
+  "facts": [["3 poltrone", "pochi minuti di attesa"], ["Su appuntamento", "anche il sabato"], ["Pagamenti", "contanti, carte e Satispay"]],
+  "list_title": "Servizi e prezzi",
+  "services": [
+    {"name": "Taglio uomo", "desc": "Shampoo, taglio e styling", "price": "€20"},
+    {"name": "Taglio e barba", "desc": "Il servizio completo", "price": "€30"},
+    {"name": "Rasatura tradizionale", "desc": "Panno caldo e rasoio a mano libera", "price": "€18"},
+    {"name": "Regolazione barba", "desc": "Contorni e forma", "price": "€12"},
+    {"name": "Taglio bambino", "desc": "Fino a 12 anni", "price": "€15"},
+    {"name": "Trattamento cuoio capelluto", "desc": "Con massaggio", "price": "€15"}
+  ],
+  "hours": [["Lunedì", "Chiuso"], ["Martedì", "9:30–19:30"], ["Mercoledì", "9:30–19:30"], ["Giovedì", "9:30–21:00"], ["Venerdì", "9:30–19:30"], ["Sabato", "9:00–18:00"], ["Domenica", "Chiuso"]],
+  "directions": "Fermata M5 Isola a 3 minuti a piedi."
+}
