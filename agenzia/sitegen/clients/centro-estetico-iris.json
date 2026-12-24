@@ -1,0 +1,29 @@
+{
+  "demo": true,
+  "theme": "estetica",
+  "name": "Centro Estetico Iris",
+  "city": "Merano",
+  "kicker": "Centro estetico a Merano",
+  "tagline": "Viso, mani, ciglia e massaggi in un ambiente tranquillo. Prenota online: giorno e ora li scegli tu.",
+  "address": "Via Esempio 00, 39012 Merano",
+  "phone": "+39 000 000 0000",
+  "whatsapp": "+39 000 000 0000",
+  "wa_text": "Ciao, vorrei prenotare un trattamento: ",
+  "instagram": "example",
+  "site_url": "https://example.com/centro-estetico-iris",
+  "about": [
+    "Due cabine, prodotti professionali e appuntamenti senza sovrapposizioni: il tempo che prenoti è tutto per te.",
+    "Su richiesta prepariamo pacchetti regalo per compleanni e ricorrenze."
+  ],
+  "facts": [["2 cabine", "nessuna attesa"], ["Gift card", "da regalare"], ["Aperto", "fino alle 20 il giovedì"]],
+  "list_title": "Trattamenti",
+  "services": [
+    {"name": "Pulizia viso", "desc": "Detersione profonda e maschera", "price": "€45"},
+    {"name": "Manicure semipermanente", "price": "€30"},
+    {"name": "Pedicure estetica", "price": "€35"},
+    {"name": "Ceretta gambe complete", "price": "€25"},
+    {"name": "Massaggio rilassante 50'", "price": "€50"},
+    {"name": "Laminazione ciglia", "price": "€45"}
+  ],
+  "hours": [["Lunedì", "Chiuso"], ["Martedì", "9:30–19:00"], ["Mercoledì", "9:30–19:00"], ["Giovedì", "11:00–20:00"], ["Venerdì", "9:30–19:00"], ["Sabato", "9:00–17:00"], ["Domenica", "Chiuso"]]
+}

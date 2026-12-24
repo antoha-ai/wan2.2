@@ -1,0 +1,5 @@
+# bozze per attività reali: contengono telefoni, non vanno nel repo pubblico
+sitegen/clients/bz-*.json
+dist/bz-*/
+dist/shots/bz-*
+privato/

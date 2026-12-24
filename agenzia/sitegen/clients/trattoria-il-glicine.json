@@ -1,0 +1,161 @@
+{
+  "demo": true,
+  "theme": "ristorante",
+  "name": "Trattoria Il Glicine",
+  "city": "Bolzano",
+  "kicker": "Cucina bolognese a Bolzano",
+  "tagline": "Tagliatelle tirate a mano ogni mattina, ragù che cuoce sei ore e un pergolato di glicine per le sere d'estate.",
+  "address": "Via Esempio 00, 39100 Bolzano",
+  "phone": "+39 000 000 0000",
+  "whatsapp": "+39 000 000 0000",
+  "wa_text": "Buongiorno, vorrei prenotare un tavolo per ",
+  "email": "info@example.com",
+  "instagram": "example",
+  "site_url": "https://example.com/trattoria-il-glicine",
+  "price_range": "€€",
+  "about": [
+    "Siamo una trattoria di famiglia: in sala trovi Giulia, in cucina sua madre Rosa con la sfoglia e il mattarello.",
+    "Lavoriamo con pochi piatti e ingredienti scelti: Parmigiano Reggiano di collina e mortadella di Bologna IGP dall'Emilia, verdure dal mercato di Piazza delle Erbe."
+  ],
+  "facts": [
+    [
+      "6 ore",
+      "di cottura per il nostro ragù"
+    ],
+    [
+      "40 coperti",
+      "più 20 sotto il pergolato"
+    ],
+    [
+      "Senza glutine",
+      "tagliatelle su richiesta"
+    ]
+  ],
+  "list_title": "Il menu",
+  "menu": [
+    {
+      "category": "Antipasti",
+      "items": [
+        {
+          "name": "Tagliere di salumi e crescentine",
+          "desc": "Mortadella, prosciutto, squacquerone",
+          "price": "€14"
+        },
+        {
+          "name": "Tigelle con pesto modenese",
+          "desc": "Sei tigelle calde",
+          "price": "€9"
+        }
+      ]
+    },
+    {
+      "category": "Primi",
+      "items": [
+        {
+          "name": "Tagliatelle al ragù",
+          "desc": "Sfoglia tirata a mano",
+          "price": "€12"
+        },
+        {
+          "name": "Tortellini in brodo",
+          "desc": "Brodo di cappone",
+          "price": "€14"
+        },
+        {
+          "name": "Lasagne verdi alla bolognese",
+          "price": "€12"
+        },
+        {
+          "name": "Tortelloni burro e salvia",
+          "desc": "Ripieno di ricotta e prezzemolo",
+          "price": "€12"
+        }
+      ]
+    },
+    {
+      "category": "Secondi",
+      "items": [
+        {
+          "name": "Cotoletta alla bolognese",
+          "desc": "Prosciutto e Parmigiano fuso",
+          "price": "€18"
+        },
+        {
+          "name": "Bollito misto con salsa verde",
+          "price": "€17"
+        },
+        {
+          "name": "Friggione con salsiccia",
+          "price": "€14"
+        }
+      ]
+    },
+    {
+      "category": "Dolci",
+      "items": [
+        {
+          "name": "Zuppa inglese",
+          "price": "€6"
+        },
+        {
+          "name": "Torta di riso",
+          "price": "€5"
+        }
+      ]
+    },
+    {
+      "category": "Bevande",
+      "items": [
+        {
+          "name": "Lambrusco, calice",
+          "price": "€5"
+        },
+        {
+          "name": "Acqua naturale o frizzante",
+          "price": "€2,5"
+        },
+        {
+          "name": "Caffè",
+          "price": "€1,5"
+        }
+      ]
+    }
+  ],
+  "menu_note": "Coperto €2,5.",
+  "hours": [
+    [
+      "Lunedì",
+      "Chiuso"
+    ],
+    [
+      "Martedì",
+      "19:00–23:00"
+    ],
+    [
+      "Mercoledì",
+      "12:00–14:30 · 19:00–23:00"
+    ],
+    [
+      "Giovedì",
+      "12:00–14:30 · 19:00–23:00"
+    ],
+    [
+      "Venerdì",
+      "12:00–14:30 · 19:00–23:30"
+    ],
+    [
+      "Sabato",
+      "12:00–14:30 · 19:00–23:30"
+    ],
+    [
+      "Domenica",
+      "12:00–15:00"
+    ]
+  ],
+  "directions": "A 5 minuti a piedi da Piazza Maggiore. Parcheggio in Piazza VIII Agosto.",
+  "colors": {
+    "main": "#2f4a33",
+    "accent": "#7a55b0",
+    "soft": "#efeaf6"
+  }
+}

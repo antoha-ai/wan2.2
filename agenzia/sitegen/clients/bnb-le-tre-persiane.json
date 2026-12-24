@@ -1,0 +1,32 @@
+{
+  "demo": true,
+  "theme": "bnb",
+  "name": "B&B Le Tre Persiane",
+  "city": "Bressanone",
+  "kicker": "Bed & breakfast a Bressanone",
+  "tagline": "Tre camere in una casa del Settecento, a trecento metri dal Duomo. Colazione con strudel fatto in casa.",
+  "address": "Via Esempio 00, 39042 Bressanone",
+  "phone": "+39 000 000 0000",
+  "whatsapp": "+39 000 000 0000",
+  "wa_text": "Buongiorno, vorrei sapere se avete una camera libera dal ",
+  "email": "info@example.com",
+  "instagram": "example",
+  "site_url": "https://example.com/bnb-le-tre-persiane",
+  "price_range": "€€",
+  "about_title": "La casa",
+  "about": [
+    "Una stube in legno di cirmolo, pavimenti originali e una terrazza con vista sulle montagne.",
+    "Prenotando direttamente con noi paghi meno che sui portali e ricevi consigli su spiagge, masserie e ristoranti."
+  ],
+  "facts": [["300 m", "dal Duomo di Bressanone"], ["Colazione", "inclusa, con prodotti locali"], ["Check-in", "dalle 14:00, anche autonomo"]],
+  "list_title": "Le camere",
+  "services": [
+    {"name": "Camera Glicine", "desc": "Matrimoniale, bagno privato, aria condizionata", "price": "da €75 a notte"},
+    {"name": "Camera Ulivo", "desc": "Tripla con letto singolo aggiuntivo", "price": "da €95 a notte"},
+    {"name": "Suite Cirmolo", "desc": "Con terrazza privata sui tetti", "price": "da €120 a notte"}
+  ],
+  "services_title": "Le camere",
+  "hours": [["Lunedì", "Reception 8:00–20:00"], ["Martedì", "Reception 8:00–20:00"], ["Mercoledì", "Reception 8:00–20:00"], ["Giovedì", "Reception 8:00–20:00"], ["Venerdì", "Reception 8:00–20:00"], ["Sabato", "Reception 8:00–20:00"], ["Domenica", "Reception 8:00–20:00"]],
+  "directions": "Parcheggio convenzionato a 200 metri. Transfer dalla stazione su richiesta.",
+  "cta": "Chiedi disponibilità su WhatsApp"
+}

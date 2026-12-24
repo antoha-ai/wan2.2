@@ -1,0 +1,31 @@
+{
+  "demo": true,
+  "theme": "artigiano",
+  "name": "Idraulica Ferretti",
+  "city": "Bolzano",
+  "kicker": "Idraulico a Bolzano e dintorni",
+  "tagline": "Perdite, caldaie, scarichi intasati e bagni completi. Sopralluogo gratuito e preventivo scritto prima di iniziare.",
+  "address": "Via Esempio 00, 39100 Bolzano",
+  "phone": "+39 000 000 0000",
+  "whatsapp": "+39 000 000 0000",
+  "wa_text": "Buongiorno, avrei bisogno di un idraulico per ",
+  "email": "info@example.com",
+  "site_url": "https://example.com/idraulica-ferretti",
+  "about": [
+    "Marco e Luca Ferretti, padre e figlio, lavorano a Bolzano come idraulici da oltre vent'anni.",
+    "Arriviamo puntuali, proteggiamo pavimenti e mobili e lasciamo tutto pulito. Il prezzo concordato è quello che paghi."
+  ],
+  "facts": [["Pronto intervento", "anche sabato e domenica"], ["Preventivo", "scritto e gratuito"], ["Certificazioni", "impianti a norma DM 37/08"]],
+  "list_title": "Cosa facciamo",
+  "services": [
+    {"name": "Riparazione perdite", "desc": "Tubi, rubinetti, sifoni e cassette WC"},
+    {"name": "Caldaie", "desc": "Installazione, sostituzione e manutenzione con bollino"},
+    {"name": "Disostruzione scarichi", "desc": "Lavandini, docce e colonne"},
+    {"name": "Bagni chiavi in mano", "desc": "Dal progetto alla posa dei sanitari"},
+    {"name": "Scaldabagni", "desc": "Elettrici e a gas"},
+    {"name": "Pronto intervento", "desc": "Entro 2 ore in città, dove possibile"}
+  ],
+  "hours": [["Lunedì", "8:00–19:00"], ["Martedì", "8:00–19:00"], ["Mercoledì", "8:00–19:00"], ["Giovedì", "8:00–19:00"], ["Venerdì", "8:00–19:00"], ["Sabato", "Solo urgenze"], ["Domenica", "Solo urgenze"]],
+  "directions": "Lavoriamo a domicilio in tutta Bolzano, Laives, Appiano, Terlano e Oltradige.",
+  "contact_title": "Hai un guasto? Chiamaci"
+}
