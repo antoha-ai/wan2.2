@@ -41,7 +41,7 @@ GERMAN_LOC = re.compile(r"bruneck|brixen|kaltern|eppan|\bst\.|sankt|ritten|jenes
                         r"freienfeld|ratschings|pfitsch|brenner|franzensfeste|schnals|kastelbell|laas|schluderns|taufers|graun|"
                         r"\bdorf\b|ü|ö|ä|ß", re.I)
 BEAUTY = {"Parrucchiere", "Barbiere", "Estetista", "Unghie", "Massaggi", "Benessere/spa"}
-ORDER = {"Bellezza": 0, "Ristorazione": 1, "Alloggi": 2, "Artigiani": 3}
+ORDER = {"Bellezza": 0, "Ristorazione": 1, "Sport": 2, "Negozi": 3, "Alloggi": 4, "Servizi": 5, "Artigiani": 6}
 
 
 def pick(key, options):
@@ -127,6 +127,25 @@ def mail(kind, de, name, street, key, nicchia):
                     f"Le propongo un sito in italiano e tedesco con camere, foto, posizione e un modulo dove l'ospite sceglie date, persone e "
                     f"camera: la richiesta arriva a voi. Le allego un esempio fatto per un B&B di prova.\n\nPrezzo: 690 € una volta sola, online "
                     f"in 3 giorni con un indirizzo a vostro nome. Se vuole, prima le preparo gratis una bozza con i vostri dati.")
+    elif kind in ("servizio", "negozio"):
+        n = nicchia.lower().split("/")[0]
+        shop = kind == "negozio"
+        if de:
+            subj = pick(key, [f"Eine Website für {name}", f"{name}: Ihre Kunden finden Sie am Handy", f"{name}: eine einfache Website"])
+            what = ("Ihren Produkten, Öffnungszeiten, Lage und einem Knopf, mit dem Kunden per Nachricht bestellen oder eine Abholung vereinbaren können"
+                    if shop else "Ihren Angeboten, Preisen und einem Formular, in dem der Kunde Leistung, Tag und Uhrzeit wählt")
+            body = (f"Ich habe {name}{where_de} gesucht und keine eigene Website gefunden. Viele Kunden suchen heute am Handy, bevor sie "
+                    f"vorbeikommen, und entscheiden sich für den Betrieb mit einer klaren Seite.\n\nIch biete Ihnen eine Seite auf Deutsch "
+                    f"und Italienisch mit {what}. Im Anhang ein Beispiel, das ich für einen Test-Betrieb gemacht habe.\n\nPreis: einmalig "
+                    f"{PRICE} €, online in 3 Tagen. Wenn Sie möchten, bereite ich zuerst kostenlos einen Entwurf mit Ihren Daten vor.")
+        else:
+            subj = pick(key, [f"Un sito per {name}", f"{name}: farsi trovare dal telefono", f"{name}: un sito semplice, pronto in 3 giorni"])
+            what = ("i vostri prodotti, gli orari, dove siete e un pulsante per ordinare con un messaggio o prenotare il ritiro"
+                    if shop else "i vostri servizi, i prezzi e un modulo dove il cliente sceglie servizio, giorno e ora")
+            body = (f"Ho cercato {name}{where_it} su Google e non ho trovato un vostro sito. Oggi molti clienti, prima di decidere "
+                    f"dove andare, guardano dal telefono e scelgono chi ha una pagina chiara.\n\nLe propongo una pagina in italiano e "
+                    f"tedesco con {what}. Le allego un esempio che ho fatto per un'attività di prova.\n\nPrezzo: {PRICE} € una volta "
+                    f"sola, online in 3 giorni. Se vuole, prima le preparo gratis una bozza con i vostri dati.")
     else:  # artigiano
         n = nicchia.lower()
         if de:
@@ -165,7 +184,8 @@ def composite(a, b, out):
 
 def examples():
     """Foto d'esempio per alloggi e artigiani, dai siti dimostrativi."""
-    for demo, out in (("bnb-le-tre-persiane", "esempio-alloggio.jpg"), ("idraulica-ferretti", "esempio-artigiano.jpg")):
+    for demo, out in (("bnb-le-tre-persiane", "esempio-alloggio.jpg"), ("idraulica-ferretti", "esempio-artigiano.jpg"),
+                      ("centro-estetico-iris", "esempio-servizio.jpg")):
         if not (SHOTS / out).exists():
             subprocess.run(["node", "foto_bozze.cjs", demo], cwd=ROOT, check=True, capture_output=True)
             subprocess.run(["node", "foto_prenota.cjs", demo], cwd=ROOT, check=True, capture_output=True)
@@ -184,7 +204,7 @@ def prepara(n):
         print(f"Ci sono ancora {len(pending)} email da controllare: prima 'escludi' o 'ok'.")
     todo = []
     # ogni giorno un po' di tutto, per capire presto quale mestiere risponde di più
-    quota = {g: max(1, round(n * q)) for g, q in {"Bellezza": .5, "Ristorazione": .3, "Alloggi": .15, "Artigiani": .05}.items()}
+    quota = {g: max(1, round(n * q)) for g, q in {"Bellezza": .3, "Ristorazione": .2, "Sport": .1, "Negozi": .15, "Alloggi": .1, "Servizi": .1, "Artigiani": .05}.items()}
     taken = {g: 0 for g in quota}
     for l in sorted(leads, key=lambda l: (-l["score"], l["provincia"] != "BZ", ORDER[l["gruppo"]])):
         if taken[l["gruppo"]] >= quota[l["gruppo"]]:
@@ -220,10 +240,12 @@ def prepara(n):
             kind, photo = "bozza", f"dist/shots/{slug}-email.jpg"
         else:
             name = re.sub(r"\s+(Bolzano|Bozen)$", "", l["nome"]).strip()
-            kind = {"Ristorazione": "menu", "Alloggi": "alloggio"}.get(l["gruppo"], "artigiano")
+            kind = {"Ristorazione": "menu", "Alloggi": "alloggio", "Sport": "servizio", "Servizi": "servizio",
+                    "Negozi": "negozio"}.get(l["gruppo"], "artigiano")
             slug = f"{kind}-{slugify(name)}-{l['telefono'][-4:]}"
             photo = {"menu": "dist/shots/esempio-menu-qr.jpg", "alloggio": "dist/shots/esempio-alloggio.jpg",
-                     "artigiano": "dist/shots/esempio-artigiano.jpg"}[kind]
+                     "artigiano": "dist/shots/esempio-artigiano.jpg", "servizio": "dist/shots/esempio-servizio.jpg",
+                     "negozio": "dist/shots/esempio-servizio.jpg"}[kind]
         subj, body = mail(kind, de, name, street, slug, l["nicchia"])
         inv.append({"slug": slug, "tipo": kind, "lang": "de" if de else "it", "to": l["email"].strip(), "name": name,
                     "lead": l["nome"], "localita": l["localita"], "provincia": l["provincia"], "subject": subj, "body": body,

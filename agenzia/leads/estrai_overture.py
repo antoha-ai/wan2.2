@@ -7,6 +7,7 @@ Legge solo i row group utili con richieste HTTP Range: scarica pochi MB, non i 1
 Cambia RELEASE con l'ultima cartella in https://overturemaps-us-west-2.s3.amazonaws.com/?list-type=2&prefix=release/&delimiter=/
 """
 import io, json, re
+from pathlib import Path
 import pyarrow as pa, pyarrow.parquet as pq, requests
 
 BASE = "https://overturemaps-us-west-2.s3.amazonaws.com/"
@@ -26,9 +27,18 @@ NICHE = {
     "hvac_service": ("Climatizzazione/caldaie", "Artigiani"), "cleaning_service": ("Pulizie", "Artigiani"), "flooring_contractor": ("Pavimenti", "Artigiani"),
     "auto_body_shop": ("Carrozzeria", "Artigiani"), "automotive_repair": ("Officina auto", "Artigiani"), "tailor": ("Sartoria", "Artigiani"),
     "laundry_service": ("Lavanderia", "Artigiani"),
+    "bed_and_breakfast": ("Alloggio/B&B", "Alloggi"), "cabin": ("Baita/chalet", "Alloggi"), "lodge": ("Alloggio/B&B", "Alloggi"),
+    "gastropub": ("Pub", "Ristorazione"), "sports_bar": ("Bar", "Ristorazione"),
+    "gym": ("Palestra", "Sport"), "yoga_studio": ("Yoga/pilates", "Sport"), "pilates_studio": ("Yoga/pilates", "Sport"),
+    "fitness_trainer": ("Personal trainer", "Sport"), "dance_studio": ("Scuola di danza", "Sport"),
+    "tattoo_and_piercing": ("Tatuaggi", "Servizi"), "pet_groomer": ("Toelettatura", "Servizi"), "taxi_service": ("Taxi/NCC", "Servizi"),
+    "party_and_event_planning": ("Eventi", "Servizi"), "photographer": ("Fotografo", "Servizi"), "driving_school": ("Autoscuola", "Servizi"),
+    "flowers_and_gifts_store": ("Fiorista", "Negozi"), "butcher_shop": ("Macelleria", "Negozi"), "produce_store": ("Frutta e verdura", "Negozi"),
+    "grocery_store": ("Alimentari", "Negozi"), "clothing_store": ("Abbigliamento", "Negozi"), "womens_clothing_store": ("Abbigliamento", "Negozi"),
+    "shoe_store": ("Calzature", "Negozi"), "jewelry_store": ("Gioielleria", "Negozi"), "farm": ("Maso/vendita diretta", "Negozi"),
     "hotel": ("Hotel/pensione", "Alloggi"), "holiday_rental_home": ("Appartamenti vacanza", "Alloggi"), "lodging": ("Alloggio/B&B", "Alloggi"), "agritourism": ("Agriturismo", "Alloggi"),
 }
-PACK = {"Bellezza": "Sito vetrina 390 €", "Ristorazione": "Menu QR 3 lingue 179 € + sito", "Artigiani": "Sito vetrina 390 €", "Alloggi": "Sito completo IT/DE 690 €"}
+PACK = {"Sport": "Sito vetrina 390 €", "Servizi": "Sito vetrina 390 €", "Negozi": "Sito vetrina 390 €", "Bellezza": "Sito vetrina 390 €", "Ristorazione": "Menu QR 3 lingue 179 € + sito", "Artigiani": "Sito vetrina 390 €", "Alloggi": "Sito completo IT/DE 690 €"}
 DE = re.compile(r"[äöüß]|\b(friseur|gasthof|gasthaus|stube|keller|hof|haus|elektro|malerei|tischlerei|konditorei|schneiderei|wirtshaus|hütte|bau|gmbh|kg|des|der|die|und|zum|zur)\b", re.I)
 COLS = ["id", "names", "basic_category", "taxonomy", "confidence", "websites", "socials", "emails", "phones", "addresses", "bbox", "operating_status", "brand"]
 S = requests.Session()
@@ -99,7 +109,7 @@ def leads(rows):
         socials = r.get("socials") or []
         mobile, de = phone.startswith("+393"), bool(DE.search(name))
         nic, group = NICHE[cat]
-        score = (3 if group in ("Bellezza", "Ristorazione") else 2) + mobile + bool(socials) + (loc.lower() in GOOD_LOC) + (prov == "BZ") - de  # il tedesco ora si gestisce: email e bozze anche in tedesco
+        score = (3 if group in ("Bellezza", "Ristorazione", "Sport") else 2) + mobile + bool(socials) + (loc.lower() in GOOD_LOC) + (prov == "BZ") - de  # il tedesco ora si gestisce: email e bozze anche in tedesco
         out.append(dict(score=score, gruppo=group, nicchia=nic, nome=name, indirizzo=a.get("freeform") or "", localita=loc, cap=cap, provincia=prov,
                         telefono=phone, whatsapp=mobile, social=socials[0] if socials else "", email=(r.get("emails") or [""])[0], lingua="DE" if de else "IT",
                         pacchetto=PACK[group]))
@@ -107,8 +117,18 @@ def leads(rows):
     return out
 
 
+def cached_scan():
+    """Una sola lettura da Overture: i luoghi della zona restano in luoghi.parquet (fuori da git)."""
+    cache = Path(__file__).with_name("luoghi.parquet")
+    if cache.exists():
+        return pq.read_table(cache).to_pylist()
+    rows = scan()
+    pq.write_table(pa.Table.from_pylist(rows), cache)
+    return rows
+
+
 if __name__ == "__main__":
-    result = leads(scan())
+    result = leads(cached_scan())
     with open("leads.json", "w", encoding="utf-8") as f:
         f.write("[\n" + ",\n".join(json.dumps(o, ensure_ascii=False) for o in result) + "\n]\n")
     print(len(result), "attività senza sito -> leads.json")
