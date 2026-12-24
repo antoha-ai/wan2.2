@@ -91,3 +91,8 @@ Our constraints override any of these skills:
 - Pages must stay fast on phones.
 
 Understand-Anything (Lum1104) was not installed. It is a full plugin with a build step and auto-update hooks that call the network on every Bash command. Install it only if the user explicitly wants codebase maps.
+
+## Prenotazione online e pagina diversa per mestiere (24.12)
+- `sitegen/booking.py`: prenotazione sulla pagina, senza obbligo di WhatsApp. Tipo dal tema: `appt` (estetica, barbiere: servizio, giorno, ora), `table` (ristorante: persone, giorno, ora), `room` (bnb: date, ospiti, camera), `job` (artigiano: problema, urgenza, indirizzo). Giorni e orari dagli `hours` del cliente, festivi chiusi. Demo e bozze: conferma di prova. Cliente vero: `"booking": {"endpoint": "..."}` (Formspree o Google Apps Script → email e foglio); senza endpoint il pulsante apre WhatsApp col messaggio già scritto. Il pulsante principale dell'apertura e la barra in basso portano a `#prenota`.
+- `ORDER` e `VARIANT` in build.py: ogni tema ha il suo ordine di sezioni e la sua forma. Barbiere scuro con listino a puntini; estetica con schede morbide; B&B con la scheda di prenotazione sopra l'apertura e camere da scorrere di lato; artigiano con fascia "Guasto urgente?" e riquadri numerati; ristorante con prenotazione tavolo sul colore del locale. Non tornare a un'unica pagina uguale per tutti.
+- Email delle bozze: una sola foto `<slug>-email.jpg` (prima pagina + prenotazione affiancate) da `foto_prenota.cjs`.
