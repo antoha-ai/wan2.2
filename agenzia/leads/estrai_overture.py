@@ -2,7 +2,7 @@
 """Estrae dalla base aperta Overture Maps (places) le attività senza sito in una zona.
 
 Uso:  pip install pyarrow requests
-      python3 estrai_overture.py            # Bolzano e dintorni -> leads.json (non va su git: ci sono telefoni)
+      python3 estrai_overture.py            # Alto Adige -> leads.json (non va su git: ci sono telefoni)
 Legge solo i row group utili con richieste HTTP Range: scarica pochi MB, non i 13 GB del dataset.
 Cambia RELEASE con l'ultima cartella in https://overturemaps-us-west-2.s3.amazonaws.com/?list-type=2&prefix=release/&delimiter=/
 """
@@ -11,7 +11,8 @@ import pyarrow as pa, pyarrow.parquet as pq, requests
 
 BASE = "https://overturemaps-us-west-2.s3.amazonaws.com/"
 RELEASE = "release/2026-12-16.0/"
-BBOX = (11.25, 11.42, 46.40, 46.54)  # lon min, lon max, lat min, lat max: Bolzano, Laives, Appiano
+BBOX = (10.38, 12.48, 46.21, 47.10)  # lon min, lon max, lat min, lat max: tutto l'Alto Adige
+# (prima era solo Bolzano, Laives, Appiano: 11.25, 11.42, 46.40, 46.54)
 GOOD_LOC = {"bolzano", "bozen", "laives", "leifers", "bronzolo", "branzoll"}
 NICHE = {
     "hair_salon": ("Parrucchiere", "Bellezza"), "barber": ("Barbiere", "Bellezza"), "beauty_salon": ("Estetista", "Bellezza"),
@@ -90,11 +91,16 @@ def leads(rows):
         seen.add((name.lower(), phone))
         a = (r.get("addresses") or [{}])[0] or {}
         loc = (a.get("locality") or "").title()
+        cap, reg = (a.get("postcode") or "").strip(), (a.get("region") or "").upper()
+        # solo la regione Trentino-Alto Adige: CAP 39xxx (Alto Adige) e 38xxx (Trentino), o prefisso fisso 047x / 046x
+        prov = ("BZ" if cap.startswith("39") or reg in ("BZ", "BOLZANO", "SÜDTIROL", "SOUTH TYROL") or phone.startswith(("+39047", "+390471"))
+                else "TN" if cap.startswith("38") or reg in ("TN", "TRENTO", "TRENTINO") or phone.startswith("+39046") else "")
+        if not prov: continue
         socials = r.get("socials") or []
         mobile, de = phone.startswith("+393"), bool(DE.search(name))
         nic, group = NICHE[cat]
-        score = (3 if group in ("Bellezza", "Ristorazione") else 2) + mobile + bool(socials) + (loc.lower() in GOOD_LOC) - 2 * de
-        out.append(dict(score=score, gruppo=group, nicchia=nic, nome=name, indirizzo=a.get("freeform") or "", localita=loc,
+        score = (3 if group in ("Bellezza", "Ristorazione") else 2) + mobile + bool(socials) + (loc.lower() in GOOD_LOC) + (prov == "BZ") - de  # il tedesco ora si gestisce: email e bozze anche in tedesco
+        out.append(dict(score=score, gruppo=group, nicchia=nic, nome=name, indirizzo=a.get("freeform") or "", localita=loc, cap=cap, provincia=prov,
                         telefono=phone, whatsapp=mobile, social=socials[0] if socials else "", email=(r.get("emails") or [""])[0], lingua="DE" if de else "IT",
                         pacchetto=PACK[group]))
     out.sort(key=lambda o: (-o["score"], o["gruppo"], o["nome"]))

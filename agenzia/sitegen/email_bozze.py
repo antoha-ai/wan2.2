@@ -37,7 +37,12 @@ def street_de(street):
     """"in der Via Roma 3", ma "am Grieser Platz 4" e "an der Piazza Erbe 1"."""
     if street.startswith("Piazza Gries"):
         return "am Grieser Platz" + street[len("Piazza Gries"):]
-    return ("an der " if street.startswith("Piazza") else "in der ") + street
+    first = re.sub(r"\s+\d.*$", "", street).lower()
+    if street.startswith("Piazza"):
+        return "an der " + street
+    if first.endswith(("platz", "weg", "ring", "hof")):
+        return "am " + street
+    return "in der " + street
 
 
 def body_de(name, street, attach):

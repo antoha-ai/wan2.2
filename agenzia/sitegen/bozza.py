@@ -107,7 +107,8 @@ def make(lead, name=None):
         k = "barber"
     elif re.search(r"hair|capell|parrucch", lead["nome"], re.I):
         k = "hair"
-    city, stadt, cap = LOC.get(lead.get("localita", ""), ("Bolzano", "Bozen", "39100"))
+    loc = lead.get("localita", "")
+    city, stadt, cap = LOC.get(loc, (loc or "Bolzano", loc or "Bozen", lead.get("cap", "") if loc else "39100"))
     kind = KINDS[k]
     name = name or re.sub(r"\s+(Bolzano|Bozen|Bz)$", "", lead["nome"]).replace("&", " & ").replace("  ", " ").strip()
     slug = "bz-" + slugify(name)
@@ -125,7 +126,7 @@ def make(lead, name=None):
         "colors": dict(zip(("main", "accent", "soft", "ink"), pal)),
         "langs": ["it", "de"], "name": name, "city": city,
         "kicker": f"{kind['kicker'][0]} a {city}", "tagline": kind["tag"][0].format(via=via, city=city),
-        "address": f"{street}, {cap} {city}", "phone": phone,
+        "address": f"{street}, {cap} {city}".replace(",  ", ", "), "phone": phone,
         **({"whatsapp": phone} if lead.get("whatsapp") else {}),
         **({"facebook": lead["social"]} if "facebook.com" in lead.get("social", "") else {}),
         "wa_text": "Buongiorno, vorrei prenotare un appuntamento per ",
