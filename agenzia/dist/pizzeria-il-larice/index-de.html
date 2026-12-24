@@ -179,19 +179,85 @@ section{padding:52px 0}
 @keyframes pdraw{to{stroke-dashoffset:0}}
 @keyframes pfan{from{transform:rotate(0)}to{transform:rotate(var(--r))}}
 @keyframes pgrow{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
-.lang{display:flex;gap:4px}.lang a{font-size:14px;font-weight:700;padding:6px 8px;border-radius:8px;text-decoration:none}.lang a[aria-current]{background:rgba(255,255,255,.2)}</style>
+.lang{display:flex;gap:4px}.lang a{font-size:14px;font-weight:700;padding:6px 8px;border-radius:8px;text-decoration:none}.lang a[aria-current]{background:rgba(255,255,255,.2)}
+.book{background:var(--bk-bg,var(--soft))}
+.bk-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:40px;align-items:start}
+.bk-head p{opacity:.78;max-width:36ch;margin:0}
+@media(max-width:860px){.bk-in{grid-template-columns:1fr;gap:18px}}
+.bk,.done{background:var(--card,var(--bg));color:var(--ink);border-radius:var(--r,20px);padding:clamp(18px,3vw,30px);
+box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 8%,transparent),0 20px 50px -20px color-mix(in srgb,var(--ink) 30%,transparent)}
+.bk fieldset{border:0;margin:0 0 22px;padding:0;min-width:0}
+.bk legend{font-weight:700;font-size:17px;display:flex;align-items:center;gap:10px;margin-bottom:12px;padding:0}
+.bk legend .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--main);color:var(--on);font-size:14px;flex:none}
+.bk fieldset.miss legend .n{background:#c62828;color:#fff}
+.bk .err{color:#c62828;font-size:14px;margin:6px 0 0;min-height:0}
+.bk .err:empty{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:baseline;gap:8px;min-height:44px;padding:10px 16px;border-radius:var(--chip-r,999px);
+border:1.5px solid color-mix(in srgb,var(--ink) 18%,transparent);font-weight:600;font-size:15px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.chips small{font-weight:700;opacity:.7}
+.chips input:checked+span{background:var(--main);border-color:var(--main);color:var(--on)}
+.chips input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:thin}
+.days button,.slots button{font:inherit;color:inherit;background:none;cursor:pointer;border:1.5px solid color-mix(in srgb,var(--ink) 18%,transparent);transition:background .15s,border-color .15s,color .15s}
+.days button{flex:0 0 64px;display:grid;justify-items:center;gap:0;padding:8px 4px;border-radius:var(--chip-r2,16px);scroll-snap-align:start;line-height:1.2}
+.days b{font-size:22px;font-family:var(--head)}
+.days small{font-size:12px;opacity:.75}
+.days button:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+.slots button{min-height:44px;border-radius:var(--chip-r2,12px);font-weight:700;font-variant-numeric:tabular-nums}
+.days button[aria-pressed=true],.slots button[aria-pressed=true]{background:var(--main);border-color:var(--main);color:var(--on)}
+.hint{grid-column:1/-1;opacity:.6;margin:0;font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+.two label,.bk label.full{display:grid;gap:6px;font-size:14px;font-weight:600}
+.bk label.full{margin-bottom:12px}
+.bk input:not([type=radio]){font:inherit;font-size:16px;color:inherit;width:100%;min-height:48px;padding:10px 14px;border-radius:var(--chip-r2,12px);
+border:1.5px solid color-mix(in srgb,var(--ink) 20%,transparent);background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.bk input:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.sum{display:none;padding:12px 14px;border-radius:var(--chip-r2,12px);background:color-mix(in srgb,var(--main) 9%,transparent);font-weight:600;font-size:15px;margin-bottom:16px}
+.sum.on{display:block}
+.go{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.go .btn{border-radius:var(--btn-r,999px)}
+.go .btn.fill{font:inherit;font-weight:700;cursor:pointer}
+.go .alt{border-width:1.5px;font-size:15px}
+.priv{font-size:13px;opacity:.6;margin:14px 0 0}
+.done{text-align:center}
+.done pre{font:inherit;white-space:pre-wrap;font-weight:600;background:color-mix(in srgb,var(--main) 9%,transparent);border-radius:12px;padding:14px;text-align:left}
+.tick{width:64px;height:64px;border-radius:50%;background:var(--main);margin:0 auto 12px;position:relative}
+.tick::after{content:"";position:absolute;left:23px;top:14px;width:14px;height:26px;border:solid var(--on);border-width:0 4px 4px 0;rotate:45deg}
+@media(prefers-reduced-motion:no-preference){.tick{animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}}
+@keyframes pop{from{scale:.3;opacity:0}}
+
+:root{--r:16px;--chip-r:10px;--chip-r2:10px;--btn-r:10px}
+.book{--bk-bg:var(--main)}
+.book .bk-head{color:var(--on)}
+.book .bk-head p{opacity:.85}
+</style>
 </head>
 <body>
 
 <div class='demo'>Demo-Website: Betrieb und Daten sind Beispiele</div>
-<header class="top"><div class="wrap"><b>Pizzeria Il Larice</b><nav><a href='#chi-siamo'>Über uns</a><a href='#menu'>Speisekarte</a><a href='#orari'>Öffnungszeiten</a><a href='#contatti'>Kontakt</a></nav><span class='lang'><a href='index.html' hreflang='it'>IT</a><a href='index-de.html' hreflang='de' aria-current=true>DE</a><a href='index-en.html' hreflang='en'>EN</a></span></div></header>
+<header class="top"><div class="wrap"><b>Pizzeria Il Larice</b><nav><a href='#menu'>Speisekarte</a><a href='#prenota'>Tisch reservieren</a><a href='#chi-siamo'>Über uns</a><a href='#orari'>Öffnungszeiten</a><a href='#contatti'>Kontakt</a></nav><span class='lang'><a href='index.html' hreflang='it'>IT</a><a href='index-de.html' hreflang='de' aria-current=true>DE</a><a href='index-en.html' hreflang='en'>EN</a></span></div></header>
 <section class="hero hv2"><div class="pat"><svg class="pat-weave" viewBox="0 0 600 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="v" x="6" y="0" width="18" height="760" fill="#ffffff" fill-opacity="0.24" style="animation-delay:8ms"/><rect class="v" x="68" y="0" width="10" height="760" fill="#ffffff" fill-opacity="0.11" style="animation-delay:95ms"/><rect class="v" x="94" y="0" width="18" height="760" fill="#ffffff" fill-opacity="0.22" style="animation-delay:131ms"/><rect class="v" x="138" y="0" width="6" height="760" fill="#2e6b3a" fill-opacity="0.90" style="animation-delay:193ms"/><rect class="v" x="154" y="0" width="6" height="760" fill="#ffffff" fill-opacity="0.14" style="animation-delay:215ms"/><rect class="v" x="170" y="0" width="18" height="760" fill="#ffffff" fill-opacity="0.10" style="animation-delay:238ms"/><rect class="v" x="214" y="0" width="10" height="760" fill="#ffffff" fill-opacity="0.13" style="animation-delay:299ms"/><rect class="v" x="268" y="0" width="18" height="760" fill="#ffffff" fill-opacity="0.22" style="animation-delay:375ms"/><rect class="v" x="330" y="0" width="6" height="760" fill="#ffffff" fill-opacity="0.11" style="animation-delay:462ms"/><rect class="v" x="380" y="0" width="6" height="760" fill="#ffffff" fill-opacity="0.15" style="animation-delay:532ms"/><rect class="v" x="430" y="0" width="6" height="760" fill="#2e6b3a" fill-opacity="0.90" style="animation-delay:602ms"/><rect class="v" x="462" y="0" width="18" height="760" fill="#2e6b3a" fill-opacity="0.90" style="animation-delay:647ms"/><rect class="v" x="524" y="0" width="6" height="760" fill="#ffffff" fill-opacity="0.13" style="animation-delay:733ms"/><rect class="v" x="540" y="0" width="10" height="760" fill="#ffffff" fill-opacity="0.19" style="animation-delay:756ms"/><rect class="v" x="576" y="0" width="34" height="760" fill="#2e6b3a" fill-opacity="0.90" style="animation-delay:806ms"/><rect class="h" x="0" y="-20" width="600" height="6" fill="#2e6b3a" fill-opacity="0.75" style="animation-delay:278ms"/><rect class="h" x="0" y="-2" width="600" height="6" fill="#ffffff" fill-opacity="0.19" style="animation-delay:298ms"/><rect class="h" x="0" y="22" width="600" height="10" fill="#ffffff" fill-opacity="0.13" style="animation-delay:324ms"/><rect class="h" x="0" y="62" width="600" height="18" fill="#ffffff" fill-opacity="0.08" style="animation-delay:368ms"/><rect class="h" x="0" y="92" width="600" height="34" fill="#2e6b3a" fill-opacity="0.75" style="animation-delay:401ms"/><rect class="h" x="0" y="178" width="600" height="6" fill="#ffffff" fill-opacity="0.17" style="animation-delay:496ms"/><rect class="h" x="0" y="236" width="600" height="6" fill="#ffffff" fill-opacity="0.12" style="animation-delay:560ms"/><rect class="h" x="0" y="254" width="600" height="6" fill="#ffffff" fill-opacity="0.11" style="animation-delay:579ms"/><rect class="h" x="0" y="272" width="600" height="10" fill="#ffffff" fill-opacity="0.15" style="animation-delay:599ms"/><rect class="h" x="0" y="312" width="600" height="6" fill="#ffffff" fill-opacity="0.17" style="animation-delay:643ms"/><rect class="h" x="0" y="330" width="600" height="34" fill="#ffffff" fill-opacity="0.09" style="animation-delay:663ms"/><rect class="h" x="0" y="382" width="600" height="10" fill="#ffffff" fill-opacity="0.14" style="animation-delay:720ms"/><rect class="h" x="0" y="444" width="600" height="10" fill="#ffffff" fill-opacity="0.17" style="animation-delay:788ms"/><rect class="h" x="0" y="472" width="600" height="34" fill="#ffffff" fill-opacity="0.14" style="animation-delay:819ms"/><rect class="h" x="0" y="518" width="600" height="18" fill="#ffffff" fill-opacity="0.18" style="animation-delay:870ms"/><rect class="h" x="0" y="548" width="600" height="10" fill="#ffffff" fill-opacity="0.13" style="animation-delay:903ms"/><rect class="h" x="0" y="610" width="600" height="6" fill="#ffffff" fill-opacity="0.06" style="animation-delay:971ms"/><rect class="h" x="0" y="628" width="600" height="6" fill="#ffffff" fill-opacity="0.08" style="animation-delay:991ms"/><rect class="h" x="0" y="686" width="600" height="18" fill="#ffffff" fill-opacity="0.08" style="animation-delay:1055ms"/><rect class="h" x="0" y="722" width="600" height="6" fill="#ffffff" fill-opacity="0.14" style="animation-delay:1094ms"/><rect class="h" x="0" y="740" width="600" height="34" fill="#ffffff" fill-opacity="0.15" style="animation-delay:1114ms"/></svg></div><div class="wrap"><div class="hx">
-<p class="city">Pizzeria in Bozen</p><h1>Pizzeria Il Larice</h1><p class="tag">Lang gereifter Teig, Holzofen und Zutaten aus Südtirol: Speck, Almkäse und Äpfel aus dem Vinschgau.</p><div class="acts"><a class="btn fill" href="https://wa.me/390000000000?text=Guten%20Tag%2C%20ich%20m%C3%B6chte%20einen%20Tisch%20reservieren%20f%C3%BCr%20">Tisch reservieren</a><a class="btn" href="tel:390000000000">Anrufen +39 000 000 0000</a></div></div></div></section>
-<section id="chi-siamo"><div class="wrap about"><div><h2>Über uns</h2><p>Eine Pizzeria im Viertel mit 50 Plätzen und einem Holzofen, der jeden Abend brennt.</p><p>Der Teig ruht 48 Stunden. Pizza auch zum Mitnehmen: per WhatsApp bestellen und abholen.</p></div>
-<div class="facts"><div><strong>48 Stunden</strong>Teigreife</div><div><strong>Holzofen</strong>jeden Abend in Betrieb</div><div><strong>Zum Mitnehmen</strong>per WhatsApp bestellen</div></div></div></section>
+<p class="city">Pizzeria in Bozen</p><h1>Pizzeria Il Larice</h1><p class="tag">Lang gereifter Teig, Holzofen und Zutaten aus Südtirol: Speck, Almkäse und Äpfel aus dem Vinschgau.</p><div class="acts"><a class="btn fill" href="#prenota">Tisch reservieren</a><a class="btn" href="https://wa.me/390000000000?text=Guten%20Tag%2C%20ich%20m%C3%B6chte%20einen%20Tisch%20reservieren%20f%C3%BCr%20">WhatsApp</a></div></div></div></section>
 <section id="menu" class="alt"><div class="wrap"><h2>Speisekarte</h2>
 <div class="cols"><div class='menu-cat' id='vorspeisen'><h3>Vorspeisen</h3><div class='item'><span><span class='n'>Südtiroler Brettl</span><span class=d>Südtiroler Speck g.g.A., Almkäse, Roggenbrot</span></span><span class='p'>€14</span></div><div class='item'><span><span class='n'>Gemischte Bruschette</span></span><span class='p'>€6</span></div></div><div class='menu-cat' id='klassische-pizzen'><h3>Klassische Pizzen</h3><div class='item'><span><span class='n'>Margherita</span><span class=d>Tomate, Mozzarella, Basilikum</span></span><span class='p'>€8</span></div><div class='item'><span><span class='n'>Marinara</span><span class=d>Tomate, Knoblauch, Oregano</span></span><span class='p'>€7</span></div><div class='item'><span><span class='n'>Diavola</span><span class=d>Tomate, Mozzarella, scharfe Salami</span></span><span class='p'>€9,5</span></div><div class='item'><span><span class='n'>Vier Käse</span></span><span class='p'>€10</span></div></div><div class='menu-cat' id='pizzen-aus-der-region'><h3>Pizzen aus der Region</h3><div class='item'><span><span class='n'>Larice</span><span class=d>Mozzarella, Speck, Steinpilze, Rucola</span></span><span class='p'>€12,5</span></div><div class='item'><span><span class='n'>Malga</span><span class=d>Mozzarella, Almkäse, rote Zwiebeln, knuspriger Speck</span></span><span class='p'>€12</span></div><div class='item'><span><span class='n'>Venosta</span><span class=d>Mozzarella, Apfel, Walnüsse, Gorgonzola</span></span><span class='p'>€11,5</span></div></div><div class='menu-cat' id='desserts'><h3>Desserts</h3><div class='item'><span><span class='n'>Apfelstrudel</span><span class=d>Mit Sahne</span></span><span class='p'>€5,5</span></div><div class='item'><span><span class='n'>Tiramisù</span></span><span class='p'>€6</span></div></div><div class='menu-cat' id='getränke'><h3>Getränke</h3><div class='item'><span><span class='n'>Bier vom Fass 0,4 l</span></span><span class='p'>€5</span></div><div class='item'><span><span class='n'>Lagrein, Glas</span></span><span class='p'>€5</span></div><div class='item'><span><span class='n'>Wasser 0,75 l</span></span><span class='p'>€3</span></div></div></div><p><a class='btn' href='menu-de.html'>Digitale Speisekarte öffnen</a></p>
 <p style="font-size:14px;opacity:.75">Allergene: Bitte fragen Sie unser Personal. Gedeck €2.</p></div></section>
+<section id="prenota" class="book k-table"><div class="wrap"><div class="bk-in">
+<div class="bk-head"><h2>Tisch reservieren</h2><p>Wie viele Personen, welcher Tag, welche Uhrzeit. Wir bestätigen per Nachricht.</p></div>
+<form class="bk" data-kind="table" data-h='[[], [[1080, 1380]], [[1080, 1380]], [[1080, 1380]], [[1080, 1410]], [[720, 840], [1080, 1410]], [[720, 840], [1080, 1380]]]' data-t='{&quot;today&quot;: &quot;Heute&quot;, &quot;tomorrow&quot;: &quot;Morgen&quot;, &quot;wd&quot;: [&quot;Mo&quot;, &quot;Di&quot;, &quot;Mi&quot;, &quot;Do&quot;, &quot;Fr&quot;, &quot;Sa&quot;, &quot;So&quot;], &quot;mo&quot;: [&quot;Jan&quot;, &quot;Feb&quot;, &quot;Mär&quot;, &quot;Apr&quot;, &quot;Mai&quot;, &quot;Jun&quot;, &quot;Jul&quot;, &quot;Aug&quot;, &quot;Sep&quot;, &quot;Okt&quot;, &quot;Nov&quot;, &quot;Dez&quot;], &quot;none&quot;: &quot;Keine freie Uhrzeit: bitte einen anderen Tag wählen&quot;, &quot;miss&quot;: &quot;Dieser Schritt fehlt noch&quot;, &quot;nights&quot;: &quot;Nächte&quot;, &quot;people&quot;: &quot;Personen&quot;, &quot;guests&quot;: &quot;Gäste&quot;, &quot;night1&quot;: &quot;Nacht&quot;, &quot;person1&quot;: &quot;Person&quot;, &quot;guest1&quot;: &quot;Gast&quot;, &quot;demo&quot;: &quot; (Demo-Website: keine echte Buchung.)&quot;, &quot;hello&quot;: &quot;Guten Tag, ich möchte über Ihre Website buchen:&quot;}'
+ data-endpoint="" data-demo="1" data-wa="https://wa.me/390000000000" novalidate>
+<fieldset data-k='persone'><legend><span class='n'>1</span>Wie viele Personen?</legend><div class='chips'><label><input type='radio' name='persone' value='1' required><span>1</span></label><label><input type='radio' name='persone' value='2'><span>2</span></label><label><input type='radio' name='persone' value='3'><span>3</span></label><label><input type='radio' name='persone' value='4'><span>4</span></label><label><input type='radio' name='persone' value='5'><span>5</span></label><label><input type='radio' name='persone' value='6'><span>6</span></label><label><input type='radio' name='persone' value='7'><span>7</span></label><label><input type='radio' name='persone' value='8'><span>8</span></label></div><p class='err'></p></fieldset><fieldset data-k='giorno'><legend><span class='n'>2</span>Welcher Tag?</legend><div class='days'></div><p class='err'></p></fieldset><fieldset data-k='ora'><legend><span class='n'>3</span>Welche Uhrzeit?</legend><div class='slots'><p class='hint'>Bitte zuerst den Tag wählen</p></div><p class='err'></p></fieldset><fieldset data-k='nome'><legend><span class='n'>4</span>Ihre Daten</legend><div class='two'><label>Name<input name='nome' autocomplete='name' required></label><label>Telefon<input name='tel' type=tel inputmode=tel autocomplete='tel' required></label></div><p class='err'></p></fieldset>
+<div class="sum" aria-live="polite"></div>
+<div class="go"><button class="btn fill" type="submit">Anfrage senden</button><a class='btn alt' href='https://wa.me/390000000000'>Lieber per WhatsApp?</a></div>
+<p class="priv">Wir verwenden Ihre Daten nur, um auf diese Anfrage zu antworten.</p></form>
+<div class="done" hidden tabindex="-1"><div class="tick" aria-hidden="true"></div><h3>Anfrage gesendet</h3><p>Wir bestätigen so bald wie möglich. Ihre Angaben:</p><pre></pre></div>
+</div></div></section>
+<section id="chi-siamo"><div class="wrap about"><div><h2>Über uns</h2><p>Eine Pizzeria im Viertel mit 50 Plätzen und einem Holzofen, der jeden Abend brennt.</p><p>Der Teig ruht 48 Stunden. Pizza auch zum Mitnehmen: per WhatsApp bestellen und abholen.</p></div>
+<div class="facts"><div><strong>48 Stunden</strong>Teigreife</div><div><strong>Holzofen</strong>jeden Abend in Betrieb</div><div><strong>Zum Mitnehmen</strong>per WhatsApp bestellen</div></div></div></section>
 <section id="orari"><div class="wrap info">
 <div><h2>Öffnungszeiten</h2><table class='hours'><tr data-i='0'><td>Montag</td><td>Ruhetag</td></tr><tr data-i='1'><td>Dienstag</td><td>18:00–23:00</td></tr><tr data-i='2'><td>Mittwoch</td><td>18:00–23:00</td></tr><tr data-i='3'><td>Donnerstag</td><td>18:00–23:00</td></tr><tr data-i='4'><td>Freitag</td><td>18:00–23:30</td></tr><tr data-i='5'><td>Samstag</td><td>12:00–14:00 · 18:00–23:30</td></tr><tr data-i='6'><td>Sonntag</td><td>12:00–14:00 · 18:00–23:00</td></tr></table></div>
 <div><h2>So finden Sie uns</h2><p style="font-size:20px">Beispielstraße 00, 39100 Bozen</p>
@@ -199,11 +265,49 @@ section{padding:52px 0}
 <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Beispielstra%C3%9Fe%2000%2C%2039100%20Bozen">Route in Google Maps</a></div></div></section>
 <section id="contatti" class="contact"><div class="wrap"><h2>Kontakt</h2>
 <a class="big" href="tel:390000000000">+39 000 000 0000</a>
-<div class="acts"><a class="btn fill" href="https://wa.me/390000000000?text=Guten%20Tag%2C%20ich%20m%C3%B6chte%20einen%20Tisch%20reservieren%20f%C3%BCr%20">Tisch reservieren</a></div></div></section>
+<div class="acts"><a class="btn fill" href="https://wa.me/390000000000?text=Guten%20Tag%2C%20ich%20m%C3%B6chte%20einen%20Tisch%20reservieren%20f%C3%BCr%20">WhatsApp</a></div></div></section>
 <footer><div class="wrap"><p><b>Pizzeria Il Larice</b> · Beispielstraße 00, 39100 Bozen</p>
 <p></p><p>Diese Website verwendet keine Profiling-Cookies und keine Tracking-Dienste.</p></div></footer>
-<nav class="bar"><a href="tel:390000000000">Anrufen</a>
-<a class="wa" href="https://wa.me/390000000000">WhatsApp</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Beispielstra%C3%9Fe%2000%2C%2039100%20Bozen">Route</a></nav>
+<nav class="bar"><a href="tel:390000000000">Anrufen</a><a class="wa" href="#prenota">Tisch</a><a href="https://wa.me/390000000000">WhatsApp</a></nav>
 <script>{const i=(new Date().getDay()+6)%7;
-document.querySelectorAll('tr[data-i]').forEach(r=>{if(+r.dataset.i===i)r.classList.add('today')})}</script>
+document.querySelectorAll('tr[data-i]').forEach(r=>{if(+r.dataset.i===i)r.classList.add('today')})}</script><script>(()=>{const f=document.querySelector('form.bk');if(!f)return;
+const T=JSON.parse(f.dataset.t),H=JSON.parse(f.dataset.h),K=f.dataset.kind,st=30,P=n=>String(n).padStart(2,'0');
+const D=f.querySelector('.days'),S=f.querySelector('.slots'),sum=f.querySelector('.sum');let day=null,time='';
+const fmt=d=>T.wd[(d.getDay()+6)%7]+' '+d.getDate()+' '+T.mo[d.getMonth()];
+const nowM=()=>{const n=new Date();return n.getHours()*60+n.getMinutes()+60};
+const FEST=['1-1','6-1','25-4','1-5','2-6','15-8','1-11','8-12','25-12','26-12'];
+function slotsOf(d){if(FEST.includes(d.getDate()+'-'+(d.getMonth()+1)))return[];const wd=(d.getDay()+6)%7,today=d.toDateString()==new Date().toDateString(),out=[];
+(H[wd]||[]).forEach(([a,z])=>{for(let m=a;m<=z-(K=='table'?60:st);m+=st)if(!today||m>=nowM())out.push(m)});return out}
+function press(box,b){box.querySelectorAll('[aria-pressed]').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true')}
+if(D){const n=new Date();for(let k=0;k<14;k++){const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+k),b=document.createElement('button');
+b.type='button';b.setAttribute('aria-pressed','false');b.disabled=!slotsOf(d).length;
+b.innerHTML='<small>'+(k==0?T.today:k==1?T.tomorrow:T.wd[(d.getDay()+6)%7])+'</small><b>'+d.getDate()+'</b><small>'+T.mo[d.getMonth()]+'</small>';
+b.onclick=()=>{press(D,b);day=d;time='';drawSlots();upd()};D.append(b)}}
+function drawSlots(){S.innerHTML='';const s=slotsOf(day);if(!s.length){S.innerHTML='<p class=hint>'+T.none+'</p>';return}
+s.forEach(m=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');b.textContent=Math.floor(m/60)+':'+P(m%60);
+b.onclick=()=>{press(S,b);time=b.textContent;upd()};S.append(b)})}
+const v=n=>{const x=f.querySelector('[name='+n+']:checked')||f.querySelector('[name='+n+']:not([type=radio])');return x?x.value.trim():''};
+const iso=s=>{const [y,m,d]=s.split('-');return new Date(+y,m-1,+d)};
+const ar=f.querySelector('[name=arrivo]'),pa=f.querySelector('[name=partenza]');
+if(ar){const t=new Date(),i=d=>d.getFullYear()+'-'+P(d.getMonth()+1)+'-'+P(d.getDate());ar.min=i(t);pa.min=i(new Date(t.getTime()+864e5));
+ar.onchange=()=>{if(ar.value){const n=new Date(iso(ar.value).getTime()+864e5);pa.min=i(n);if(!pa.value||pa.value<=ar.value)pa.value=i(n)}upd()}}
+function lines(){const L=[];
+if(K=='appt'){v('cosa')&&L.push(v('cosa'));day&&L.push(fmt(day)+(time?', '+time:''))}
+if(K=='table'){v('persone')&&L.push(v('persone')+' '+(v('persone')=='1'?T.person1:T.people));day&&L.push(fmt(day)+(time?', '+time:''))}
+if(K=='room'){if(v('arrivo')&&v('partenza')){const a=iso(v('arrivo')),b=iso(v('partenza')),n=Math.round((b-a)/864e5);L.push(fmt(a)+' – '+fmt(b)+(n>0?' ('+n+' '+(n==1?T.night1:T.nights)+')':''))}
+v('ospiti')&&L.push(v('ospiti')+' '+(v('ospiti')=='1'?T.guest1:T.guests));v('cosa')&&L.push(v('cosa'))}
+if(K=='job'){v('cosa')&&L.push(v('cosa'));v('quando')&&L.push(v('quando'));v('dove')&&L.push(v('dove'));v('nota')&&L.push(v('nota'))}
+v('nome')&&L.push(v('nome')+(v('tel')?', '+v('tel'):''));return L}
+function upd(){const L=lines();sum.textContent=L.join('  ·  ');sum.classList.toggle('on',L.length>0);
+f.querySelectorAll('fieldset.miss').forEach(x=>{if(ok(x))x.classList.remove('miss')})}
+function ok(x){const k=x.dataset.k;if(k=='giorno')return!!day;if(k=='ora')return!!time;if(k=='arrivo')return!!(v('arrivo')&&v('partenza')&&v('partenza')>v('arrivo'));
+if(k=='nome')return!!(v('nome')&&v('tel'));return!!v(k)}
+f.addEventListener('change',upd);f.addEventListener('input',upd);
+const msg=()=>T.hello+'\n'+lines().join('\n');
+const alt=f.querySelector('.alt');if(alt)alt.onclick=()=>{alt.href=f.dataset.wa+'?text='+encodeURIComponent(msg())};
+f.onsubmit=ev=>{ev.preventDefault();let first=null;f.querySelectorAll('fieldset').forEach(x=>{const g=ok(x);x.classList.toggle('miss',!g);x.querySelector('.err').textContent=g?'':T.miss;if(!g&&!first)first=x});
+if(first){first.scrollIntoView({block:'center',behavior:'smooth'});return}
+const done=()=>{const d=f.nextElementSibling;d.querySelector('pre').textContent=lines().join('\n')+(f.dataset.demo?'\n'+T.demo.trim():'');f.hidden=true;d.hidden=false;d.focus()};
+if(f.dataset.endpoint){const b=new URLSearchParams({richiesta:msg(),tipo:K});fetch(f.dataset.endpoint,{method:'POST',mode:'no-cors',body:b}).finally(done)}
+else if(f.dataset.demo)done();else location.href=f.dataset.wa+'?text='+encodeURIComponent(msg())}})()</script>
 </body></html>

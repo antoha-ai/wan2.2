@@ -13,6 +13,8 @@ import re
 import sys
 from pathlib import Path
 
+DIST = Path(__file__).resolve().parent.parent / "dist"
+
 ROOT = Path(__file__).resolve().parent
 LEADS = ROOT.parent / "leads" / "leads.json"
 OUT = ROOT.parent / "leads" / "invii.json"
@@ -20,15 +22,22 @@ AG = json.loads((ROOT / "agency.json").read_text(encoding="utf-8"))
 PRICE = 390
 RU = re.compile(r"\b(oxana|oksana|olga|irina|natalia|svetlana|tatiana|yulia|ekaterina|marina|galina|ludmila|anastasia|elena\s+\w+ova)\b", re.I)
 
-ATT = {True: "Le allego una foto di come si vede la prima pagina sul telefono.",
+ATT = {True: "Le allego una foto: a sinistra la prima pagina, a destra la prenotazione, come la vedono i clienti sul telefono.",
        False: "Se vuole vederla, mi risponda a questa email e gliela mando subito in foto."}
 
 
 # Germanofoni: località dove si scrive in tedesco
-DE_PLACES = re.compile(r"jenesien|san genesio|renon|ritten|sarentino|sarntal", re.I)
+DE_PLACES = re.compile(r"jenesien|san genesio|renon|ritten|sarentino|sarntal|piazza gries 4", re.I)
 
-ATT_DE = {True: "Im Anhang sehen Sie, wie die Startseite auf dem Handy aussieht.",
+ATT_DE = {True: "Im Anhang ein Foto: links die Startseite, rechts die Online-Buchung, so wie Ihre Kunden sie auf dem Handy sehen.",
           False: "Wenn Sie ihn sehen möchten, antworten Sie einfach auf diese E-Mail und ich schicke Ihnen ein Foto."}
+
+
+def street_de(street):
+    """"in der Via Roma 3", ma "am Grieser Platz 4" e "an der Piazza Erbe 1"."""
+    if street.startswith("Piazza Gries"):
+        return "am Grieser Platz" + street[len("Piazza Gries"):]
+    return ("an der " if street.startswith("Piazza") else "in der ") + street
 
 
 def body_de(name, street, attach):
@@ -36,7 +45,7 @@ def body_de(name, street, attach):
 
 mein Name ist {AG['owner']}, ich wohne in Bozen und erstelle Websites für Betriebe in der Umgebung.
 
-Ich habe {name} in der {street} gesucht und keine eigene Website gefunden. Deshalb habe ich einen Entwurf auf Deutsch und Italienisch vorbereitet, mit Ihren Daten, Ihren Leistungen und einem Knopf für Terminanfragen über WhatsApp. {ATT_DE[attach]}
+Ich habe {name} {street_de(street)} gesucht und keine eigene Website gefunden. Deshalb habe ich einen Entwurf auf Deutsch und Italienisch vorbereitet, mit Ihren Daten und Leistungen. Ihre Kunden können direkt auf der Seite einen Termin buchen: Leistung, Tag und Uhrzeit auswählen, fertig. {ATT_DE[attach]}
 
 Wenn er Ihnen gefällt, ergänze ich Preise, Öffnungszeiten und Fotos und stelle ihn in 3 Tagen unter einer eigenen Adresse online. Der Preis beträgt einmalig {PRICE} €, beide Sprachen inklusive.
 
@@ -54,7 +63,7 @@ def body(name, attach, street=""):
 
 mi chiamo {AG['owner']}, vivo a Bolzano e creo siti web per le attività della zona.
 
-Ho cercato {name}{where} su Google e non ho trovato un vostro sito, così ho preparato una bozza in italiano e in tedesco, con i vostri dati, i servizi e un pulsante per prenotare su WhatsApp. {ATT[attach]}
+Ho cercato {name}{where} su Google e non ho trovato un vostro sito, così ho preparato una bozza in italiano e in tedesco, con i vostri dati e i servizi. I clienti possono prenotare direttamente dal sito: scelgono il servizio, il giorno e l'ora, e la richiesta arriva a voi. {ATT[attach]}
 
 Se le piace, la completo con i vostri prezzi, orari e foto e la metto online con un indirizzo a vostro nome in 3 giorni. Il prezzo è {PRICE} € una volta sola, versione in tedesco inclusa.
 
@@ -134,7 +143,7 @@ if __name__ == "__main__":
         old[slug] = {"slug": slug, "tipo": "bozza", "lang": "de" if de else "it", "to": to, "name": c["name"], "subject": subj,
                      "body": body_de(c["name"], street, True) if de else body(c["name"], True, street),
                      "body_no_attach": body_de(c["name"], street, False) if de else body(c["name"], False, street),
-                     "photos": [f"dist/shots/{slug}-telefono.jpg"],
+                     "photos": [f"dist/shots/{slug}-email.jpg" if (DIST / "shots" / f"{slug}-email.jpg").exists() else f"dist/shots/{slug}-telefono.jpg"],
                      "stato": "da inviare"}
         print(f"  ok {slug} -> {to}")
     OUT.write_text(json.dumps(list(old.values()), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

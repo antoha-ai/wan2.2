@@ -6,14 +6,14 @@
 <meta name="theme-color" content="#1c1c1f">
 <title>Barberia Ottone – Bolzano</title>
 <meta name="claude:search" content="Barberia Ottone: sito web di un'attività locale con orari, servizi, contatti e pulsanti per chiamare o scrivere su WhatsApp. Pagina vetrina per piccola impresa, mobile-first.">
-<meta name="description" content="Barberia Ottone: Taglio, barba e rasatura con panno caldo. Prenoti su WhatsApp in un minuto, senza attese. Bolzano">
+<meta name="description" content="Barberia Ottone: Taglio, barba e rasatura con panno caldo. Prenoti online in un minuto, senza attese. Bolzano">
 
 <meta property="og:title" content="Barberia Ottone – Bolzano">
-<meta property="og:description" content="Barberia Ottone: Taglio, barba e rasatura con panno caldo. Prenoti su WhatsApp in un minuto, senza attese. Bolzano">
+<meta property="og:description" content="Barberia Ottone: Taglio, barba e rasatura con panno caldo. Prenoti online in un minuto, senza attese. Bolzano">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://example.com/barberia-ottone/index.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1c1f'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' font-family='Georgia' fill='%23ffffff'%3EB%3C/text%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HairSalon", "name": "Barberia Ottone", "address": "Via Esempio 00, 39100 Bolzano", "telephone": "+39 000 000 0000", "url": "https://example.com/barberia-ottone", "description": "Taglio, barba e rasatura con panno caldo. Prenoti su WhatsApp in un minuto, senza attese.", "openingHours": ["Lunedì: Chiuso", "Martedì: 9:30–19:30", "Mercoledì: 9:30–19:30", "Giovedì: 9:30–21:00", "Venerdì: 9:30–19:30", "Sabato: 9:00–18:00", "Domenica: Chiuso"], "priceRange": "€€"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HairSalon", "name": "Barberia Ottone", "address": "Via Esempio 00, 39100 Bolzano", "telephone": "+39 000 000 0000", "url": "https://example.com/barberia-ottone", "description": "Taglio, barba e rasatura con panno caldo. Prenoti online in un minuto, senza attese.", "openingHours": ["Lunedì: Chiuso", "Martedì: 9:30–19:30", "Mercoledì: 9:30–19:30", "Giovedì: 9:30–21:00", "Venerdì: 9:30–19:30", "Sabato: 9:00–18:00", "Domenica: Chiuso"], "priceRange": "€€"}</script>
 <style>@font-face{font-family:'Big Shoulders Display';font-weight:800;font-style:normal;font-display:swap;src:url(fonts/big-shoulders-display-latin-800-normal.woff2) format('woff2')}@font-face{font-family:'Manrope';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/manrope-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Manrope';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/manrope-latin-700-normal.woff2) format('woff2')}
 :root{color-scheme:light;--bg:#f7f7f8;--ink:#141416;--main:#1c1c1f;--on:#ffffff;
 --soft:#f1f1f3;--acc:#d62828;--head:'Big Shoulders Display',Georgia,serif;--body:'Manrope',system-ui,sans-serif}
@@ -179,17 +179,93 @@ section{padding:52px 0}
 @keyframes pdraw{to{stroke-dashoffset:0}}
 @keyframes pfan{from{transform:rotate(0)}to{transform:rotate(var(--r))}}
 @keyframes pgrow{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
-.lang{display:flex;gap:4px}.lang a{font-size:14px;font-weight:700;padding:6px 8px;border-radius:8px;text-decoration:none}.lang a[aria-current]{background:rgba(255,255,255,.2)}</style>
+.lang{display:flex;gap:4px}.lang a{font-size:14px;font-weight:700;padding:6px 8px;border-radius:8px;text-decoration:none}.lang a[aria-current]{background:rgba(255,255,255,.2)}
+.book{background:var(--bk-bg,var(--soft))}
+.bk-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:40px;align-items:start}
+.bk-head p{opacity:.78;max-width:36ch;margin:0}
+@media(max-width:860px){.bk-in{grid-template-columns:1fr;gap:18px}}
+.bk,.done{background:var(--card,var(--bg));color:var(--ink);border-radius:var(--r,20px);padding:clamp(18px,3vw,30px);
+box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 8%,transparent),0 20px 50px -20px color-mix(in srgb,var(--ink) 30%,transparent)}
+.bk fieldset{border:0;margin:0 0 22px;padding:0;min-width:0}
+.bk legend{font-weight:700;font-size:17px;display:flex;align-items:center;gap:10px;margin-bottom:12px;padding:0}
+.bk legend .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--main);color:var(--on);font-size:14px;flex:none}
+.bk fieldset.miss legend .n{background:#c62828;color:#fff}
+.bk .err{color:#c62828;font-size:14px;margin:6px 0 0;min-height:0}
+.bk .err:empty{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:baseline;gap:8px;min-height:44px;padding:10px 16px;border-radius:var(--chip-r,999px);
+border:1.5px solid color-mix(in srgb,var(--ink) 18%,transparent);font-weight:600;font-size:15px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.chips small{font-weight:700;opacity:.7}
+.chips input:checked+span{background:var(--main);border-color:var(--main);color:var(--on)}
+.chips input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:thin}
+.days button,.slots button{font:inherit;color:inherit;background:none;cursor:pointer;border:1.5px solid color-mix(in srgb,var(--ink) 18%,transparent);transition:background .15s,border-color .15s,color .15s}
+.days button{flex:0 0 64px;display:grid;justify-items:center;gap:0;padding:8px 4px;border-radius:var(--chip-r2,16px);scroll-snap-align:start;line-height:1.2}
+.days b{font-size:22px;font-family:var(--head)}
+.days small{font-size:12px;opacity:.75}
+.days button:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+.slots button{min-height:44px;border-radius:var(--chip-r2,12px);font-weight:700;font-variant-numeric:tabular-nums}
+.days button[aria-pressed=true],.slots button[aria-pressed=true]{background:var(--main);border-color:var(--main);color:var(--on)}
+.hint{grid-column:1/-1;opacity:.6;margin:0;font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+.two label,.bk label.full{display:grid;gap:6px;font-size:14px;font-weight:600}
+.bk label.full{margin-bottom:12px}
+.bk input:not([type=radio]){font:inherit;font-size:16px;color:inherit;width:100%;min-height:48px;padding:10px 14px;border-radius:var(--chip-r2,12px);
+border:1.5px solid color-mix(in srgb,var(--ink) 20%,transparent);background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.bk input:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.sum{display:none;padding:12px 14px;border-radius:var(--chip-r2,12px);background:color-mix(in srgb,var(--main) 9%,transparent);font-weight:600;font-size:15px;margin-bottom:16px}
+.sum.on{display:block}
+.go{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.go .btn{border-radius:var(--btn-r,999px)}
+.go .btn.fill{font:inherit;font-weight:700;cursor:pointer}
+.go .alt{border-width:1.5px;font-size:15px}
+.priv{font-size:13px;opacity:.6;margin:14px 0 0}
+.done{text-align:center}
+.done pre{font:inherit;white-space:pre-wrap;font-weight:600;background:color-mix(in srgb,var(--main) 9%,transparent);border-radius:12px;padding:14px;text-align:left}
+.tick{width:64px;height:64px;border-radius:50%;background:var(--main);margin:0 auto 12px;position:relative}
+.tick::after{content:"";position:absolute;left:23px;top:14px;width:14px;height:26px;border:solid var(--on);border-width:0 4px 4px 0;rotate:45deg}
+@media(prefers-reduced-motion:no-preference){.tick{animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}}
+@keyframes pop{from{scale:.3;opacity:0}}
+
+:root{color-scheme:dark;--bg:#0e0e10;--ink:#ececec;--soft:#161619;--card:#1c1c20;--r:6px;--chip-r:6px;--chip-r2:6px;--btn-r:6px}
+.btn{border-radius:6px;text-transform:uppercase;letter-spacing:.06em;font-size:15px}
+h2{text-transform:uppercase;letter-spacing:.01em}
+.svc{grid-template-columns:1fr!important;max-width:780px}
+.svc li{display:flex!important;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:16px 0!important;border-top:0;border-bottom:1px solid rgba(255,255,255,.08)}
+.svc h3{text-transform:uppercase;font-size:clamp(20px,2.4vw,26px)!important}
+.svc li::after{content:"";flex:1;order:1;min-width:24px;border-bottom:2px dotted rgba(255,255,255,.28);transform:translateY(-6px)}
+.svc .price{order:2;color:var(--acc)!important;font-size:22px}
+.svc p{order:3;flex-basis:100%;font-size:14px}
+.facts div,table.hours td{border-color:rgba(255,255,255,.1)}
+.contact,footer,.bar,.demo{background:#000}
+.book{--main:var(--acc);--on:#fff}
+.facts strong,table.hours tr.today td,.menu-cat h3{color:var(--acc)}
+.hero .btn:not(.fill){color:#fff}
+</style>
 </head>
 <body>
 
 <div class='demo'>Sito dimostrativo: attività e dati di esempio</div>
-<header class="top"><div class="wrap"><b>Barberia Ottone</b><nav><a href='#chi-siamo'>Chi siamo</a><a href='#servizi'>Servizi e prezzi</a><a href='#orari'>Orari</a><a href='#contatti'>Contatti</a></nav></div></header>
+<header class="top"><div class="wrap"><b>Barberia Ottone</b><nav><a href='#servizi'>Servizi e prezzi</a><a href='#prenota'>Prenota online</a><a href='#chi-siamo'>Chi siamo</a><a href='#orari'>Orari</a><a href='#contatti'>Contatti</a></nav></div></header>
 <section class="hero hv2"><div class="pat"><svg class="pat-stripes" viewBox="0 0 600 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><polygon class="s" points="-532,760 -510,760 -39,0 -61,0" fill="#ffffff" fill-opacity="0.10" style="animation-delay:0ms"/><polygon class="s" points="-500,760 -478,760 -7,0 -29,0" fill="#ffffff" fill-opacity="0.13" style="animation-delay:40ms"/><polygon class="s" points="-460,760 -446,760 25,0 11,0" fill="#ffffff" fill-opacity="0.10" style="animation-delay:80ms"/><polygon class="s" points="-436,760 -396,760 75,0 35,0" fill="#ffffff" fill-opacity="0.07" style="animation-delay:120ms"/><polygon class="s" points="-386,760 -364,760 107,0 85,0" fill="#ffffff" fill-opacity="0.15" style="animation-delay:160ms"/><polygon class="s" points="-334,760 -320,760 151,0 137,0" fill="#ffffff" fill-opacity="0.10" style="animation-delay:200ms"/><polygon class="s" points="-302,760 -238,760 233,0 169,0" fill="#ffffff" fill-opacity="0.17" style="animation-delay:240ms"/><polygon class="s" points="-220,760 -156,760 315,0 251,0" fill="#ffffff" fill-opacity="0.14" style="animation-delay:280ms"/><polygon class="s" points="-126,760 -86,760 385,0 345,0" fill="#ffffff" fill-opacity="0.11" style="animation-delay:320ms"/><polygon class="s" points="-76,760 -54,760 417,0 395,0" fill="#ffffff" fill-opacity="0.05" style="animation-delay:360ms"/><polygon class="s" points="-24,760 -10,760 461,0 447,0" fill="#ffffff" fill-opacity="0.18" style="animation-delay:400ms"/><polygon class="s" points="0,760 22,760 493,0 471,0" fill="#ffffff" fill-opacity="0.11" style="animation-delay:440ms"/><polygon class="s" points="32,760 72,760 543,0 503,0" fill="#ffffff" fill-opacity="0.10" style="animation-delay:480ms"/><polygon class="s" points="90,760 112,760 583,0 561,0" fill="#d62828" fill-opacity="0.95" style="animation-delay:520ms"/><polygon class="s" points="130,760 194,760 665,0 601,0" fill="#ffffff" fill-opacity="0.18" style="animation-delay:560ms"/><polygon class="s" points="204,760 226,760 697,0 675,0" fill="#ffffff" fill-opacity="0.19" style="animation-delay:600ms"/><polygon class="s" points="236,760 276,760 747,0 707,0" fill="#d62828" fill-opacity="0.95" style="animation-delay:640ms"/><polygon class="s" points="306,760 320,760 791,0 777,0" fill="#ffffff" fill-opacity="0.17" style="animation-delay:680ms"/><polygon class="s" points="350,760 414,760 885,0 821,0" fill="#ffffff" fill-opacity="0.19" style="animation-delay:720ms"/><polygon class="s" points="432,760 496,760 967,0 903,0" fill="#ffffff" fill-opacity="0.16" style="animation-delay:760ms"/><polygon class="s" points="514,760 554,760 1025,0 985,0" fill="#ffffff" fill-opacity="0.11" style="animation-delay:800ms"/><polygon class="s" points="564,760 628,760 1099,0 1035,0" fill="#ffffff" fill-opacity="0.10" style="animation-delay:840ms"/></svg></div><div class="wrap"><div class="hx">
-<p class="city">Barbiere a Bolzano</p><h1>Barberia Ottone</h1><p class="tag">Taglio, barba e rasatura con panno caldo. Prenoti su WhatsApp in un minuto, senza attese.</p><div class="acts"><a class="btn fill" href="https://wa.me/390000000000?text=Ciao%2C%20vorrei%20prenotare%20un%20taglio%20per%20">Prenota su WhatsApp</a><a class="btn" href="tel:390000000000">Chiama +39 000 000 0000</a></div></div></div></section>
+<p class="city">Barbiere a Bolzano</p><h1>Barberia Ottone</h1><p class="tag">Taglio, barba e rasatura con panno caldo. Prenoti online in un minuto, senza attese.</p><div class="acts"><a class="btn fill" href="#prenota">Prenota online</a><a class="btn" href="https://wa.me/390000000000?text=Ciao%2C%20vorrei%20prenotare%20un%20taglio%20per%20">WhatsApp</a></div></div></div></section>
+<section id="servizi" class="alt"><div class="wrap"><h2>Servizi e prezzi</h2><ul class="svc"><li><h3>Taglio uomo</h3><span class=price>€20</span><p>Shampoo, taglio e styling</p></li><li><h3>Taglio e barba</h3><span class=price>€30</span><p>Il servizio completo</p></li><li><h3>Rasatura tradizionale</h3><span class=price>€18</span><p>Panno caldo e rasoio a mano libera</p></li><li><h3>Regolazione barba</h3><span class=price>€12</span><p>Contorni e forma</p></li><li><h3>Taglio bambino</h3><span class=price>€15</span><p>Fino a 12 anni</p></li><li><h3>Trattamento cuoio capelluto</h3><span class=price>€15</span><p>Con massaggio</p></li></ul></div></section>
+<section id="prenota" class="book k-appt"><div class="wrap"><div class="bk-in">
+<div class="bk-head"><h2>Prenota online</h2><p>Scegli servizio, giorno e ora. Ti confermiamo con un messaggio.</p></div>
+<form class="bk" data-kind="appt" data-h='[[], [[570, 1170]], [[570, 1170]], [[570, 1260]], [[570, 1170]], [[540, 1080]], []]' data-t='{&quot;today&quot;: &quot;Oggi&quot;, &quot;tomorrow&quot;: &quot;Domani&quot;, &quot;wd&quot;: [&quot;Lun&quot;, &quot;Mar&quot;, &quot;Mer&quot;, &quot;Gio&quot;, &quot;Ven&quot;, &quot;Sab&quot;, &quot;Dom&quot;], &quot;mo&quot;: [&quot;gen&quot;, &quot;feb&quot;, &quot;mar&quot;, &quot;apr&quot;, &quot;mag&quot;, &quot;giu&quot;, &quot;lug&quot;, &quot;ago&quot;, &quot;set&quot;, &quot;ott&quot;, &quot;nov&quot;, &quot;dic&quot;], &quot;none&quot;: &quot;Nessun orario libero: prova un altro giorno&quot;, &quot;miss&quot;: &quot;Manca questo passaggio&quot;, &quot;nights&quot;: &quot;notti&quot;, &quot;people&quot;: &quot;persone&quot;, &quot;guests&quot;: &quot;ospiti&quot;, &quot;night1&quot;: &quot;notte&quot;, &quot;person1&quot;: &quot;persona&quot;, &quot;guest1&quot;: &quot;ospite&quot;, &quot;demo&quot;: &quot; (Sito dimostrativo: non è una prenotazione vera.)&quot;, &quot;hello&quot;: &quot;Buongiorno, vorrei prenotare dal vostro sito:&quot;}'
+ data-endpoint="" data-demo="1" data-wa="https://wa.me/390000000000" novalidate>
+<fieldset data-k='cosa'><legend><span class='n'>1</span>Cosa desideri?</legend><div class='chips'><label><input type='radio' name='cosa' value='Taglio uomo' required><span>Taglio uomo<small>€20</small></span></label><label><input type='radio' name='cosa' value='Taglio e barba'><span>Taglio e barba<small>€30</small></span></label><label><input type='radio' name='cosa' value='Rasatura tradizionale'><span>Rasatura tradizionale<small>€18</small></span></label><label><input type='radio' name='cosa' value='Regolazione barba'><span>Regolazione barba<small>€12</small></span></label><label><input type='radio' name='cosa' value='Taglio bambino'><span>Taglio bambino<small>€15</small></span></label><label><input type='radio' name='cosa' value='Trattamento cuoio capelluto'><span>Trattamento cuoio capelluto<small>€15</small></span></label></div><p class='err'></p></fieldset><fieldset data-k='giorno'><legend><span class='n'>2</span>Che giorno?</legend><div class='days'></div><p class='err'></p></fieldset><fieldset data-k='ora'><legend><span class='n'>3</span>A che ora?</legend><div class='slots'><p class='hint'>Scegli prima il giorno</p></div><p class='err'></p></fieldset><fieldset data-k='nome'><legend><span class='n'>4</span>I tuoi dati</legend><div class='two'><label>Nome<input name='nome' autocomplete='name' required></label><label>Telefono<input name='tel' type=tel inputmode=tel autocomplete='tel' required></label></div><p class='err'></p></fieldset>
+<div class="sum" aria-live="polite"></div>
+<div class="go"><button class="btn fill" type="submit">Invia la richiesta</button><a class='btn alt' href='https://wa.me/390000000000'>Preferisci WhatsApp?</a></div>
+<p class="priv">Usiamo i tuoi dati solo per rispondere a questa richiesta.</p></form>
+<div class="done" hidden tabindex="-1"><div class="tick" aria-hidden="true"></div><h3>Richiesta inviata</h3><p>Ti confermiamo appena possibile. Riepilogo:</p><pre></pre></div>
+</div></div></section>
 <section id="chi-siamo"><div class="wrap about"><div><h2>Chi siamo</h2><p>Tre poltrone, un caffè mentre aspetti e niente fretta. Ottone taglia capelli dal 2009 e ha aperto qui la sua bottega nel 2019.</p><p>Usiamo rasoio a mano libera, panni caldi e prodotti senza parabeni.</p></div>
 <div class="facts"><div><strong>3 poltrone</strong>pochi minuti di attesa</div><div><strong>Su appuntamento</strong>anche il sabato</div><div><strong>Pagamenti</strong>contanti, carte e Satispay</div></div></div></section>
-<section id="servizi" class="alt"><div class="wrap"><h2>Servizi e prezzi</h2><ul class="svc"><li><h3>Taglio uomo</h3><span class=price>€20</span><p>Shampoo, taglio e styling</p></li><li><h3>Taglio e barba</h3><span class=price>€30</span><p>Il servizio completo</p></li><li><h3>Rasatura tradizionale</h3><span class=price>€18</span><p>Panno caldo e rasoio a mano libera</p></li><li><h3>Regolazione barba</h3><span class=price>€12</span><p>Contorni e forma</p></li><li><h3>Taglio bambino</h3><span class=price>€15</span><p>Fino a 12 anni</p></li><li><h3>Trattamento cuoio capelluto</h3><span class=price>€15</span><p>Con massaggio</p></li></ul></div></section>
 <section id="orari"><div class="wrap info">
 <div><h2>Orari</h2><table class='hours'><tr data-i='0'><td>Lunedì</td><td>Chiuso</td></tr><tr data-i='1'><td>Martedì</td><td>9:30–19:30</td></tr><tr data-i='2'><td>Mercoledì</td><td>9:30–19:30</td></tr><tr data-i='3'><td>Giovedì</td><td>9:30–21:00</td></tr><tr data-i='4'><td>Venerdì</td><td>9:30–19:30</td></tr><tr data-i='5'><td>Sabato</td><td>9:00–18:00</td></tr><tr data-i='6'><td>Domenica</td><td>Chiuso</td></tr></table></div>
 <div><h2>Dove siamo</h2><p style="font-size:20px">Via Esempio 00, 39100 Bolzano</p>
@@ -197,11 +273,49 @@ section{padding:52px 0}
 <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Via%20Esempio%2000%2C%2039100%20Bolzano">Indicazioni su Google Maps</a></div></div></section>
 <section id="contatti" class="contact"><div class="wrap"><h2>Contattaci</h2>
 <a class="big" href="tel:390000000000">+39 000 000 0000</a>
-<div class="acts"><a class="btn fill" href="https://wa.me/390000000000?text=Ciao%2C%20vorrei%20prenotare%20un%20taglio%20per%20">Prenota su WhatsApp</a><a class='btn' href='https://instagram.com/example'>Instagram</a></div></div></section>
+<div class="acts"><a class="btn fill" href="https://wa.me/390000000000?text=Ciao%2C%20vorrei%20prenotare%20un%20taglio%20per%20">WhatsApp</a><a class='btn' href='https://instagram.com/example'>Instagram</a></div></div></section>
 <footer><div class="wrap"><p><b>Barberia Ottone</b> · Via Esempio 00, 39100 Bolzano</p>
 <p></p><p>Questo sito non usa cookie di profilazione né servizi di tracciamento.</p></div></footer>
-<nav class="bar"><a href="tel:390000000000">Chiama</a>
-<a class="wa" href="https://wa.me/390000000000">WhatsApp</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Via%20Esempio%2000%2C%2039100%20Bolzano">Indicazioni</a></nav>
+<nav class="bar"><a href="tel:390000000000">Chiama</a><a class="wa" href="#prenota">Prenota</a><a href="https://wa.me/390000000000">WhatsApp</a></nav>
 <script>{const i=(new Date().getDay()+6)%7;
-document.querySelectorAll('tr[data-i]').forEach(r=>{if(+r.dataset.i===i)r.classList.add('today')})}</script>
+document.querySelectorAll('tr[data-i]').forEach(r=>{if(+r.dataset.i===i)r.classList.add('today')})}</script><script>(()=>{const f=document.querySelector('form.bk');if(!f)return;
+const T=JSON.parse(f.dataset.t),H=JSON.parse(f.dataset.h),K=f.dataset.kind,st=30,P=n=>String(n).padStart(2,'0');
+const D=f.querySelector('.days'),S=f.querySelector('.slots'),sum=f.querySelector('.sum');let day=null,time='';
+const fmt=d=>T.wd[(d.getDay()+6)%7]+' '+d.getDate()+' '+T.mo[d.getMonth()];
+const nowM=()=>{const n=new Date();return n.getHours()*60+n.getMinutes()+60};
+const FEST=['1-1','6-1','25-4','1-5','2-6','15-8','1-11','8-12','25-12','26-12'];
+function slotsOf(d){if(FEST.includes(d.getDate()+'-'+(d.getMonth()+1)))return[];const wd=(d.getDay()+6)%7,today=d.toDateString()==new Date().toDateString(),out=[];
+(H[wd]||[]).forEach(([a,z])=>{for(let m=a;m<=z-(K=='table'?60:st);m+=st)if(!today||m>=nowM())out.push(m)});return out}
+function press(box,b){box.querySelectorAll('[aria-pressed]').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true')}
+if(D){const n=new Date();for(let k=0;k<14;k++){const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+k),b=document.createElement('button');
+b.type='button';b.setAttribute('aria-pressed','false');b.disabled=!slotsOf(d).length;
+b.innerHTML='<small>'+(k==0?T.today:k==1?T.tomorrow:T.wd[(d.getDay()+6)%7])+'</small><b>'+d.getDate()+'</b><small>'+T.mo[d.getMonth()]+'</small>';
+b.onclick=()=>{press(D,b);day=d;time='';drawSlots();upd()};D.append(b)}}
+function drawSlots(){S.innerHTML='';const s=slotsOf(day);if(!s.length){S.innerHTML='<p class=hint>'+T.none+'</p>';return}
+s.forEach(m=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');b.textContent=Math.floor(m/60)+':'+P(m%60);
+b.onclick=()=>{press(S,b);time=b.textContent;upd()};S.append(b)})}
+const v=n=>{const x=f.querySelector('[name='+n+']:checked')||f.querySelector('[name='+n+']:not([type=radio])');return x?x.value.trim():''};
+const iso=s=>{const [y,m,d]=s.split('-');return new Date(+y,m-1,+d)};
+const ar=f.querySelector('[name=arrivo]'),pa=f.querySelector('[name=partenza]');
+if(ar){const t=new Date(),i=d=>d.getFullYear()+'-'+P(d.getMonth()+1)+'-'+P(d.getDate());ar.min=i(t);pa.min=i(new Date(t.getTime()+864e5));
+ar.onchange=()=>{if(ar.value){const n=new Date(iso(ar.value).getTime()+864e5);pa.min=i(n);if(!pa.value||pa.value<=ar.value)pa.value=i(n)}upd()}}
+function lines(){const L=[];
+if(K=='appt'){v('cosa')&&L.push(v('cosa'));day&&L.push(fmt(day)+(time?', '+time:''))}
+if(K=='table'){v('persone')&&L.push(v('persone')+' '+(v('persone')=='1'?T.person1:T.people));day&&L.push(fmt(day)+(time?', '+time:''))}
+if(K=='room'){if(v('arrivo')&&v('partenza')){const a=iso(v('arrivo')),b=iso(v('partenza')),n=Math.round((b-a)/864e5);L.push(fmt(a)+' – '+fmt(b)+(n>0?' ('+n+' '+(n==1?T.night1:T.nights)+')':''))}
+v('ospiti')&&L.push(v('ospiti')+' '+(v('ospiti')=='1'?T.guest1:T.guests));v('cosa')&&L.push(v('cosa'))}
+if(K=='job'){v('cosa')&&L.push(v('cosa'));v('quando')&&L.push(v('quando'));v('dove')&&L.push(v('dove'));v('nota')&&L.push(v('nota'))}
+v('nome')&&L.push(v('nome')+(v('tel')?', '+v('tel'):''));return L}
+function upd(){const L=lines();sum.textContent=L.join('  ·  ');sum.classList.toggle('on',L.length>0);
+f.querySelectorAll('fieldset.miss').forEach(x=>{if(ok(x))x.classList.remove('miss')})}
+function ok(x){const k=x.dataset.k;if(k=='giorno')return!!day;if(k=='ora')return!!time;if(k=='arrivo')return!!(v('arrivo')&&v('partenza')&&v('partenza')>v('arrivo'));
+if(k=='nome')return!!(v('nome')&&v('tel'));return!!v(k)}
+f.addEventListener('change',upd);f.addEventListener('input',upd);
+const msg=()=>T.hello+'\n'+lines().join('\n');
+const alt=f.querySelector('.alt');if(alt)alt.onclick=()=>{alt.href=f.dataset.wa+'?text='+encodeURIComponent(msg())};
+f.onsubmit=ev=>{ev.preventDefault();let first=null;f.querySelectorAll('fieldset').forEach(x=>{const g=ok(x);x.classList.toggle('miss',!g);x.querySelector('.err').textContent=g?'':T.miss;if(!g&&!first)first=x});
+if(first){first.scrollIntoView({block:'center',behavior:'smooth'});return}
+const done=()=>{const d=f.nextElementSibling;d.querySelector('pre').textContent=lines().join('\n')+(f.dataset.demo?'\n'+T.demo.trim():'');f.hidden=true;d.hidden=false;d.focus()};
+if(f.dataset.endpoint){const b=new URLSearchParams({richiesta:msg(),tipo:K});fetch(f.dataset.endpoint,{method:'POST',mode:'no-cors',body:b}).finally(done)}
+else if(f.dataset.demo)done();else location.href=f.dataset.wa+'?text='+encodeURIComponent(msg())}})()</script>
 </body></html>

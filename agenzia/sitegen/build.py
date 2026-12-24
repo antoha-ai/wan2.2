@@ -20,6 +20,7 @@ from pathlib import Path
 
 from art import ART
 from patterns import CSS as PATTERN_CSS, mix, pattern
+from booking import BOOKING_CSS, BOOKING_JS, TXT as BOOK_TXT, KIND as BOOK_KIND, booking_html
 
 ROOT = Path(__file__).resolve().parent
 CLIENTS = ROOT / "clients"
@@ -286,6 +287,89 @@ THEME_TEXT = {  # (titolo lista, pulsante principale) per tema e lingua
 }
 
 
+# Ordine delle sezioni per tema: ogni mestiere ha la sua pagina, non solo testi diversi.
+ORDER = {
+    "estetica": ["services", "book", "about", "steps", "gallery", "reviews", "info", "contact"],
+    "barbiere": ["services", "book", "about", "gallery", "reviews", "info", "contact"],
+    "ristorante": ["menu", "book", "about", "services", "gallery", "reviews", "info", "contact"],
+    "bnb": ["book", "about", "services", "steps", "gallery", "reviews", "info", "contact"],
+    "artigiano": ["urgent", "services", "book", "steps", "about", "reviews", "info", "contact"],
+    "generico": ["about", "services", "book", "steps", "gallery", "reviews", "info", "contact"],
+}
+URGENT = {"it": ("Guasto urgente?", "Rispondiamo anche il sabato e la domenica."),
+          "de": ("Dringender Schaden?", "Wir sind auch am Wochenende erreichbar."),
+          "en": ("Urgent problem?", "We answer on weekends too.")}
+
+
+# Aspetto per mestiere: forme, superfici e disposizione diverse, così un barbiere non sembra un B&B.
+VARIANT = {
+    "barbiere": """
+:root{color-scheme:dark;--bg:#0e0e10;--ink:#ececec;--soft:#161619;--card:#1c1c20;--r:6px;--chip-r:6px;--chip-r2:6px;--btn-r:6px}
+.btn{border-radius:6px;text-transform:uppercase;letter-spacing:.06em;font-size:15px}
+h2{text-transform:uppercase;letter-spacing:.01em}
+.svc{grid-template-columns:1fr!important;max-width:780px}
+.svc li{display:flex!important;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:16px 0!important;border-top:0;border-bottom:1px solid rgba(255,255,255,.08)}
+.svc h3{text-transform:uppercase;font-size:clamp(20px,2.4vw,26px)!important}
+.svc li::after{content:"";flex:1;order:1;min-width:24px;border-bottom:2px dotted rgba(255,255,255,.28);transform:translateY(-6px)}
+.svc .price{order:2;color:var(--acc)!important;font-size:22px}
+.svc p{order:3;flex-basis:100%;font-size:14px}
+.facts div,table.hours td{border-color:rgba(255,255,255,.1)}
+.contact,footer,.bar,.demo{background:#000}
+.book{--main:var(--acc);--on:#fff}
+.facts strong,table.hours tr.today td,.menu-cat h3{color:var(--acc)}
+.hero .btn:not(.fill){color:#fff}
+""",
+    "estetica": """
+:root{--r:28px;--chip-r:999px;--chip-r2:18px}
+.svc{gap:12px!important}
+.svc li{background:var(--bg);border:0;border-radius:22px;padding:20px 22px!important;transition:transform .25s ease;
+box-shadow:0 14px 30px -20px color-mix(in srgb,var(--main) 55%,transparent)}
+.svc .price{background:var(--soft);padding:2px 12px;border-radius:999px;font-size:15px;justify-self:start}
+@media(hover:hover){.svc li:hover{padding-left:22px;transform:translateY(-3px)}}
+.facts{gap:10px!important}
+.facts div{background:var(--soft);border:0;border-radius:18px;padding:14px 16px!important}
+.book{--bk-bg:linear-gradient(170deg,var(--soft),var(--bg))}
+@media(max-width:760px){.svc{gap:10px!important}.svc li{padding:14px!important;border-radius:18px}.svc h3{font-size:18px!important;hyphens:manual!important}}
+""",
+    "bnb": """
+:root{--r:4px;--chip-r:4px;--chip-r2:4px;--btn-r:4px}
+.btn{border-radius:4px;border-width:1.5px}
+.hv2 .hx{padding-bottom:130px}
+.book{background:none;padding:0;margin-top:-76px;position:relative;z-index:2}
+.book .bk-in{background:var(--bg);border-radius:4px;padding:clamp(20px,3vw,34px);box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.book .bk{box-shadow:none;padding:0;background:none}
+@media(min-width:861px){.k-room .bk{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}.k-room .bk>.sum,.k-room .bk>.go,.k-room .bk>.priv{grid-column:1/-1}}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))!important;gap:16px!important}
+.svc li{background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-top:4px solid var(--acc);padding:24px!important;align-content:start}
+@media(hover:hover){.svc li:hover{padding-left:24px}}
+@media(max-width:760px){.book{margin-top:-36px}.svc{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 8px}
+.svc li{flex:0 0 78%;scroll-snap-align:start}}
+""",
+    "ristorante": """
+:root{--r:16px;--chip-r:10px;--chip-r2:10px;--btn-r:10px}
+.book{--bk-bg:var(--main)}
+.book .bk-head{color:var(--on)}
+.book .bk-head p{opacity:.85}
+""",
+    "artigiano": """
+:root{--r:0px;--chip-r:0;--chip-r2:0;--btn-r:0}
+.btn{border-radius:0}
+.urgent{background:var(--ink);color:#fff}
+.urgent .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding-top:16px;padding-bottom:16px}
+.urgent p{margin:0;font-size:18px}.urgent b{color:var(--main)}
+.urgent .btn{background:var(--main);color:var(--on);border-color:var(--main)}
+.svc{counter-reset:sv;gap:14px!important}
+.svc li{counter-increment:sv;border:2px solid var(--ink);padding:20px!important;background:var(--bg);align-content:start}
+.svc li::before{content:counter(sv,decimal-leading-zero);font-family:var(--head);font-size:32px;line-height:1;color:var(--acc);grid-column:1/-1}
+@media(hover:hover){.svc li:hover{padding-left:20px}}
+.book{--bk-bg:var(--ink)}
+.book .bk-head{color:#fff}
+.book .bk{border:3px solid var(--main)}
+@media(max-width:760px){.svc{gap:10px!important}.svc li{padding:14px!important}.svc h3{font-size:16px!important;hyphens:manual!important;overflow-wrap:break-word!important}}
+""",
+}
+
+
 def page_name(base, lang, langs):
     """index.html / index-de.html, menu.html / menu-de.html"""
     return f"{base}.html" if lang == langs[0] else f"{base}-{lang}.html"
@@ -398,64 +482,77 @@ def build_site(c, t, out, lang):
 
     has_menu = bool(c.get("menu"))
     list_id = "menu" if has_menu else "servizi"
-    nav = [(L["about"], "chi-siamo"), (list_title, list_id), (L["hours"] if c.get("hours") else L["where"], "orari"), (L["contacts"], "contatti")]
+    theme = c.get("theme", "generico")
+    kind = BOOK_KIND.get(theme, "appt")
+    bookable = kind in ("table", "room") or bool(c.get("services"))
+    nav = [(list_title, list_id), (L["about"], "chi-siamo"), (L["hours"] if c.get("hours") else L["where"], "orari"), (L["contacts"], "contatti")]
+    if bookable:
+        nav.insert(1, (BOOK_TXT[lang]["title"][kind], "prenota"))
     nav_html = "".join(f"<a href='#{i}'>{e(l)}</a>" for l, i in nav)
 
-    parts = [head(c, t, title, desc, lang, "index")]
+    parts = [head(c, t, title, desc, lang, "index", (BOOKING_CSS if bookable else "") + VARIANT.get(theme, ""))]
     if c.get("bozza_di"):
         parts.append(f"<div class='demo'>{L['bozza'].format(by=e(c['bozza_di']), name=e(name))}</div>")
     elif c.get("demo"):
         parts.append(f"<div class='demo'>{L['demo']}</div>")
     pat = pattern(t, c.get("slug", name))
-    acts = (f'<div class="acts"><a class="btn fill" href="{e(cta_href)}">{e(cta_label)}</a>'
-            + (f'<a class="btn" href="tel:{digits(phone)}">{L["call"]} {e(phone)}</a>' if phone else '') + '</div>')
+    if bookable:
+        cta_href, cta_label = "#prenota", BOOK_TXT[lang]["title"][kind]
+    second = (f'<a class="btn" href="{e(wa_url(wa, c.get("wa_text", L["wa_text"])))}">WhatsApp</a>' if wa and bookable
+              else f'<a class="btn" href="tel:{digits(phone)}">{L["call"]} {e(phone)}</a>' if phone else '')
+    acts = f'<div class="acts"><a class="btn fill" href="{e(cta_href)}">{e(cta_label)}</a>{second}</div>'
+    header = f"""<header class="top"><div class="wrap"><b>{e(name)}</b><nav>{nav_html}</nav>{lang_switch(c, lang, 'index')}</div></header>"""
     if pat:
-        parts.append(f"""<header class="top"><div class="wrap"><b>{e(name)}</b><nav>{nav_html}</nav>{lang_switch(c, lang, 'index')}</div></header>
+        parts.append(f"""{header}
 <section class="hero hv2"><div class="pat">{pat}</div><div class="wrap"><div class="hx">
 <p class="city">{e(c.get('kicker', city))}</p><h1>{e(name)}</h1><p class="tag">{e(c.get('tagline'))}</p>{acts}</div></div></section>""")
     else:
-        parts.append(f"""<header class="top"><div class="wrap"><b>{e(name)}</b><nav>{nav_html}</nav>{lang_switch(c, lang, 'index')}</div></header>
+        parts.append(f"""{header}
 <section class="hero"><div class="wrap">
-<div><p class="city">{e(c.get('kicker', city))}</p><h1>{e(name)}</h1><p class="tag">{e(c.get('tagline'))}</p>
-<div class="acts"><a class="btn fill" href="{e(cta_href)}">{e(cta_label)}</a>
-{'<a class="btn" href="tel:' + digits(phone) + '">' + L['call'] + ' ' + e(phone) + '</a>' if phone else ''}</div></div>
+<div><p class="city">{e(c.get('kicker', city))}</p><h1>{e(name)}</h1><p class="tag">{e(c.get('tagline'))}</p>{acts}</div>
 <div class="art">{art}</div></div></section>""")
 
+    S = {}
+    if theme == "artigiano" and phone:
+        S["urgent"] = (f"<div class='urgent'><div class='wrap'><p><b>{e(URGENT[lang][0])}</b> {e(URGENT[lang][1])}</p>"
+                       f"<a class='btn' href='tel:{digits(phone)}'>{L['call']} {e(phone)}</a></div></div>")
     facts = "".join(f"<div><strong>{e(f[0])}</strong>{e(f[1])}</div>" for f in c.get("facts", []))
     about = "".join(f"<p>{e(p)}</p>" for p in c.get("about", []))
-    parts.append(f"""<section id="chi-siamo"><div class="wrap about"><div><h2>{e(c.get('about_title', L['about']))}</h2>{about}</div>
-<div class="facts">{facts}</div></div></section>""")
+    S["about"] = f"""<section id="chi-siamo"><div class="wrap about"><div><h2>{e(c.get('about_title', L['about']))}</h2>{about}</div>
+<div class="facts">{facts}</div></div></section>"""
 
     if has_menu:
-        parts.append(f"""<section id="menu" class="alt"><div class="wrap"><h2>{e(list_title)}</h2>
+        S["menu"] = f"""<section id="menu" class="alt"><div class="wrap"><h2>{e(list_title)}</h2>
 <div class="cols">{menu_html(c['menu'])}</div><p><a class='btn' href='{menu_page}'>{L['open_menu']}</a></p>
-<p style="font-size:14px;opacity:.75">{L['allergens']} {e(c.get('menu_note', ''))}</p></div></section>""")
+<p style="font-size:14px;opacity:.75">{L['allergens']} {e(c.get('menu_note', ''))}</p></div></section>"""
     if c.get("services"):
         cards = "".join(
             f"<li><h3>{e(s['name'])}</h3>{'<span class=price>' + e(s['price']) + '</span>' if s.get('price') else ''}"
             f"<p>{e(s.get('desc'))}</p></li>" for s in c["services"])
         sid = "servizi" if not has_menu else "servizi-extra"
         title2 = list_title if not has_menu else c.get("services_title", L["services"])
-        parts.append(f"""<section id="{sid}" class="alt"><div class="wrap"><h2>{e(title2)}</h2><ul class="svc">{cards}</ul></div></section>""")
+        S["services"] = f"""<section id="{sid}" class="alt"><div class="wrap"><h2>{e(title2)}</h2><ul class="svc">{cards}</ul></div></section>"""
+    if bookable:
+        S["book"] = booking_html(c, lang, wa)
     if c.get("steps"):
         st = "".join(f"<li>{e(x)}</li>" for x in c["steps"]["items"])
-        parts.append(f"<section class='steps'><div class='wrap'><h2>{e(c['steps']['title'])}</h2><ol>{st}</ol></div></section>")
+        S["steps"] = f"<section class='steps'><div class='wrap'><h2>{e(c['steps']['title'])}</h2><ol>{st}</ol></div></section>"
 
     if c.get("gallery"):
         imgs = "".join(f"<img src='{e(g)}' alt='{e(name)}' loading='lazy'>" for g in c["gallery"])
-        parts.append(f"<section><div class='wrap'><h2>{L['gallery']}</h2><div class='gallery'>{imgs}</div></div></section>")
+        S["gallery"] = f"<section><div class='wrap'><h2>{L['gallery']}</h2><div class='gallery'>{imgs}</div></div></section>"
 
     if c.get("reviews"):  # solo recensioni reali, copiate con il permesso del cliente
         rv = "".join(f"<blockquote><div class='s'>{'★' * int(r.get('stars', 5))}</div><p>{e(r['text'])}</p>"
                      f"<footer>— {e(r['author'])}</footer></blockquote>" for r in c["reviews"])
-        parts.append(f"<section class='alt'><div class='wrap'><h2>{L['reviews']}</h2><div class='reviews'>{rv}</div></div></section>")
+        S["reviews"] = f"<section class='alt'><div class='wrap'><h2>{L['reviews']}</h2><div class='reviews'>{rv}</div></div></section>"
 
     hours_col = f"<div><h2>{L['hours']}</h2>{hours_table(c, L)}</div>" if c.get("hours") else ""
-    parts.append(f"""<section id="orari"><div class="wrap info">
+    S["info"] = f"""<section id="orari"><div class="wrap info">
 {hours_col}
 <div><h2>{L['where']}</h2><p style="font-size:20px">{e(c.get('address'))}</p>
 <p>{e(c.get('directions', ''))}</p>
-<a class="btn" href="{e(maps_url(c.get('address')))}">{L['maps']}</a></div></div></section>""")
+<a class="btn" href="{e(maps_url(c.get('address')))}">{L['maps']}</a></div></div></section>"""
 
     socials = []
     if c.get("instagram"):
@@ -463,16 +560,20 @@ def build_site(c, t, out, lang):
     if c.get("facebook"):
         socials.append(f"<a class='btn' href='{e(c['facebook'])}'>Facebook</a>")
     email = f"<p>Email: <a href='mailto:{e(c['email'])}'>{e(c['email'])}</a></p>" if c.get("email") else ""
-    parts.append(f"""<section id="contatti" class="contact"><div class="wrap"><h2>{e(c.get('contact_title', L['contact_title']))}</h2>
+    wa_btn = f'<a class="btn fill" href="{e(wa_url(wa, c.get("wa_text", L["wa_text"])))}">WhatsApp</a>' if wa else ''
+    S["contact"] = f"""<section id="contatti" class="contact"><div class="wrap"><h2>{e(c.get('contact_title', L['contact_title']))}</h2>
 {'<a class="big" href="tel:' + digits(phone) + '">' + e(phone) + '</a>' if phone else ''}{email}
-<div class="acts">{'<a class="btn fill" href="' + e(cta_href) + '">' + e(cta_label) + '</a>' if wa else ''}{''.join(socials)}</div></div></section>""")
+<div class="acts">{wa_btn}{''.join(socials)}</div></div></section>"""
+    parts += [S[k] for k in ORDER.get(theme, ORDER["generico"]) if k in S]
 
     piva = f"P.IVA {e(c['piva'])}" if c.get("piva") else ""
+    bar_mid = (f'<a class="wa" href="#prenota">{e(BOOK_TXT[lang]["title"][kind].split()[0])}</a>' if bookable
+               else f'<a class="wa" href="{e(wa_url(wa))}">WhatsApp</a>' if wa else '')
+    bar_end = (f'<a href="{e(wa_url(wa))}">WhatsApp</a>' if wa and bookable else f'<a href="{e(maps_url(c.get("address")))}">{L["directions"]}</a>')
     parts.append(f"""<footer><div class="wrap"><p><b>{e(name)}</b> · {e(c.get('address'))}</p>
 <p>{piva}</p><p>{L['nocookie']}</p></div></footer>
-<nav class="bar">{'<a href="tel:' + digits(phone) + '">' + L['call'] + '</a>' if phone else ''}
-{'<a class="wa" href="' + e(wa_url(wa)) + '">WhatsApp</a>' if wa else ''}<a href="{e(maps_url(c.get('address')))}">{L['directions']}</a></nav>
-{TODAY_JS}
+<nav class="bar">{'<a href="tel:' + digits(phone) + '">' + L['call'] + '</a>' if phone else ''}{bar_mid}{bar_end}</nav>
+{TODAY_JS}{BOOKING_JS if bookable else ''}
 </body></html>""")
     (out / page_name("index", lang, langs)).write_text("\n".join(parts), encoding="utf-8")
 

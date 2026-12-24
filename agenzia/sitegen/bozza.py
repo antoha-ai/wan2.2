@@ -23,8 +23,8 @@ BY = "Anton Omelchenko"
 KINDS = {
     "hair": dict(
         art="hair", kicker=("Parrucchiere", "Friseur"),
-        tag=("Taglio, colore e piega in {via} a {city}. Prenota il tuo appuntamento con un messaggio su WhatsApp.",
-             "Schnitt, Farbe und Styling in {stadt}. Termin einfach per WhatsApp vereinbaren."),
+        tag=("Taglio, colore e piega in {via} a {city}. Prenota online: giorno e ora li scegli tu.",
+             "Schnitt, Farbe und Styling in {stadt}. Termin online buchen: Tag und Uhrzeit wählen Sie selbst."),
         what=("taglio, colore e piega per donna e uomo", "Schnitt, Farbe und Styling für Damen und Herren"),
         it=[("Taglio donna", "Su misura per il tuo viso e il tuo stile"), ("Taglio uomo", "Classico o moderno"),
             ("Piega", "Liscia, mossa o raccolta"), ("Colore", "Copertura dei capelli bianchi e colori moda"),
@@ -34,8 +34,8 @@ KINDS = {
             ("Strähnen und Balayage", "Natürliche Lichtreflexe"), ("Pflegebehandlungen", "Aufbauend und feuchtigkeitsspendend")]),
     "nails": dict(
         art="nails", kicker=("Nail studio", "Nagelstudio"),
-        tag=("Manicure, semipermanente, ricostruzione e nail art in {via} a {city}. Prenota su WhatsApp.",
-             "Maniküre, Shellac, Gel-Modellage und Nail Art in {stadt}. Termin per WhatsApp buchen."),
+        tag=("Manicure, semipermanente, ricostruzione e nail art in {via} a {city}. Prenota online in un minuto.",
+             "Maniküre, Shellac, Gel-Modellage und Nail Art in {stadt}. Termin online buchen: Tag und Uhrzeit wählen Sie selbst."),
         what=("manicure, semipermanente, ricostruzione in gel, nail art e pedicure",
               "Maniküre, Shellac, Gel-Modellage, Nail Art und Pediküre"),
         it=[("Manicure classica", "Mani curate e unghie in ordine"), ("Semipermanente", "Colore che dura più a lungo dello smalto"),
@@ -46,8 +46,8 @@ KINDS = {
             ("Nail Art", "Verzierungen und Motive auf Wunsch"), ("Pediküre", "Gepflegte, entspannte Füße")]),
     "beauty": dict(
         art="lotus", kicker=("Centro estetico", "Kosmetikstudio"),
-        tag=("Trattamenti viso e corpo, ceretta e massaggi in {via} a {city}. Prenota il tuo momento su WhatsApp.",
-             "Gesichts- und Körperbehandlungen, Waxing und Massagen in {stadt}. Termin per WhatsApp buchen."),
+        tag=("Trattamenti viso e corpo, ceretta e massaggi in {via} a {city}. Prenota online: giorno e ora li scegli tu.",
+             "Gesichts- und Körperbehandlungen, Waxing und Massagen in {stadt}. Termin online buchen: Tag und Uhrzeit wählen Sie selbst."),
         what=("trattamenti viso e corpo, ceretta, manicure e massaggi",
               "Gesichts- und Körperbehandlungen, Waxing, Maniküre und Massagen"),
         it=[("Pulizia viso", "Pelle pulita e luminosa"), ("Trattamenti viso", "Idratanti, anti-age e purificanti"),
@@ -58,8 +58,8 @@ KINDS = {
             ("Massagen", "Entspannend und lösend"), ("Wimpern und Augenbrauen", "Form, Lifting und Farbe")]),
     "barber": dict(
         art="pole", kicker=("Barbiere", "Barbier"),
-        tag=("Taglio, barba e rasatura in {via} a {city}. Prenota con un messaggio su WhatsApp.",
-             "Haarschnitt, Bart und Rasur in {stadt}. Termin einfach per WhatsApp."),
+        tag=("Taglio, barba e rasatura in {via} a {city}. Prenota online in un minuto.",
+             "Haarschnitt, Bart und Rasur in {stadt}. Termin online buchen, in einer Minute."),
         what=("taglio uomo, barba e rasatura tradizionale", "Herrenhaarschnitt, Bartpflege und Rasur"),
         it=[("Taglio uomo", "Classico, moderno o sfumato"), ("Barba", "Regolata e definita"),
             ("Rasatura tradizionale", "Con panno caldo e rasoio"), ("Taglio e barba", "Il servizio completo"),
@@ -115,8 +115,8 @@ def make(lead, name=None):
     via = re.sub(r"\s+\d.*$", "", street)
     pal = PALETTES[int(hashlib.md5(slug.encode()).hexdigest(), 16) % len(PALETTES)]
     phone = nice_phone(lead["telefono"])
-    facts_it = [["WhatsApp", "prenoti con un messaggio"], [street, city]]
-    facts_de = [["WhatsApp", "Termin per Nachricht"], [street, stadt]]
+    facts_it = [["Online", "prenoti in pochi secondi"], [street, city]]
+    facts_de = [["Online", "Termin in wenigen Sekunden"], [street, stadt]]
     if lead.get("social"):
         facts_it.append(["Facebook", "foto dei lavori e novità"])
         facts_de.append(["Facebook", "Fotos und Neuigkeiten"])

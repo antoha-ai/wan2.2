@@ -179,19 +179,85 @@ section{padding:52px 0}
 @keyframes pdraw{to{stroke-dashoffset:0}}
 @keyframes pfan{from{transform:rotate(0)}to{transform:rotate(var(--r))}}
 @keyframes pgrow{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
-.lang{display:flex;gap:4px}.lang a{font-size:14px;font-weight:700;padding:6px 8px;border-radius:8px;text-decoration:none}.lang a[aria-current]{background:rgba(255,255,255,.2)}</style>
+.lang{display:flex;gap:4px}.lang a{font-size:14px;font-weight:700;padding:6px 8px;border-radius:8px;text-decoration:none}.lang a[aria-current]{background:rgba(255,255,255,.2)}
+.book{background:var(--bk-bg,var(--soft))}
+.bk-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:40px;align-items:start}
+.bk-head p{opacity:.78;max-width:36ch;margin:0}
+@media(max-width:860px){.bk-in{grid-template-columns:1fr;gap:18px}}
+.bk,.done{background:var(--card,var(--bg));color:var(--ink);border-radius:var(--r,20px);padding:clamp(18px,3vw,30px);
+box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 8%,transparent),0 20px 50px -20px color-mix(in srgb,var(--ink) 30%,transparent)}
+.bk fieldset{border:0;margin:0 0 22px;padding:0;min-width:0}
+.bk legend{font-weight:700;font-size:17px;display:flex;align-items:center;gap:10px;margin-bottom:12px;padding:0}
+.bk legend .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--main);color:var(--on);font-size:14px;flex:none}
+.bk fieldset.miss legend .n{background:#c62828;color:#fff}
+.bk .err{color:#c62828;font-size:14px;margin:6px 0 0;min-height:0}
+.bk .err:empty{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:baseline;gap:8px;min-height:44px;padding:10px 16px;border-radius:var(--chip-r,999px);
+border:1.5px solid color-mix(in srgb,var(--ink) 18%,transparent);font-weight:600;font-size:15px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.chips small{font-weight:700;opacity:.7}
+.chips input:checked+span{background:var(--main);border-color:var(--main);color:var(--on)}
+.chips input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:thin}
+.days button,.slots button{font:inherit;color:inherit;background:none;cursor:pointer;border:1.5px solid color-mix(in srgb,var(--ink) 18%,transparent);transition:background .15s,border-color .15s,color .15s}
+.days button{flex:0 0 64px;display:grid;justify-items:center;gap:0;padding:8px 4px;border-radius:var(--chip-r2,16px);scroll-snap-align:start;line-height:1.2}
+.days b{font-size:22px;font-family:var(--head)}
+.days small{font-size:12px;opacity:.75}
+.days button:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+.slots button{min-height:44px;border-radius:var(--chip-r2,12px);font-weight:700;font-variant-numeric:tabular-nums}
+.days button[aria-pressed=true],.slots button[aria-pressed=true]{background:var(--main);border-color:var(--main);color:var(--on)}
+.hint{grid-column:1/-1;opacity:.6;margin:0;font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+.two label,.bk label.full{display:grid;gap:6px;font-size:14px;font-weight:600}
+.bk label.full{margin-bottom:12px}
+.bk input:not([type=radio]){font:inherit;font-size:16px;color:inherit;width:100%;min-height:48px;padding:10px 14px;border-radius:var(--chip-r2,12px);
+border:1.5px solid color-mix(in srgb,var(--ink) 20%,transparent);background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.bk input:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.sum{display:none;padding:12px 14px;border-radius:var(--chip-r2,12px);background:color-mix(in srgb,var(--main) 9%,transparent);font-weight:600;font-size:15px;margin-bottom:16px}
+.sum.on{display:block}
+.go{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.go .btn{border-radius:var(--btn-r,999px)}
+.go .btn.fill{font:inherit;font-weight:700;cursor:pointer}
+.go .alt{border-width:1.5px;font-size:15px}
+.priv{font-size:13px;opacity:.6;margin:14px 0 0}
+.done{text-align:center}
+.done pre{font:inherit;white-space:pre-wrap;font-weight:600;background:color-mix(in srgb,var(--main) 9%,transparent);border-radius:12px;padding:14px;text-align:left}
+.tick{width:64px;height:64px;border-radius:50%;background:var(--main);margin:0 auto 12px;position:relative}
+.tick::after{content:"";position:absolute;left:23px;top:14px;width:14px;height:26px;border:solid var(--on);border-width:0 4px 4px 0;rotate:45deg}
+@media(prefers-reduced-motion:no-preference){.tick{animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}}
+@keyframes pop{from{scale:.3;opacity:0}}
+
+:root{--r:16px;--chip-r:10px;--chip-r2:10px;--btn-r:10px}
+.book{--bk-bg:var(--main)}
+.book .bk-head{color:var(--on)}
+.book .bk-head p{opacity:.85}
+</style>
 </head>
 <body>
 
 <div class='demo'>Sito dimostrativo: attività e dati di esempio</div>
-<header class="top"><div class="wrap"><b>Trattoria Il Glicine</b><nav><a href='#chi-siamo'>Chi siamo</a><a href='#menu'>Il menu</a><a href='#orari'>Orari</a><a href='#contatti'>Contatti</a></nav></div></header>
+<header class="top"><div class="wrap"><b>Trattoria Il Glicine</b><nav><a href='#menu'>Il menu</a><a href='#prenota'>Prenota un tavolo</a><a href='#chi-siamo'>Chi siamo</a><a href='#orari'>Orari</a><a href='#contatti'>Contatti</a></nav></div></header>
 <section class="hero hv2"><div class="pat"><svg class="pat-weave" viewBox="0 0 600 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="v" x="-3" y="0" width="10" height="760" fill="#ffffff" fill-opacity="0.20" style="animation-delay:-4ms"/><rect class="v" x="17" y="0" width="6" height="760" fill="#ffffff" fill-opacity="0.19" style="animation-delay:24ms"/><rect class="v" x="39" y="0" width="6" height="760" fill="#ffffff" fill-opacity="0.15" style="animation-delay:55ms"/><rect class="v" x="71" y="0" width="34" height="760" fill="#ffffff" fill-opacity="0.18" style="animation-delay:99ms"/><rect class="v" x="121" y="0" width="6" height="760" fill="#ffffff" fill-opacity="0.10" style="animation-delay:169ms"/><rect class="v" x="137" y="0" width="10" height="760" fill="#7a55b0" fill-opacity="0.90" style="animation-delay:192ms"/><rect class="v" x="173" y="0" width="6" height="760" fill="#ffffff" fill-opacity="0.16" style="animation-delay:242ms"/><rect class="v" x="189" y="0" width="34" height="760" fill="#ffffff" fill-opacity="0.13" style="animation-delay:265ms"/><rect class="v" x="249" y="0" width="18" height="760" fill="#ffffff" fill-opacity="0.14" style="animation-delay:349ms"/><rect class="v" x="311" y="0" width="10" height="760" fill="#ffffff" fill-opacity="0.17" style="animation-delay:435ms"/><rect class="v" x="365" y="0" width="18" height="760" fill="#ffffff" fill-opacity="0.08" style="animation-delay:511ms"/><rect class="v" x="427" y="0" width="10" height="760" fill="#ffffff" fill-opacity="0.24" style="animation-delay:598ms"/><rect class="v" x="447" y="0" width="10" height="760" fill="#ffffff" fill-opacity="0.19" style="animation-delay:626ms"/><rect class="v" x="473" y="0" width="6" height="760" fill="#ffffff" fill-opacity="0.14" style="animation-delay:662ms"/><rect class="v" x="505" y="0" width="34" height="760" fill="#ffffff" fill-opacity="0.11" style="animation-delay:707ms"/><rect class="v" x="549" y="0" width="6" height="760" fill="#ffffff" fill-opacity="0.20" style="animation-delay:769ms"/><rect class="v" x="571" y="0" width="6" height="760" fill="#ffffff" fill-opacity="0.10" style="animation-delay:799ms"/><rect class="v" x="587" y="0" width="18" height="760" fill="#ffffff" fill-opacity="0.25" style="animation-delay:822ms"/><rect class="h" x="0" y="-19" width="600" height="18" fill="#7a55b0" fill-opacity="0.75" style="animation-delay:279ms"/><rect class="h" x="0" y="17" width="600" height="6" fill="#ffffff" fill-opacity="0.10" style="animation-delay:319ms"/><rect class="h" x="0" y="75" width="600" height="6" fill="#ffffff" fill-opacity="0.06" style="animation-delay:382ms"/><rect class="h" x="0" y="133" width="600" height="34" fill="#ffffff" fill-opacity="0.07" style="animation-delay:446ms"/><rect class="h" x="0" y="219" width="600" height="6" fill="#7a55b0" fill-opacity="0.75" style="animation-delay:541ms"/><rect class="h" x="0" y="277" width="600" height="6" fill="#ffffff" fill-opacity="0.15" style="animation-delay:605ms"/><rect class="h" x="0" y="295" width="600" height="34" fill="#ffffff" fill-opacity="0.07" style="animation-delay:624ms"/><rect class="h" x="0" y="347" width="600" height="18" fill="#ffffff" fill-opacity="0.13" style="animation-delay:682ms"/><rect class="h" x="0" y="395" width="600" height="34" fill="#ffffff" fill-opacity="0.06" style="animation-delay:734ms"/><rect class="h" x="0" y="481" width="600" height="10" fill="#ffffff" fill-opacity="0.18" style="animation-delay:829ms"/><rect class="h" x="0" y="509" width="600" height="10" fill="#ffffff" fill-opacity="0.17" style="animation-delay:860ms"/><rect class="h" x="0" y="571" width="600" height="6" fill="#ffffff" fill-opacity="0.10" style="animation-delay:928ms"/><rect class="h" x="0" y="595" width="600" height="6" fill="#ffffff" fill-opacity="0.12" style="animation-delay:954ms"/><rect class="h" x="0" y="653" width="600" height="34" fill="#ffffff" fill-opacity="0.11" style="animation-delay:1018ms"/><rect class="h" x="0" y="717" width="600" height="34" fill="#ffffff" fill-opacity="0.12" style="animation-delay:1089ms"/></svg></div><div class="wrap"><div class="hx">
-<p class="city">Cucina bolognese a Bolzano</p><h1>Trattoria Il Glicine</h1><p class="tag">Tagliatelle tirate a mano ogni mattina, ragù che cuoce sei ore e un pergolato di glicine per le sere d&#x27;estate.</p><div class="acts"><a class="btn fill" href="https://wa.me/390000000000?text=Buongiorno%2C%20vorrei%20prenotare%20un%20tavolo%20per%20">Prenota un tavolo</a><a class="btn" href="tel:390000000000">Chiama +39 000 000 0000</a></div></div></div></section>
-<section id="chi-siamo"><div class="wrap about"><div><h2>Chi siamo</h2><p>Siamo una trattoria di famiglia: in sala trovi Giulia, in cucina sua madre Rosa con la sfoglia e il mattarello.</p><p>Lavoriamo con pochi piatti e ingredienti scelti: Parmigiano Reggiano di collina e mortadella di Bologna IGP dall&#x27;Emilia, verdure dal mercato di Piazza delle Erbe.</p></div>
-<div class="facts"><div><strong>6 ore</strong>di cottura per il nostro ragù</div><div><strong>40 coperti</strong>più 20 sotto il pergolato</div><div><strong>Senza glutine</strong>tagliatelle su richiesta</div></div></div></section>
+<p class="city">Cucina bolognese a Bolzano</p><h1>Trattoria Il Glicine</h1><p class="tag">Tagliatelle tirate a mano ogni mattina, ragù che cuoce sei ore e un pergolato di glicine per le sere d&#x27;estate.</p><div class="acts"><a class="btn fill" href="#prenota">Prenota un tavolo</a><a class="btn" href="https://wa.me/390000000000?text=Buongiorno%2C%20vorrei%20prenotare%20un%20tavolo%20per%20">WhatsApp</a></div></div></div></section>
 <section id="menu" class="alt"><div class="wrap"><h2>Il menu</h2>
 <div class="cols"><div class='menu-cat' id='antipasti'><h3>Antipasti</h3><div class='item'><span><span class='n'>Tagliere di salumi e crescentine</span><span class=d>Mortadella, prosciutto, squacquerone</span></span><span class='p'>€14</span></div><div class='item'><span><span class='n'>Tigelle con pesto modenese</span><span class=d>Sei tigelle calde</span></span><span class='p'>€9</span></div></div><div class='menu-cat' id='primi'><h3>Primi</h3><div class='item'><span><span class='n'>Tagliatelle al ragù</span><span class=d>Sfoglia tirata a mano</span></span><span class='p'>€12</span></div><div class='item'><span><span class='n'>Tortellini in brodo</span><span class=d>Brodo di cappone</span></span><span class='p'>€14</span></div><div class='item'><span><span class='n'>Lasagne verdi alla bolognese</span></span><span class='p'>€12</span></div><div class='item'><span><span class='n'>Tortelloni burro e salvia</span><span class=d>Ripieno di ricotta e prezzemolo</span></span><span class='p'>€12</span></div></div><div class='menu-cat' id='secondi'><h3>Secondi</h3><div class='item'><span><span class='n'>Cotoletta alla bolognese</span><span class=d>Prosciutto e Parmigiano fuso</span></span><span class='p'>€18</span></div><div class='item'><span><span class='n'>Bollito misto con salsa verde</span></span><span class='p'>€17</span></div><div class='item'><span><span class='n'>Friggione con salsiccia</span></span><span class='p'>€14</span></div></div><div class='menu-cat' id='dolci'><h3>Dolci</h3><div class='item'><span><span class='n'>Zuppa inglese</span></span><span class='p'>€6</span></div><div class='item'><span><span class='n'>Torta di riso</span></span><span class='p'>€5</span></div></div><div class='menu-cat' id='bevande'><h3>Bevande</h3><div class='item'><span><span class='n'>Lambrusco, calice</span></span><span class='p'>€5</span></div><div class='item'><span><span class='n'>Acqua naturale o frizzante</span></span><span class='p'>€2,5</span></div><div class='item'><span><span class='n'>Caffè</span></span><span class='p'>€1,5</span></div></div></div><p><a class='btn' href='menu.html'>Apri il menu digitale</a></p>
 <p style="font-size:14px;opacity:.75">Allergeni: chiedi al personale. Coperto €2,5.</p></div></section>
+<section id="prenota" class="book k-table"><div class="wrap"><div class="bk-in">
+<div class="bk-head"><h2>Prenota un tavolo</h2><p>Quanti siete, che giorno e a che ora. Ti confermiamo con un messaggio.</p></div>
+<form class="bk" data-kind="table" data-h='[[], [[1140, 1380]], [[720, 870], [1140, 1380]], [[720, 870], [1140, 1380]], [[720, 870], [1140, 1410]], [[720, 870], [1140, 1410]], [[720, 900]]]' data-t='{&quot;today&quot;: &quot;Oggi&quot;, &quot;tomorrow&quot;: &quot;Domani&quot;, &quot;wd&quot;: [&quot;Lun&quot;, &quot;Mar&quot;, &quot;Mer&quot;, &quot;Gio&quot;, &quot;Ven&quot;, &quot;Sab&quot;, &quot;Dom&quot;], &quot;mo&quot;: [&quot;gen&quot;, &quot;feb&quot;, &quot;mar&quot;, &quot;apr&quot;, &quot;mag&quot;, &quot;giu&quot;, &quot;lug&quot;, &quot;ago&quot;, &quot;set&quot;, &quot;ott&quot;, &quot;nov&quot;, &quot;dic&quot;], &quot;none&quot;: &quot;Nessun orario libero: prova un altro giorno&quot;, &quot;miss&quot;: &quot;Manca questo passaggio&quot;, &quot;nights&quot;: &quot;notti&quot;, &quot;people&quot;: &quot;persone&quot;, &quot;guests&quot;: &quot;ospiti&quot;, &quot;night1&quot;: &quot;notte&quot;, &quot;person1&quot;: &quot;persona&quot;, &quot;guest1&quot;: &quot;ospite&quot;, &quot;demo&quot;: &quot; (Sito dimostrativo: non è una prenotazione vera.)&quot;, &quot;hello&quot;: &quot;Buongiorno, vorrei prenotare dal vostro sito:&quot;}'
+ data-endpoint="" data-demo="1" data-wa="https://wa.me/390000000000" novalidate>
+<fieldset data-k='persone'><legend><span class='n'>1</span>Quanti siete?</legend><div class='chips'><label><input type='radio' name='persone' value='1' required><span>1</span></label><label><input type='radio' name='persone' value='2'><span>2</span></label><label><input type='radio' name='persone' value='3'><span>3</span></label><label><input type='radio' name='persone' value='4'><span>4</span></label><label><input type='radio' name='persone' value='5'><span>5</span></label><label><input type='radio' name='persone' value='6'><span>6</span></label><label><input type='radio' name='persone' value='7'><span>7</span></label><label><input type='radio' name='persone' value='8'><span>8</span></label></div><p class='err'></p></fieldset><fieldset data-k='giorno'><legend><span class='n'>2</span>Che giorno?</legend><div class='days'></div><p class='err'></p></fieldset><fieldset data-k='ora'><legend><span class='n'>3</span>A che ora?</legend><div class='slots'><p class='hint'>Scegli prima il giorno</p></div><p class='err'></p></fieldset><fieldset data-k='nome'><legend><span class='n'>4</span>I tuoi dati</legend><div class='two'><label>Nome<input name='nome' autocomplete='name' required></label><label>Telefono<input name='tel' type=tel inputmode=tel autocomplete='tel' required></label></div><p class='err'></p></fieldset>
+<div class="sum" aria-live="polite"></div>
+<div class="go"><button class="btn fill" type="submit">Invia la richiesta</button><a class='btn alt' href='https://wa.me/390000000000'>Preferisci WhatsApp?</a></div>
+<p class="priv">Usiamo i tuoi dati solo per rispondere a questa richiesta.</p></form>
+<div class="done" hidden tabindex="-1"><div class="tick" aria-hidden="true"></div><h3>Richiesta inviata</h3><p>Ti confermiamo appena possibile. Riepilogo:</p><pre></pre></div>
+</div></div></section>
+<section id="chi-siamo"><div class="wrap about"><div><h2>Chi siamo</h2><p>Siamo una trattoria di famiglia: in sala trovi Giulia, in cucina sua madre Rosa con la sfoglia e il mattarello.</p><p>Lavoriamo con pochi piatti e ingredienti scelti: Parmigiano Reggiano di collina e mortadella di Bologna IGP dall&#x27;Emilia, verdure dal mercato di Piazza delle Erbe.</p></div>
+<div class="facts"><div><strong>6 ore</strong>di cottura per il nostro ragù</div><div><strong>40 coperti</strong>più 20 sotto il pergolato</div><div><strong>Senza glutine</strong>tagliatelle su richiesta</div></div></div></section>
 <section id="orari"><div class="wrap info">
 <div><h2>Orari</h2><table class='hours'><tr data-i='0'><td>Lunedì</td><td>Chiuso</td></tr><tr data-i='1'><td>Martedì</td><td>19:00–23:00</td></tr><tr data-i='2'><td>Mercoledì</td><td>12:00–14:30 · 19:00–23:00</td></tr><tr data-i='3'><td>Giovedì</td><td>12:00–14:30 · 19:00–23:00</td></tr><tr data-i='4'><td>Venerdì</td><td>12:00–14:30 · 19:00–23:30</td></tr><tr data-i='5'><td>Sabato</td><td>12:00–14:30 · 19:00–23:30</td></tr><tr data-i='6'><td>Domenica</td><td>12:00–15:00</td></tr></table></div>
 <div><h2>Dove siamo</h2><p style="font-size:20px">Via Esempio 00, 39100 Bolzano</p>
@@ -199,11 +265,49 @@ section{padding:52px 0}
 <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Via%20Esempio%2000%2C%2039100%20Bolzano">Indicazioni su Google Maps</a></div></div></section>
 <section id="contatti" class="contact"><div class="wrap"><h2>Contattaci</h2>
 <a class="big" href="tel:390000000000">+39 000 000 0000</a><p>Email: <a href='mailto:info@example.com'>info@example.com</a></p>
-<div class="acts"><a class="btn fill" href="https://wa.me/390000000000?text=Buongiorno%2C%20vorrei%20prenotare%20un%20tavolo%20per%20">Prenota un tavolo</a><a class='btn' href='https://instagram.com/example'>Instagram</a></div></div></section>
+<div class="acts"><a class="btn fill" href="https://wa.me/390000000000?text=Buongiorno%2C%20vorrei%20prenotare%20un%20tavolo%20per%20">WhatsApp</a><a class='btn' href='https://instagram.com/example'>Instagram</a></div></div></section>
 <footer><div class="wrap"><p><b>Trattoria Il Glicine</b> · Via Esempio 00, 39100 Bolzano</p>
 <p></p><p>Questo sito non usa cookie di profilazione né servizi di tracciamento.</p></div></footer>
-<nav class="bar"><a href="tel:390000000000">Chiama</a>
-<a class="wa" href="https://wa.me/390000000000">WhatsApp</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Via%20Esempio%2000%2C%2039100%20Bolzano">Indicazioni</a></nav>
+<nav class="bar"><a href="tel:390000000000">Chiama</a><a class="wa" href="#prenota">Prenota</a><a href="https://wa.me/390000000000">WhatsApp</a></nav>
 <script>{const i=(new Date().getDay()+6)%7;
-document.querySelectorAll('tr[data-i]').forEach(r=>{if(+r.dataset.i===i)r.classList.add('today')})}</script>
+document.querySelectorAll('tr[data-i]').forEach(r=>{if(+r.dataset.i===i)r.classList.add('today')})}</script><script>(()=>{const f=document.querySelector('form.bk');if(!f)return;
+const T=JSON.parse(f.dataset.t),H=JSON.parse(f.dataset.h),K=f.dataset.kind,st=30,P=n=>String(n).padStart(2,'0');
+const D=f.querySelector('.days'),S=f.querySelector('.slots'),sum=f.querySelector('.sum');let day=null,time='';
+const fmt=d=>T.wd[(d.getDay()+6)%7]+' '+d.getDate()+' '+T.mo[d.getMonth()];
+const nowM=()=>{const n=new Date();return n.getHours()*60+n.getMinutes()+60};
+const FEST=['1-1','6-1','25-4','1-5','2-6','15-8','1-11','8-12','25-12','26-12'];
+function slotsOf(d){if(FEST.includes(d.getDate()+'-'+(d.getMonth()+1)))return[];const wd=(d.getDay()+6)%7,today=d.toDateString()==new Date().toDateString(),out=[];
+(H[wd]||[]).forEach(([a,z])=>{for(let m=a;m<=z-(K=='table'?60:st);m+=st)if(!today||m>=nowM())out.push(m)});return out}
+function press(box,b){box.querySelectorAll('[aria-pressed]').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true')}
+if(D){const n=new Date();for(let k=0;k<14;k++){const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+k),b=document.createElement('button');
+b.type='button';b.setAttribute('aria-pressed','false');b.disabled=!slotsOf(d).length;
+b.innerHTML='<small>'+(k==0?T.today:k==1?T.tomorrow:T.wd[(d.getDay()+6)%7])+'</small><b>'+d.getDate()+'</b><small>'+T.mo[d.getMonth()]+'</small>';
+b.onclick=()=>{press(D,b);day=d;time='';drawSlots();upd()};D.append(b)}}
+function drawSlots(){S.innerHTML='';const s=slotsOf(day);if(!s.length){S.innerHTML='<p class=hint>'+T.none+'</p>';return}
+s.forEach(m=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');b.textContent=Math.floor(m/60)+':'+P(m%60);
+b.onclick=()=>{press(S,b);time=b.textContent;upd()};S.append(b)})}
+const v=n=>{const x=f.querySelector('[name='+n+']:checked')||f.querySelector('[name='+n+']:not([type=radio])');return x?x.value.trim():''};
+const iso=s=>{const [y,m,d]=s.split('-');return new Date(+y,m-1,+d)};
+const ar=f.querySelector('[name=arrivo]'),pa=f.querySelector('[name=partenza]');
+if(ar){const t=new Date(),i=d=>d.getFullYear()+'-'+P(d.getMonth()+1)+'-'+P(d.getDate());ar.min=i(t);pa.min=i(new Date(t.getTime()+864e5));
+ar.onchange=()=>{if(ar.value){const n=new Date(iso(ar.value).getTime()+864e5);pa.min=i(n);if(!pa.value||pa.value<=ar.value)pa.value=i(n)}upd()}}
+function lines(){const L=[];
+if(K=='appt'){v('cosa')&&L.push(v('cosa'));day&&L.push(fmt(day)+(time?', '+time:''))}
+if(K=='table'){v('persone')&&L.push(v('persone')+' '+(v('persone')=='1'?T.person1:T.people));day&&L.push(fmt(day)+(time?', '+time:''))}
+if(K=='room'){if(v('arrivo')&&v('partenza')){const a=iso(v('arrivo')),b=iso(v('partenza')),n=Math.round((b-a)/864e5);L.push(fmt(a)+' – '+fmt(b)+(n>0?' ('+n+' '+(n==1?T.night1:T.nights)+')':''))}
+v('ospiti')&&L.push(v('ospiti')+' '+(v('ospiti')=='1'?T.guest1:T.guests));v('cosa')&&L.push(v('cosa'))}
+if(K=='job'){v('cosa')&&L.push(v('cosa'));v('quando')&&L.push(v('quando'));v('dove')&&L.push(v('dove'));v('nota')&&L.push(v('nota'))}
+v('nome')&&L.push(v('nome')+(v('tel')?', '+v('tel'):''));return L}
+function upd(){const L=lines();sum.textContent=L.join('  ·  ');sum.classList.toggle('on',L.length>0);
+f.querySelectorAll('fieldset.miss').forEach(x=>{if(ok(x))x.classList.remove('miss')})}
+function ok(x){const k=x.dataset.k;if(k=='giorno')return!!day;if(k=='ora')return!!time;if(k=='arrivo')return!!(v('arrivo')&&v('partenza')&&v('partenza')>v('arrivo'));
+if(k=='nome')return!!(v('nome')&&v('tel'));return!!v(k)}
+f.addEventListener('change',upd);f.addEventListener('input',upd);
+const msg=()=>T.hello+'\n'+lines().join('\n');
+const alt=f.querySelector('.alt');if(alt)alt.onclick=()=>{alt.href=f.dataset.wa+'?text='+encodeURIComponent(msg())};
+f.onsubmit=ev=>{ev.preventDefault();let first=null;f.querySelectorAll('fieldset').forEach(x=>{const g=ok(x);x.classList.toggle('miss',!g);x.querySelector('.err').textContent=g?'':T.miss;if(!g&&!first)first=x});
+if(first){first.scrollIntoView({block:'center',behavior:'smooth'});return}
+const done=()=>{const d=f.nextElementSibling;d.querySelector('pre').textContent=lines().join('\n')+(f.dataset.demo?'\n'+T.demo.trim():'');f.hidden=true;d.hidden=false;d.focus()};
+if(f.dataset.endpoint){const b=new URLSearchParams({richiesta:msg(),tipo:K});fetch(f.dataset.endpoint,{method:'POST',mode:'no-cors',body:b}).finally(done)}
+else if(f.dataset.demo)done();else location.href=f.dataset.wa+'?text='+encodeURIComponent(msg())}})()</script>
 </body></html>
